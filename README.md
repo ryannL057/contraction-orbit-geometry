@@ -58,19 +58,25 @@ or dataset download. The [verification guide](artifact/THEOREM_VERIFICATION.md)
 connects each result to its code and proof, including the parameter ranges and
 analytic arguments that the scripts do not check.
 
-To check the archived value-iteration and monDEQ results, install the numerical
-dependencies and download the optional trajectory file (about 64 MB):
+To check the archived value-iteration and monDEQ results, download Data S1
+(about 64 MB) from the [release](https://github.com/ryannL057/contraction-orbit-geometry/releases/tag/v1.0.0),
+then install the numerical dependencies and point the installer at your download:
 
 ```bash
 python -m pip install -r requirements-full.txt
-python fetch_data.py
+python fetch_data.py --archive /path/to/mathematics-4594306-data.zip
 python reproduce.py audit
 ```
 
-For experiments using the original checkpoint and MNIST inputs, follow the
-[reproduction guide](docs/REPRODUCING.md). It lists what each script recomputes and
-which records are kept from the published run. The original supplementary files
-are also available in the [release](https://github.com/ryannL057/contraction-orbit-geometry/releases/tag/v1.0.0).
+The [reproduction guide](docs/REPRODUCING.md) also covers command-line downloads,
+including authenticated access while the repository is private.
+
+To rerun the MNIST experiments from the original checkpoint and dataset, use
+`reproduce_mnist.py` as described in that guide. It runs all seven MNIST programs
+in a new directory, compares the numerical outputs with the paper, and checks the
+new timing measurements. It leaves the published files intact.
+See the [completed reproduction check](docs/MNIST_REPRODUCTION.md) for results,
+timing differences and a documented label discrepancy in the original archive.
 
 ## Citation
 

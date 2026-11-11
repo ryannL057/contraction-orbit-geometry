@@ -29,8 +29,8 @@ not the publisher's differently packaged outer ZIP.
 - All 143 imported file contents are unchanged: 142 manifest entries and the
   original manifest. The preserved inner README describes the original ZIP
   workflow; the repository's outer README documents the Git workflow.
-- New files outside `artifact/` provide onboarding, verification, a rational
-  illustration of Theorem 3, citation metadata and CI. They introduce no new
+- New files outside `artifact/` provide onboarding, verification, an isolated
+  MNIST replay, a rational illustration of Theorem 3, citation metadata and CI. They introduce no new
   scientific claim and do not replace the original proof-verification programs.
 
 `reproduce.py` checks the original manifest's digest, then the included files.
