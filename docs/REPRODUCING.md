@@ -55,6 +55,18 @@ python fetch_data.py --archive /absolute/path/mathematics-4594306-data.zip
 python reproduce.py verify --require-data
 ```
 
+If the repository is private, download the asset with an authenticated GitHub
+CLI session first, then pass that local ZIP to `fetch_data.py --archive`:
+
+```bash
+gh release download v1.0.0 --repo ryannL057/contraction-orbit-geometry \
+  --pattern mathematics-4594306-data.zip --dir /absolute/path/to/downloads
+```
+
+The default `fetch_data.py` download uses the public release URL and needs the
+repository to be public. CI uses its read-only repository token to download the
+same asset, then performs the same integrity checks.
+
 Use the original flat Data S1 archive from this repository's Release for this
 command. A differently packaged publisher ZIP has a different checksum. The
 original Code S1 and Data S1 ZIPs can also be assembled manually using their
