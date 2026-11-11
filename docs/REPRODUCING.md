@@ -80,9 +80,32 @@ The copy command intentionally refuses an existing `replay/` directory. Choose a
 new destination for another run. Add `--download-mnist` to the original replay
 command if the dataset is absent and you want torchvision to retrieve it.
 
-This path recomputes value iteration, the synthetic sweep, the monDEQ studies and
-their derived figures, then runs the original audit. Timings depend on hardware.
-Operator bounds are enclosed, while monDEQ states and margins use ordinary fp64
+The preserved `--full` runner recomputes value iteration, the synthetic sweep,
+the main monDEQ Picard/PR study, the decision-angle and three-step-window studies,
+the spectral cross-check, and the information-ball, directional-geometry and
+monDEQ summary figures. It then runs the original audit, which also consumes
+other records retained in the copied artifact.
+
+The following records have separate reproduction scripts and are **not rerun by
+`--full`**:
+
+| Additional record | Separate entry point |
+| --- | --- |
+| Cached-logit endpoint timing comparison | [measure_cached_endpoint.py](../artifact/measure_cached_endpoint.py) |
+| Explicit full-pair endpoint comparison | [measure_full_pair_rule.py](../artifact/measure_full_pair_rule.py) |
+| Directional gap and ceiling searches | [measure_all_future_gap.py](../artifact/measure_all_future_gap.py), [directional_ceiling.py](../artifact/directional_ceiling.py) |
+
+Their settings and record descriptions are in the original supplement manifest.
+For example, the cached-endpoint comparison can be rerun in the separate copy:
+
+```bash
+python replay/measure_cached_endpoint.py \
+  --checkpoint /absolute/path/mnist_fc_model_trained.pt \
+  --data /absolute/path/mnist \
+  --output replay/artifacts/mondeq_cached_endpoint.json
+```
+
+Timings depend on hardware. Operator bounds are enclosed, while monDEQ states and margins use ordinary fp64
 arithmetic. The experiment does not claim a fully interval-certified trajectory
 or demonstrate a runtime benefit from the directional window test.
 
