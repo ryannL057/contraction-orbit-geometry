@@ -4,6 +4,10 @@ The default entry is the exact mathematical verifier. Other levels add archived
 numerical records or recompute the application studies from external inputs.
 Use Python 3.12; the original execution environment was Python 3.12.13.
 
+The README uses a Unix shell for environment setup. On Windows, create the
+environment with `py -3.12 -m venv .venv` and activate it with
+`.venv\Scripts\Activate.ps1` in PowerShell.
+
 ## Mathematical checks
 
 ```bash

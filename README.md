@@ -1,32 +1,27 @@
 # Contraction orbit geometry
 
-**Given one observed update and a contraction bound, how far can future iterates move in a chosen direction?**
-
-Verification code, exact certificates, examples and numerical records for:
-
-**[Directional Extremal Geometry of Nonlinear Contraction Orbits from One Observed Transition](https://doi.org/10.3390/math14203744)**
-
-Ruian Lei, Yazhou Ren and Zenglin Xu · *Mathematics* **14**(20), 3744 (2026)
-
 [![Verification](https://github.com/ryannL057/contraction-orbit-geometry/actions/workflows/verify.yml/badge.svg)](https://github.com/ryannL057/contraction-orbit-geometry/actions/workflows/verify.yml)
 [![Paper DOI](https://img.shields.io/badge/DOI-10.3390%2Fmath14203744-blue)](https://doi.org/10.3390/math14203744)
 
-The paper studies globally defined Euclidean contractions that share an observed
-transition `F(u) = v` and a known Lipschitz upper bound `q < 1`. It gives sharp
-directional displacement bounds in specified parameter ranges, identifies
-attaining trajectories, and derives conditions that keep an affine margin
-positive over a finite window or the entire future.
+An iterative map has taken one step, `u -> v`, and we know a contraction bound
+`q < 1`. How far can the rest of the trajectory move in a particular direction?
+We study this question and use the resulting bounds to decide when an affine
+margin will stay positive at later iterates.
 
-![A later iterate can cross a boundary; changing the direction changes the worst future step.](artifact/artifacts/fig_directional_geometry.png)
+This is the code for **[Directional Extremal Geometry of Nonlinear Contraction
+Orbits from One Observed Transition](https://doi.org/10.3390/math14203744)**,
+by Ruian Lei, Yazhou Ren and Zenglin Xu, published in *Mathematics* (2026).
 
-*From the paper's accompanying figure data: a later iterate can cross a boundary
-that the first-future ball clears (left); changing the direction can make the
-first, second or third future step the worst one (right).*
+![A later iterate crosses a boundary, and the direction determines which future step is worst.](artifact/artifacts/fig_directional_geometry.png)
 
-## Start here
+*A later iterate can cross a boundary that the first-future ball clears (left).
+Even at the same contraction bound, a change of direction can make step 1, 2 or 3
+the worst one (right).*
 
-Use **Python 3.12**. The mathematical checks need only SymPy and mpmath; they do
-not use a GPU, model checkpoint, MNIST images or a network connection after setup.
+## Getting started
+
+Use Python 3.12. The example and mathematical checks run on a CPU; the only
+packages needed for those checks are SymPy and mpmath.
 
 ```bash
 git clone https://github.com/ryannL057/contraction-orbit-geometry.git
@@ -35,38 +30,36 @@ python3.12 -m venv .venv
 source .venv/bin/activate
 python -m pip install -r requirements.txt
 python examples/backward_bound.py
+```
+
+The example starts with `u = (0, 0)`, `v = (1, 0)` and `q = 4/5`. We want to know
+whether the first coordinate stays positive. It computes two lower bounds:
+
+```text
+Classical norm-only lower bound: -3
+Directional all-future lower bound (Theorem 3): 1/5
+```
+
+The positive directional bound settles the question for every compatible global
+Euclidean contraction in dimension at least two. The script also shows a map that
+attains `1/5` at its first future step. All calculations in this example use exact
+fractions.
+
+## Checking the results
+
+To run the paper's symbolic and rational certificate checks:
+
+```bash
 python reproduce.py
 ```
 
-On Windows, create the environment with `py -3.12 -m venv .venv` and activate it
-with `.venv\Scripts\Activate.ps1` in PowerShell.
+These checks use the certificates supplied with the paper and run without a model
+or dataset download. The [verification guide](artifact/THEOREM_VERIFICATION.md)
+connects each result to its code and proof, including the parameter ranges and
+analytic arguments that the scripts do not check.
 
-The example uses exact fractions with `q = 4/5`, `u = (0, 0)`, `v = (1, 0)` and
-the margin `m(x) = x[0]`. The classical norm-only bound gives a lower margin of
-`-3`; Theorem 3's directional bound gives `1/5`, certifying positivity at every
-future iterate and at the fixed point. An explicit compatible map attains `1/5`.
-
-`python reproduce.py` first checks the imported files against the published
-manifest, then runs **105 theory regression tests** and the fixed symbolic,
-rational and polynomial root-count checks. It does not search for certificates.
-These computations check the supplied evidence; the remaining analytic arguments
-are explained in the [theorem-to-verification map](artifact/THEOREM_VERIFICATION.md).
-
-## Choose a task
-
-| Goal | Command or entry point |
-| --- | --- |
-| Understand one directional guarantee | `python examples/backward_bound.py` |
-| Verify the mathematical evidence | `python reproduce.py` |
-| Check artifact file hashes only | `python reproduce.py verify` |
-| Locate a theorem's certificate and proof | [THEOREM_VERIFICATION.md](artifact/THEOREM_VERIFICATION.md) |
-| Audit the archived numerical studies | Follow the commands below |
-| Recompute the numerical studies from external inputs | [Reproduction guide](docs/REPRODUCING.md#recompute-the-numerical-studies) |
-
-### Audit the archived numerical studies
-
-Install the original numerical dependencies, fetch the optional trajectory, and
-run the supplied offline application audit:
+To check the archived value-iteration and monDEQ results, install the numerical
+dependencies and download the optional trajectory file (about 64 MB):
 
 ```bash
 python -m pip install -r requirements-full.txt
@@ -74,44 +67,14 @@ python fetch_data.py
 python reproduce.py audit
 ```
 
-The download is about **64 MB**. The downloader checks both the Data S1 archive
-and the extracted trajectory against their recorded SHA-256 digests. It extracts
-only the trajectory, preserves existing files, and skips the download when the
-correct file is already present. A local copy of the original release asset can
-also be used:
+For experiments using the original checkpoint and MNIST inputs, follow the
+[reproduction guide](docs/REPRODUCING.md). It lists what each script recomputes and
+which records are kept from the published run. The original supplementary files
+are also available in the [release](https://github.com/ryannL057/contraction-orbit-geometry/releases/tag/v1.0.0).
 
-```bash
-python fetch_data.py --archive /path/to/mathematics-4594306-data.zip
-```
+## Citation
 
-The archived audit needs no checkpoint or MNIST download. Recomputing the monDEQ
-study requires the external checkpoint and dataset described in the
-[reproduction guide](docs/REPRODUCING.md).
-
-## What is preserved
-
-`artifact/` contains the final Code S1 and Data S1 delivered on **15 October 2026**,
-assembled at their original relative paths. Imported file contents are unchanged.
-The Git checkout carries 141 of the original manifest's 142 files, plus the
-manifest itself. The one omitted file is the large numerical trajectory, obtained
-by `fetch_data.py`. All small mathematical certificates and figure data are
-included in the checkout.
-
-The [v1.0.0 release](https://github.com/ryannL057/contraction-orbit-geometry/releases/tag/v1.0.0)
-also supplies the original Code S1 ZIP, Data S1 ZIP, Document S1 PDF and a checksum
-list. [provenance.json](provenance.json) records their identities and the directory
-changes; [rights and provenance](RIGHTS_AND_PROVENANCE.md) explains the license
-scope and relationship to the publisher's supplement.
-
-The publication's claims retain their stated ranges. In particular, the code does
-not establish an all-angle, all-factor, all-future result. The monDEQ experiment
-uses ordinary double-precision states and margins, with an enclosed operator
-bound; it is not a fully interval-certified trajectory or a measured runtime
-speedup from the directional window test.
-
-## Cite the paper
-
-If you use the results, certificates or code, please cite:
+If you use the results or code in your research, please cite the paper:
 
 ```bibtex
 @article{lei2026directional,
@@ -126,17 +89,11 @@ If you use the results, certificates or code, please cite:
 }
 ```
 
-[CITATION.cff](CITATION.cff) sets the paper as the preferred citation. When exact
-software provenance matters, also record the repository release or commit used.
+## License and questions
 
-## License and contributions
+The Python code is available under the [MIT license](LICENSE). Published text,
+figures and data retain their CC BY 4.0 terms; see
+[rights and provenance](RIGHTS_AND_PROVENANCE.md) for details.
 
-Author-owned Python code and new repository documentation are available under
-the [MIT license](LICENSE). Published article and supplementary text, figures and
-data retain their CC BY 4.0 attribution terms; see
-[RIGHTS_AND_PROVENANCE.md](RIGHTS_AND_PROVENANCE.md).
-
-For a reproducibility issue, open an issue with the command, Python/dependency
-versions and complete error output. Improvements belong outside the frozen
-`artifact/` snapshot; scientific corrections should identify the affected result
-and appear in a new, documented version.
+If something does not run as expected, please open an issue with the command,
+your Python version and the error output.
