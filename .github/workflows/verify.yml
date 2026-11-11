@@ -1,0 +1,62 @@
+name: Verify
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  release:
+    types: [published]
+  workflow_dispatch:
+    inputs:
+      application_audit:
+        description: Also download and audit the archived numerical records
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  theory:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7
+        with:
+          python-version: '3.12.13'
+          cache: pip
+          cache-dependency-path: requirements.txt
+      - run: python -m pip install -r requirements.txt
+      - run: python -m unittest discover -s tests -v
+      - run: python examples/backward_bound.py
+      - run: python reproduce.py
+      - run: git diff --exit-code
+
+  application-audit:
+    if: github.event_name == 'release' || (github.event_name == 'workflow_dispatch' && inputs.application_audit)
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      MPLBACKEND: Agg
+      OMP_NUM_THREADS: '2'
+      OPENBLAS_NUM_THREADS: '2'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7
+        with:
+          python-version: '3.12.13'
+          cache: pip
+          cache-dependency-path: artifact/requirements_supplement.txt
+      - name: Install CPU numerical dependencies
+        run: |
+          python -m pip install torch==2.10.0 torchvision==0.25.0 --index-url https://download.pytorch.org/whl/cpu
+          python -m pip install -r requirements-full.txt
+      - run: python fetch_data.py
+      - run: python reproduce.py audit
+      - run: python reproduce.py verify --require-data
+      - run: git diff --exit-code

@@ -1,0 +1,42 @@
+cff-version: 1.2.0
+message: "If you use these results, certificates or code, please cite the paper below."
+type: software
+title: "Contraction orbit geometry: verification and reproduction code"
+version: 1.0.0
+date-released: 2026-11-10
+url: "https://github.com/ryannL057/contraction-orbit-geometry"
+repository-code: "https://github.com/ryannL057/contraction-orbit-geometry"
+license: MIT
+authors:
+  - family-names: Lei
+    given-names: Ruian
+    orcid: "https://orcid.org/0009-0008-0430-8949"
+  - family-names: Ren
+    given-names: Yazhou
+  - family-names: Xu
+    given-names: Zenglin
+keywords:
+  - contraction mappings
+  - nonlinear orbit geometry
+  - fixed-point iteration
+  - directional support
+  - exact certificates
+preferred-citation:
+  type: article
+  title: "Directional Extremal Geometry of Nonlinear Contraction Orbits from One Observed Transition"
+  authors:
+    - family-names: Lei
+      given-names: Ruian
+      orcid: "https://orcid.org/0009-0008-0430-8949"
+    - family-names: Ren
+      given-names: Yazhou
+    - family-names: Xu
+      given-names: Zenglin
+  journal: Mathematics
+  year: 2026
+  month: 10
+  volume: "14"
+  issue: "20"
+  start: "3744"
+  doi: "10.3390/math14203744"
+  url: "https://www.mdpi.com/2227-7390/14/20/3744"
