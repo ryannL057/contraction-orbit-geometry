@@ -1,0 +1,49 @@
+% Bounded-auxiliary-state certificate and disturbance identity.
+
+The two-block result in Appendix~\ref{sec:quotient} requires the comparison
+matrix to contract both components jointly. If the complementary
+coordinates stay bounded, their motion can be treated as a bounded input
+to the projected recurrence. This is the
+one-way case studied in input-to-state stability \citep{sontag1989smooth}
+and small-gain analysis \citep{jiang1994smallgain}.
+
+\begin{proposition}[Decision invariance with bounded complementary coordinates]
+\label{prop:cascade}
+Fix an anchor $h$, write $h_t=F_x^t(h)$, and let $\Pi$ project onto the decision
+coordinates. Suppose that for every $t$,
+\[
+ \norm{\Pi(F_x(h_t)-F_x(h))}
+ \le c_{11}\norm{\Pi(h_t-h)}
+      +c_{12}\norm{\Pi^\perp(h_t-h)},
+ \qquad \norm{\Pi^\perp(h_t-h)}\le B,
+\]
+where $0\le c_{11}<1$ and $c_{12}\ge0$. Let
+$\eta_\Pi=\norm{\Pi(F_x(h)-h)}$. Then
+\[
+ \norm{\Pi(h_t-h)}\le
+ R^{\mathrm{casc}}:=\frac{c_{12}B+\eta_\Pi}{1-c_{11}}
+ \quad\text{for every }t\ge0.
+\]
+If every pairwise decoder margin at $h$ exceeds its decision-space Lipschitz
+constant times $R^{\mathrm{casc}}$, no later iterate can change the decoded
+output.
+\end{proposition}
+
+\begin{proof}
+Let $A_t=\norm{\Pi(h_t-h)}$, so $A_0=0$. Adding and subtracting
+$\Pi F_x(h)$ in the update gives
+$A_{t+1}\le c_{11}A_t+c_{12}B+\eta_\Pi$. Induction yields
+\[
+ A_t\le(c_{12}B+\eta_\Pi)\sum_{r=0}^{t-1}c_{11}^r
+ \le R^{\mathrm{casc}}.
+\]
+The decoder depends only on the projected coordinates, so the strict margin
+comparisons keep every current class unique.
+\end{proof}
+
+The bound concerns the excursion of the complementary state, whose dynamics may
+expand or oscillate within $B$. The term $c_{12}B$ is the bounded input and
+$(1-c_{11})^{-1}$ the gain of the geometric sum. The proposition takes $B$ as
+supplied. A forward-invariant, star-shaped region can supply both the block
+bounds and $B$. The next subsection gives these conditions and a matching
+one-dimensional example.

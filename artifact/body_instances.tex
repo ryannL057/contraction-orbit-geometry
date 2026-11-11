@@ -1,0 +1,97 @@
+% Classical-certificate implementation audit, not a test of the new directional laws.
+
+On damped Picard candidates, the norm-only test accepts all 10,000 images
+at a mean index of 15.22. Every stopped output agrees with the step-300
+reference, and no accepted decision changes in the recorded continuation.
+Both outputs match the MNIST labels on $98.19\%$ of images.
+
+For the endpoint guarantee alone, the full-pair test accepts at a
+mean index of $11.84$ against $15.22$ for the norm-only ball, saving
+$3.38$ steps, a $1.285$-fold reduction in forward passes. It never accepts later
+on any image, and every accepted output agrees with the step-300 reference.
+The mean threshold ratio at the binding competitor is $0.481$, with mean
+cosine $0.094$. This ratio alone does not bound the number of steps saved:
+acceptance depends jointly on the evolving margin and increment. The
+Supplementary Materials give an exact counterexample to such a step bound.
+
+We compared norm-only, explicit-direction full-pair, and cached-logit
+full-pair checks on the same frozen checkpoint and test set.
+The two full-pair implementations agree at every one of the $3{,}000{,}000$
+recorded states, including their first acceptance indices.
+Across ten paired timing rounds, median complete-workload times are
+$0.09266$ seconds (norm-only), $0.11389$ (explicit direction), and
+$0.09257$ (cached logits).
+The median paired speedup of the cached rule over norm-only is $0.995$;
+these measurements show essentially equal runtime, not a speedup.
+Caching removes the extra decoder matrix product, but margin checks and
+active-batch bookkeeping still offset the saved iterations in this
+$87$-dimensional, ten-class model.
+The slower timing of the earlier explicit-direction implementation
+therefore does not represent an unavoidable cost of the test.
+The Supplementary Materials separate iteration, readout and check costs;
+Supplementary Section~\ref{app:mondeq-baselines} identifies each timing record.
+
+This comparison concerns only the endpoint.
+The norm-only ball also covers intermediate iterates; the full-pair endpoint
+region does not. Neither implementation tests the new all-future directional
+laws, whose factor and angle requirements are not met here
+(Section~\ref{sec:limitations}).
+
+\paragraph{Three-step window test.}
+The finite-step laws of Theorem~\ref{thm:angular-finite} do apply at
+$\bar q$, in every direction, for windows of two and three iterations.
+\texttt{measure\_window\_certification.py} replays the damped iteration from
+$z_0=0$ for $300$ iterations on all $10{,}000$ test images. At every iteration
+$s$ and for every competing class $j$, it takes $u=z_{s-1}$ and $v=z_s$. It
+then evaluates the exact test \eqref{eq:finite-window-margin} and the classical
+comparator $L_jd\sum_{k\le H}\bar q^k$. A state is certified when the test
+holds for every competitor. The replay reproduces the archived increments to
+within $8.4\times10^{-15}$ and the archived predictions exactly. The supports
+$b_2$ and $b_3$ come from the closed forms \eqref{eq:angular-two-param} and
+\eqref{eq:angular-three-param}, raised by $10^{-9}$. On $20{,}003$ cosines
+they agree with a dense angle scan to within $3.4\times10^{-10}$. The cosine
+is computed from the step direction; the cached-score identity of
+Section~\ref{sec:decisions-b} gives the same verdict at every state.
+
+\begin{table}[H]
+\caption{First iteration index at which each window test certifies the
+current decision, over the $10{,}000$ MNIST test images at
+$\bar q=0.902921159332$. The last column counts images on which the exact test
+certifies earlier than the classical comparator; it is never later.}
+\label{tab:mondeq-window}
+\centering
+\small
+\begin{tabular}{@{}cccccc@{}}
+\toprule
+$H$ & Test & Mean & Median & 10--90\% range & Earlier \\
+\midrule
+$2$ & exact \eqref{eq:finite-window-margin} & $7.57$ & $7$ & $5$--$10$ & $5{,}574$ \\
+$2$ & classical & $8.12$ & $8$ & $6$--$11$ & -- \\
+\addlinespace[3pt]
+$3$ & exact \eqref{eq:finite-window-margin} & $8.54$ & $8$ & $6$--$11$ & $8{,}926$ \\
+$3$ & classical & $9.43$ & $9$ & $7$--$12$ & -- \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+At $H=3$ the exact test also certifies $8{,}967$ states that the comparator
+misses ($5{,}584$ at $H=2$); the converse never occurs. Over pairs with
+$d>10^{-13}$, the cosine lies in $[-0.577,0.598]$. The classical radius is
+$1.07$ to $1.49$ times the exact one at $H=3$ (median $1.22$), and $1.05$ to
+$1.31$ at $H=2$ (median $1.14$). The pairwise gain concentrates at
+$0.1<c\le0.5$, where the certified share rises from $88.3\%$ to $90.2\%$ at
+$H=3$. Every certified window was checked against the recorded continuation.
+No decision changed in $2{,}894{,}618$ exact and $2{,}885{,}651$ classical
+certified windows. As above, $\bar q$ is enclosed but the fp64 trajectory is
+not certified, and no runtime was measured.
+
+The classical one-step test on released PR candidates accepts at mean
+index 5.10, compared with 18.65 for the released relative rule.
+All accepted outputs agree with the damped-Picard reference under fp64
+execution. The fixed-point decision and the unobserved PR path remain uncertified.
+The original within-sequence stopping comparisons, detailed empirical
+baselines and stopping curves are collected in
+Supplementary Section~\ref{app:mondeq-baselines}
+(Table~\ref{tab:mondeq-primary}, Figure~\ref{fig:mondeq-certification}).
+Those measurements illustrate implementation costs and observed agreement;
+they do not validate the new directional theorems.

@@ -1,0 +1,129 @@
+% Document S1: Supplementary Materials for the Mathematics article.
+%
+% Cross-references into the article resolve through main_mdpi.aux, so the
+% article must be compiled first.
+\documentclass[11pt]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,array,enumitem,graphicx,float}
+\graphicspath{{figs/}}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage{xr-hyper}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+% This document carries its own reference list, with S-prefixed citation
+% numbers so that they cannot be confused with the article's list.
+\renewcommand\citenumfont[1]{S#1}
+\renewcommand\bibnumfmt[1]{[S#1]}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\norm}[1]{\left\lVert #1 \right\rVert}
+\newcommand{\abs}[1]{\left\lvert #1 \right\rvert}
+% The [nocite] option imports the article's labels but not its citation numbers.
+\externaldocument[][nocite]{main_mdpi}[../Manuscript/main_mdpi.pdf]
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+% Supplementary numbering, so nothing collides with the article.
+\renewcommand{\thesection}{S\arabic{section}}
+\renewcommand{\thesubsection}{S\arabic{section}.\arabic{subsection}}
+\renewcommand{\thetheorem}{S\arabic{theorem}}
+\renewcommand{\theequation}{S\arabic{equation}}
+\renewcommand{\thetable}{S\arabic{table}}
+\renewcommand{\thefigure}{S\arabic{figure}}
+
+\title{Supplementary Materials for\\
+\emph{Directional Extremal Geometry of Nonlinear Contraction Orbits from One Observed Transition}}
+\author{Ruian Lei \and Yazhou Ren \and Zenglin Xu}
+\date{}
+
+\begin{document}
+\maketitle
+
+This document contains the classical baseline geometry and stopping rules,
+the complete numerical studies, additional directional diagnostics, and
+auxiliary proofs and implementation details. The article develops the three
+core geometric result groups and their mathematical proofs. The constructed
+examples here use the directional laws. Value iteration illustrates the
+classical bounds in $\ell_\infty$. The monDEQ study compares classical
+endpoint tests and evaluates the new finite-window directional test.
+Numbered results, equations, figures and sections
+in this document carry an $\mathrm S$ prefix; unprefixed references to
+numbered results refer to the article. Citation numbers in this document also
+carry an $\mathrm S$ prefix and refer to the reference list at the end of this
+document. Every work cited here is also included in the article reference list.
+
+The article and this document should be read together with Code S1.
+Its \nolinkurl{REVIEW_START_HERE.md} identifies the companion files;
+\nolinkurl{THEOREM_VERIFICATION.md} maps each theorem to its evidence.
+From the Code S1 root, run
+\begin{quote}\small\ttfamily
+\verb|python run_supplement.py --theory-only|
+\end{quote}
+This verifies fixed certificates and exact identities without loading a model
+or dataset or repeating a numerical search. The map identifies both the checks performed by the code and the analytic
+arguments to be read in the article.
+
+\section{Classical Geometry from an Observed Transition}
+\label{supp:baseline}
+\input{body_lead_cert}
+\input{body_orbit_geometry}
+
+\section{Baseline Decision Certificates}
+\label{supp:decisions}
+\input{body_certificate}
+
+\section{Numerical Studies}
+\label{sec:instances-b}
+\input{body_lead_inst}
+\input{body_stopping_demo}
+\input{body_value_iteration}
+\input{body_mondeq}
+\input{body_instances}
+
+\section{Additional Directional Results}
+\label{supp:directional-extensions}
+\input{supp_directional_extensions}
+
+\section{Directional Diagnostics and Application Scope}
+\label{sec:limits-b}
+\input{body_limits}
+
+\section{Further Related Work}
+\label{sec:related-b}
+\input{body_related}
+
+\input{supp_baseline_proofs}
+
+\section{Update Errors and Stopping Rules}
+\label{app:perturbed}
+\input{body_constants}
+
+\input{app_constants}
+
+\input{app_spectral}
+
+\input{supp_application_details}
+
+\input{supp_local}
+
+\input{supp_quotient}
+
+\section{Cost Accounting for the Reported Online Times}
+\label{supp:cost}
+
+\input{supp_cost}
+
+\bibliographystyle{../Manuscript/Definitions/mdpi}
+\bibliography{references_b}
+
+\end{document}

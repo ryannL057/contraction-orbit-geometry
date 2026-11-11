@@ -1,0 +1,8 @@
+{
+  "n": 10000,
+  "q_upper": 0.9029211593313204,
+  "qstar_median_at_15": 0.9199847339397945,
+  "fraction_above_q_upper_at_15": 0.7001,
+  "fraction_above_q_upper_at_20": 0.9531,
+  "fraction_above_q_upper_at_52": 1.0
+}

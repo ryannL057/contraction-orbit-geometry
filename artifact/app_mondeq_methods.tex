@@ -1,0 +1,42 @@
+\subsection{Damping, Factor Selection, and Released Solver Equations}
+\label{app:mondeq-methods}
+
+\textbf{Damping preserves the fixed points.}
+Write $y=Wh+Ux+b$ and consider one coordinate. An undamped fixed point has
+either $h_i=y_i>0$ or $h_i=0\ge y_i$, so it also satisfies
+$h_i=\max\{(1-\alpha)h_i+\alpha y_i,0\}$ for $0<\alpha\le1$.
+Conversely, a positive fixed coordinate of the damped equation gives
+$h_i=(1-\alpha)h_i+\alpha y_i$ and hence $h_i=y_i$; a zero coordinate
+gives $y_i\le0$. Thus both maps have the same fixed-point set.
+
+\textbf{Factor selection and reusable setup.}
+We evaluate an outward bound on $\norm{M_\alpha}_2$ at 197 ascending grid
+points from $0.02$ to $1.00$. The smallest bound is selected, with ties
+resolved in favour of the smaller $\alpha$. This uses only the checkpoint
+operator and selects $\alpha=0.17$ before calibration or test trajectories
+are loaded. The full grid, both upper routes and an independent
+high-precision diagnostic are supplied with the reproducibility record.
+The diagnostic does not enter the bound. The operator bound, damping choice
+and pairwise decoder constants are computed once per checkpoint; online
+comparisons exclude this reusable setup.
+
+\textbf{Released Peaceman--Rachford equations.}
+Let $z_k$ be the PR state, $u_k$ the auxiliary state, $c_x=Ux+b$ the input
+bias, and $\alpha_{\rm PR}=1$ the released step size. One update is
+\[
+ \begin{aligned}
+ u_{k+1/2}&=2z_k-u_k,\\
+ z_{k+1/2}&=\bigl((1+\alpha_{\rm PR})I
+                 -\alpha_{\rm PR}W\bigr)^{-1}
+                 (u_{k+1/2}+\alpha_{\rm PR}c_x),\\
+ u_{k+1}&=2z_{k+1/2}-u_{k+1/2},
+ \qquad z_{k+1}=\operatorname{ReLU}(u_{k+1}).
+ \end{aligned}
+\]
+We use the public defaults $z_0=u_0=0$, relative tolerance $10^{-5}$ and
+at most 50 updates. The trajectory and its hyperparameters are not tuned.
+At each candidate $z_{k+1}$, one damped Picard evaluation
+$v=F_{x,0.17}(z_{k+1})$ supplies the state for the strict test.
+The PR inverse factorisation is accounted for separately from common setup.
+
+\subsection{Additional Stopping Comparisons and Diagnostics}

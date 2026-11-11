@@ -1,0 +1,792 @@
+{
+  "schema_version": 4,
+  "claim_level": "operator-enclosed evaluation with ordinary fp64 trajectory scalars",
+  "not_claimed": "end-to-end certification of the ideal parameter map or executed fp64 trajectory",
+  "checkpoint": "mnist_fc_model_trained.pt",
+  "checkpoint_sha256": "3297f30ef04a1c03de09af0b41f097ab72a3fe1d65810a182b54882c88a6e0f2",
+  "exact_real_operator_semantics": "final stored fp64 damped matrix interpreted coefficientwise as real; assembly rounding excluded",
+  "damped_operator_sha256": "daa26c92b069f4f880800385e1ca5f453083e46b6d47a3bf31207dc7c6da142c",
+  "pr_inverse_sha256": "8f0ba9c3d13c7d2845f0e93c20c377f2f9a4edc5cbaa88a84b4d72ef3a9eb3ab",
+  "recurrence_identifier": "stored-fp64 dense ReLU Picard map with selected alpha and checkpoint-derived operator",
+  "m": 1.0,
+  "alpha": 0.16999999999999998,
+  "alpha_selection": {
+    "count": 197,
+    "minimum": 0.02,
+    "maximum": 1.0,
+    "criterion": "minimum outward sigma_max upper enclosure before trajectory evaluation",
+    "tie_break": "smallest alpha",
+    "selected_index_zero_based": 30,
+    "trajectory_data_observed": false,
+    "grid_csv": "artifacts/mondeq_alpha_grid.csv",
+    "grid_csv_sha256": "a770ce217b9f776d03b88b7da85ae9d6962a60365701390c14672a93bf7e5270"
+  },
+  "q_upper": 0.9029211593313204,
+  "q_reported_upward_12dp": 0.902921159332,
+  "q_raw_svd": 0.90292115932784,
+  "q_rayleigh_lower": 0.9029205731854645,
+  "spectral_enclosure": {
+    "schur_upper": 3.1807229435680253,
+    "svd_residual_upper": 0.9029211593313204,
+    "selected_upper": 0.9029211593313204,
+    "selected_route": "svd_residual",
+    "rayleigh_lower": 0.9029205731854645,
+    "raw_svd_observation": 0.90292115932784,
+    "rounding_method": "round-to-nearest fp64 error bounds followed by outward numpy.nextafter steps"
+  },
+  "enclosure_width": 5.861458559630606e-07,
+  "cost_of_rigour": 3.4804381598974032e-12,
+  "n": 10000,
+  "budget": 60,
+  "horizon": 300,
+  "batch_size": 512,
+  "calibration": {
+    "split": "MNIST training split",
+    "start": 50000,
+    "n": 10000,
+    "test_disjoint": true,
+    "training_independent": false,
+    "checkpoint_training_note": "the released training script loads train=True without a held-out subset, so these images may have participated in checkpoint training",
+    "candidate_grid": "1025 empirical quantiles of calibration relative increments",
+    "zero_flip_selection": "maximise (coverage, -mean stopping index, threshold) among zero-post-stop-change candidates",
+    "zero_flip_threshold": 0.011019074919845115,
+    "matched_mean_selection": "full coverage; minimise absolute difference from calibration operator-enclosed Picard-test mean; ties choose smaller threshold",
+    "matched_mean_threshold": 0.015134147391375303,
+    "rules": {
+      "operator_enclosed_picard_test": {
+        "coverage": 1.0,
+        "n_released": 10000,
+        "mean": 14.8658,
+        "median": 14.0,
+        "p90": 18.0,
+        "p99": 22.0,
+        "max": 35,
+        "later_changed": 0,
+        "accuracy_at_stop": 0.9995
+      },
+      "calibration_zero_flip_relative": {
+        "coverage": 1.0,
+        "n_released": 10000,
+        "mean": 16.3467,
+        "median": 16.0,
+        "p90": 17.0,
+        "p99": 18.0,
+        "max": 18,
+        "later_changed": 0,
+        "accuracy_at_stop": 0.9995
+      },
+      "calibration_matched_mean_relative": {
+        "coverage": 1.0,
+        "n_released": 10000,
+        "mean": 14.8658,
+        "median": 15.0,
+        "p90": 15.0,
+        "p99": 16.0,
+        "max": 17,
+        "later_changed": 1,
+        "accuracy_at_stop": 0.9994
+      }
+    }
+  },
+  "test_split": "complete MNIST test set in canonical order",
+  "accuracy_at_horizon": 0.9819,
+  "rules": {
+    "operator_enclosed_picard_test": {
+      "coverage": 1.0,
+      "n_released": 10000,
+      "mean": 15.2159,
+      "median": 15.0,
+      "p90": 18.0,
+      "p99": 27.0,
+      "max": 52,
+      "later_changed": 0,
+      "accuracy_at_stop": 0.9819
+    },
+    "damped_picard_released_relative_1e-5": {
+      "coverage": 1.0,
+      "n_released": 10000,
+      "mean": 50.5067,
+      "median": 50.0,
+      "p90": 53.0,
+      "p99": 56.0,
+      "max": 59,
+      "later_changed": 0,
+      "accuracy_at_stop": 0.9819
+    },
+    "calibration_zero_flip_relative": {
+      "coverage": 1.0,
+      "n_released": 10000,
+      "mean": 16.3417,
+      "median": 16.0,
+      "p90": 17.0,
+      "p99": 18.0,
+      "max": 18,
+      "later_changed": 19,
+      "accuracy_at_stop": 0.9825
+    },
+    "calibration_matched_mean_relative": {
+      "coverage": 1.0,
+      "n_released": 10000,
+      "mean": 14.8622,
+      "median": 15.0,
+      "p90": 15.0,
+      "p99": 16.0,
+      "max": 17,
+      "later_changed": 24,
+      "accuracy_at_stop": 0.9824
+    },
+    "prediction_stable_3": {
+      "coverage": 1.0,
+      "n_released": 10000,
+      "mean": 3.1397,
+      "median": 3.0,
+      "p90": 3.0,
+      "p99": 5.0,
+      "max": 7,
+      "later_changed": 1017,
+      "accuracy_at_stop": 0.8943
+    },
+    "prediction_stable_5": {
+      "coverage": 1.0,
+      "n_released": 10000,
+      "mean": 5.3414,
+      "median": 5.0,
+      "p90": 6.0,
+      "p99": 9.0,
+      "max": 12,
+      "later_changed": 448,
+      "accuracy_at_stop": 0.9488
+    },
+    "absolute_0.01": {
+      "coverage": 1.0,
+      "n_released": 10000,
+      "mean": 33.029,
+      "median": 33.0,
+      "p90": 35.0,
+      "p99": 36.0,
+      "max": 38,
+      "later_changed": 1,
+      "accuracy_at_stop": 0.9818
+    },
+    "absolute_0.001": {
+      "coverage": 1.0,
+      "n_released": 10000,
+      "mean": 44.3326,
+      "median": 44.0,
+      "p90": 46.0,
+      "p99": 49.0,
+      "max": 51,
+      "later_changed": 0,
+      "accuracy_at_stop": 0.9819
+    },
+    "absolute_0.0001": {
+      "coverage": 1.0,
+      "n_released": 10000,
+      "mean": 55.7089,
+      "median": 56.0,
+      "p90": 58.0,
+      "p99": 61.0,
+      "max": 65,
+      "later_changed": 0,
+      "accuracy_at_stop": 0.9819
+    },
+    "pr_candidate_operator_enclosed_test": {
+      "coverage": 1.0,
+      "n_released": 10000,
+      "mean": 5.1014,
+      "median": 5.0,
+      "p90": 6.0,
+      "p99": 9.0,
+      "max": 16,
+      "step_300_reference_differences": 0,
+      "accuracy_at_stop": 0.9819
+    },
+    "pr_released_relative_1e-5": {
+      "coverage": 1.0,
+      "n_released": 10000,
+      "mean": 18.649,
+      "median": 19.0,
+      "p90": 19.0,
+      "p99": 20.0,
+      "max": 23,
+      "step_300_reference_differences": 0,
+      "accuracy_at_stop": 0.9819
+    }
+  },
+  "peaceman_rachford": {
+    "source": "released dense MONPeacemanRachford equations",
+    "alpha": 1.0,
+    "max_iter": 50,
+    "relative_threshold": 1e-05,
+    "initial_state": "state=0 and auxiliary=0",
+    "hyperparameter_tuning": false,
+    "candidate_verification": "one damped Picard evaluation at every candidate; the claim concerns the fixed-point decision, not the PR path"
+  },
+  "qstar_contribution": {
+    "median_margin_growth_from_step_2": 3.950401773218626,
+    "median_increment_decrease_from_step_2": 12.148684820968143,
+    "median_margin_to_increment_ratio_growth_from_step_2": 51.670741706593674
+  },
+  "radius_over_realised_tail": {
+    "min": 2.3476759543148233,
+    "p10": 2.60137874264931,
+    "p25": 2.6681815379637324,
+    "median": 2.7473593980486086,
+    "p75": 2.838611209441698,
+    "p90": 2.9304534541681138,
+    "p95": 2.991984941084194,
+    "p99": 3.1201050043783662,
+    "max": 3.424630450882219,
+    "mean": 2.7590198287031855
+  },
+  "certified_radius": {
+    "min": 0.001437987586351291,
+    "p10": 1.7775091513673604,
+    "p25": 2.789621430267483,
+    "median": 3.7724972809699375,
+    "p75": 4.954158495412184,
+    "p90": 6.113609430144489,
+    "p95": 6.933672291460274,
+    "p99": 8.521465453757509,
+    "max": 11.132018208254626,
+    "mean": 3.8961305807766564
+  },
+  "realised_audit_tail": {
+    "min": 0.0004971466275252229,
+    "p10": 0.6458319757369406,
+    "p25": 1.008595243757025,
+    "median": 1.3697180435202765,
+    "p75": 1.8018984116892263,
+    "p90": 2.2333934721634634,
+    "p95": 2.530762465727029,
+    "p99": 3.097363801728834,
+    "max": 3.9460880119120496,
+    "mean": 1.4165664049857956
+  },
+  "trace_kernel_timing_seconds": {
+    "calibration_iteration_and_decoder": 0.6033432907424867,
+    "calibration_picard_test_check": 0.37697513098828495,
+    "test_iteration_and_decoder": 0.6826130711706355,
+    "test_picard_test_check": 0.40576659911312163,
+    "pr_candidate_generation": 0.070034887525253,
+    "pr_picard_verifier": 0.08115665439981967
+  },
+  "setup_timing_seconds": {
+    "checkpoint_digest_and_warm_cache_load": {
+      "median": 0.0008429150329902768,
+      "p25": 0.0008249387028627098,
+      "p75": 0.0008541060378775001,
+      "raw": [
+        0.0008857731008902192,
+        0.0008238049922510982,
+        0.0008163029560819268,
+        0.0008541770512238145,
+        0.00085365807171911,
+        0.0008538929978385568,
+        0.0008321719942614436,
+        0.0008238799637183547,
+        0.0008281149202957749,
+        0.0009158130269497633
+      ]
+    },
+    "fp64_conversion_and_operator_assembly": {
+      "median": 9.14459815248847e-05,
+      "p25": 8.974349475465715e-05,
+      "p75": 9.484254405833781e-05,
+      "raw": [
+        9.969098027795553e-05,
+        8.954200893640518e-05,
+        8.848891593515873e-05,
+        9.174901060760021e-05,
+        9.114295244216919e-05,
+        9.42290062084794e-05,
+        9.504705667495728e-05,
+        9.034795220941305e-05,
+        8.499098476022482e-05,
+        0.00010580592788755894
+      ]
+    },
+    "alpha_grid_outward_enclosure": {
+      "median": 0.14634447800926864,
+      "p25": 0.1460772884893231,
+      "p75": 0.14688074521836825,
+      "raw": [
+        0.14592972199898213,
+        0.14588197600096464,
+        0.14632975298445672,
+        0.1472383619984612,
+        0.14635920303408056,
+        0.1460734229767695,
+        0.14608888502698392,
+        0.14799254899844527,
+        0.14667046396061778,
+        0.14695083897095174
+      ]
+    },
+    "decoder_pairwise_lipschitz": {
+      "median": 3.585248487070203e-05,
+      "p25": 3.483000909909606e-05,
+      "p75": 3.780928091146052e-05,
+      "raw": [
+        3.2463110983371735e-05,
+        3.47070163115859e-05,
+        3.798597026616335e-05,
+        3.756105434149504e-05,
+        3.519898746162653e-05,
+        3.568700049072504e-05,
+        3.327906597405672e-05,
+        3.6017969250679016e-05,
+        3.872497472912073e-05,
+        3.789202310144901e-05
+      ]
+    },
+    "pr_inverse_factorisation": {
+      "median": 0.00013600551756098866,
+      "p25": 0.0001303987519349903,
+      "p75": 0.00014045723946765065,
+      "raw": [
+        0.00013023498468101025,
+        0.0001286580227315426,
+        0.00014392007142305374,
+        0.00014061597175896168,
+        0.0001345979981124401,
+        0.0001308900536969304,
+        0.00012921902816742659,
+        0.00013741303700953722,
+        0.00014562695287168026,
+        0.00013998104259371758
+      ]
+    },
+    "required_total": {
+      "median": 0.14730689499992877,
+      "p25": 0.1470523862808477,
+      "p75": 0.14791444651200436,
+      "raw": [
+        0.14694871904794127,
+        0.14683113805949688,
+        0.147273656912148,
+        0.14822275598999113,
+        0.14734013308770955,
+        0.14705815608613193,
+        0.14705046301241964,
+        0.148943861015141,
+        0.14762363699264824,
+        0.1480113830184564
+      ]
+    }
+  },
+  "setup_timing_protocol": {
+    "warmups": 2,
+    "repeats": 10,
+    "os_page_cache_flushed": false,
+    "checkpoint_cache_state": "warm after untimed warm-up rounds; OS page cache not flushed",
+    "required_flow": "checkpoint SHA-256 and load; fp64 conversion and operator assembly; all 197 outward enclosures and alpha selection; decoder pairwise Lipschitz constants",
+    "solver_specific_setup": "PR inverse factorisation is timed separately and excluded from the common required_total",
+    "required_total_measurement": "wall clock around the complete flow, not a sum of component medians",
+    "excluded": "MNIST loading, empirical calibration, trajectories, raw SVD, Rayleigh lower bound, and independent 70-digit cross-check"
+  },
+  "optional_diagnostic_timing_seconds": {
+    "selected_operator_raw_svd_and_rayleigh_lower": 0.0020951320184394717,
+    "independent_70_digit_crosscheck": "measured by the separate cross-check program, not included here"
+  },
+  "online_in_memory_solver_timing_seconds": {
+    "reference_300": {
+      "median": 0.2462691749096848,
+      "p25": 0.24601168552180752,
+      "p75": 0.2464339536963962,
+      "raw": [
+        0.24648035794962198,
+        0.24598409002646804,
+        0.24629474093671888,
+        0.2465948819881305,
+        0.24628084688447416,
+        0.24704244604799896,
+        0.24625750293489546,
+        0.2457497949944809,
+        0.24589716095943004,
+        0.24609447200782597
+      ],
+      "speedup_vs_reference_300": 1.0,
+      "paired_speedup_raw": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    "operator_enclosed_picard_test": {
+      "median": 0.09668572602095082,
+      "p25": 0.09637451826711185,
+      "p75": 0.09697279080864973,
+      "raw": [
+        0.09698883804958314,
+        0.0969215229852125,
+        0.09644843905698508,
+        0.0969627849990502,
+        0.09732616599649191,
+        0.09697612607851624,
+        0.09621260699350387,
+        0.09644992905668914,
+        0.09629253600724041,
+        0.09634987800382078
+      ],
+      "speedup_vs_reference_300": 2.5477041917810728,
+      "paired_speedup_raw": [
+        2.5413270527441005,
+        2.5379717780951325,
+        2.553641545107842,
+        2.5431909983871237,
+        2.5304690096736295,
+        2.547456328044928,
+        2.559513879002597,
+        2.5479520555172175,
+        2.553647158497732,
+        2.5541752320440616
+      ]
+    },
+    "damped_picard_released_relative_1e-5": {
+      "median": 0.1300332309328951,
+      "p25": 0.12979169946629554,
+      "p75": 0.13030230000731535,
+      "raw": [
+        0.13014602195471525,
+        0.1297815729631111,
+        0.13063453801441938,
+        0.12968707201071084,
+        0.13033233804162592,
+        0.1296126829693094,
+        0.130616300040856,
+        0.13021218590438366,
+        0.12992043991107494,
+        0.12982207897584885
+      ],
+      "speedup_vs_reference_300": 1.8932752034545106,
+      "paired_speedup_raw": [
+        1.8938754657855439,
+        1.8953699235590722,
+        1.8853723117965402,
+        1.9014607868374442,
+        1.8896372963540045,
+        1.906005187057932,
+        1.8853504720151126,
+        1.8873025845287466,
+        1.8926749411234773,
+        1.8956288017357015
+      ]
+    },
+    "pr_candidate_operator_enclosed_test": {
+      "median": 0.05394266953226179,
+      "p25": 0.05391876242356375,
+      "p75": 0.054007326456485316,
+      "raw": [
+        0.05468235700391233,
+        0.05409516498912126,
+        0.05392711702734232,
+        0.05391754989977926,
+        0.05395822203718126,
+        0.053891979972831905,
+        0.05396464990917593,
+        0.053922399994917214,
+        0.05364595993887633,
+        0.05402155197225511
+      ],
+      "speedup_vs_reference_300": 4.5637995364112145,
+      "paired_speedup_raw": [
+        4.50749330230932,
+        4.54724724614365,
+        4.567177971183619,
+        4.573555038136851,
+        4.564287657861821,
+        4.584029871838784,
+        4.563311414960608,
+        4.557471385132071,
+        4.583703250712688,
+        4.555486894086594
+      ]
+    },
+    "pr_released_relative_1e-5": {
+      "median": 0.08901991852326319,
+      "p25": 0.08892366391955875,
+      "p75": 0.08914915277273394,
+      "raw": [
+        0.08901000407058746,
+        0.08915574999991804,
+        0.08894958696328104,
+        0.08885240706149489,
+        0.08902983297593892,
+        0.08915249502751976,
+        0.08873815706465393,
+        0.08913912600837648,
+        0.08935102401301265,
+        0.08891502290498465
+      ],
+      "speedup_vs_reference_300": 2.7683370682096133,
+      "paired_speedup_raw": [
+        2.769130959191464,
+        2.7590378638135418,
+        2.768925065817236,
+        2.775331475459768,
+        2.766273266524421,
+        2.771009896826123,
+        2.7751027413773555,
+        2.7569239906097756,
+        2.7520351744778973,
+        2.7677490706019907
+      ]
+    },
+    "calibration_zero_flip_relative": {
+      "median": 0.04478263150667772,
+      "p25": 0.04468020176864229,
+      "p75": 0.04494888198678382,
+      "raw": [
+        0.044609544915147126,
+        0.04497501999139786,
+        0.04463283403310925,
+        0.044725861051119864,
+        0.044761955039575696,
+        0.0448704679729417,
+        0.04480330797377974,
+        0.045132653904147446,
+        0.044664982007816434,
+        0.0451903420034796
+      ],
+      "speedup_vs_reference_300": 5.503690350773149,
+      "paired_speedup_raw": [
+        5.525282950508868,
+        5.469349209261411,
+        5.5182411395613835,
+        5.51347422258193,
+        5.502012739763671,
+        5.5056801769255745,
+        5.496413413916063,
+        5.445055270102293,
+        5.5053679617826266,
+        5.445731567795548
+      ]
+    },
+    "calibration_matched_mean_relative": {
+      "median": 0.04084626748226583,
+      "p25": 0.04077233749558218,
+      "p75": 0.04085065104300156,
+      "raw": [
+        0.040766200982034206,
+        0.040847872965969145,
+        0.040846797986887395,
+        0.040851577068679035,
+        0.040766731020994484,
+        0.040854988037608564,
+        0.04085992299951613,
+        0.04078915691934526,
+        0.04070604604203254,
+        0.040845736977644265
+      ],
+      "speedup_vs_reference_300": 6.03304051909191,
+      "paired_speedup_raw": [
+        6.046193955091539,
+        6.021955910198809,
+        6.029719661643593,
+        6.036361376540226,
+        6.041221376264922,
+        6.04681234566969,
+        6.026871439229381,
+        6.024880472043491,
+        6.040801916882809,
+        6.02497323386572
+      ]
+    },
+    "absolute_0.0001": {
+      "median": 0.12565691047348082,
+      "p25": 0.125585456029512,
+      "p75": 0.12577508547110483,
+      "raw": [
+        0.12559479800984263,
+        0.12657002999912947,
+        0.12565803993493319,
+        0.12569098791573197,
+        0.12580311798956245,
+        0.12558234203606844,
+        0.12587496696505696,
+        0.1255304579390213,
+        0.12522184301633388,
+        0.12565578101202846
+      ],
+      "speedup_vs_reference_300": 1.9592603754496012,
+      "paired_speedup_raw": [
+        1.962504513366117,
+        1.94346236647143,
+        1.960039652570201,
+        1.96191378616148,
+        1.9576688624276182,
+        1.9671750187382715,
+        1.9563659786560805,
+        1.9576905798739168,
+        1.9636922364044374,
+        1.9584810983290013
+      ]
+    }
+  },
+  "direct_paired_speedups": {
+    "picard_test_vs_damped_relative": {
+      "definition": "damped_picard_released_relative_1e-5 wall time / operator_enclosed_picard_test wall time",
+      "median": 1.3446343033980739,
+      "raw": [
+        1.3418659772806159,
+        1.3390376973637952,
+        1.3544494788270858,
+        1.3374932662256058,
+        1.339129479798102,
+        1.336542180127603,
+        1.3575798860712196,
+        1.3500495767897405,
+        1.3492264852314824,
+        1.3474026295155321
+      ]
+    },
+    "pr_verifier_vs_pr_relative": {
+      "definition": "pr_released_relative_1e-5 wall time / pr_candidate_operator_enclosed_test wall time",
+      "median": 1.6487843429566515,
+      "raw": [
+        1.6277645834509127,
+        1.6481278875449885,
+        1.6494407983683144,
+        1.6479310952862614,
+        1.6499771418448645,
+        1.654281306280887,
+        1.6443756646990728,
+        1.6531001219674724,
+        1.665568555671635,
+        1.6459175950859475
+      ]
+    }
+  },
+  "online_timing_protocol": {
+    "warmups": 2,
+    "repeats": 10,
+    "active_batch_compaction": true,
+    "inputs_preloaded": true,
+    "schedule": "complete rounds with rotating policy order; paired median speedups",
+    "common_recurrence_note": "all damped-Picard rows use the same alpha=0.17 recurrence; the released relative row imports only its threshold. PR rows use the released PR equations and the same fixed point",
+    "excluded": "checkpoint-level setup, PR inverse factorisation, and data loading"
+  },
+  "setup_break_even": {
+    "formula": "median required setup / (median reference_300 online time - median operator-enclosed Picard-test online time)",
+    "setup_median_seconds": 0.14730689499992877,
+    "online_savings_per_workload_seconds": 0.14958344888873398,
+    "images_per_workload": 10000,
+    "workloads": 0.9847807099935327,
+    "images": 9847.807099935328
+  },
+  "total_reproduction_wall_seconds": 17.494348190026358,
+  "environment": {
+    "python": "3.12.13",
+    "torch": "2.10.0+cu128",
+    "numpy": "2.2.6",
+    "platform": "Linux-5.15.0-25-generic-x86_64-with-glibc2.35",
+    "cpu": "Intel(R) Core(TM) i9-14900K",
+    "torch_num_threads": 24,
+    "dtype": "float64",
+    "device": "cpu",
+    "autocast_enabled_cpu": false,
+    "mixed_precision_used": false,
+    "tf32_used": false,
+    "tf32_applicability": "not applicable: every archived kernel runs on CPU",
+    "flush_denormal_disabled": true,
+    "rounding_backend": "round-to-nearest fp64 kernels with gamma_n error inflation and numpy.nextafter outward final steps; no FPU rounding-mode switch",
+    "torch_build_config": "PyTorch built with:\n  - GCC 13.3\n  - C++ Version: 201703\n  - Intel(R) oneAPI Math Kernel Library Version 2024.2-Product Build 20240605 for Intel(R) 64 architecture applications\n  - Intel(R) MKL-DNN v3.7.1 (Git Hash 8d263e693366ef8db40acc569cc7d8edf644556d)\n  - OpenMP 201511 (a.k.a. OpenMP 4.5)\n  - LAPACK is enabled (usually provided by MKL)\n  - NNPACK is enabled\n  - CPU capability usage: AVX2\n  - Build settings: BLAS_INFO=mkl, BUILD_TYPE=Release, COMMIT_SHA=449b1768410104d3ed79d3bcfe4ba1d65c7f22c0, CUDA_VERSION=12.8, CUDNN_VERSION=9.10.2, CXX_COMPILER=/opt/rh/gcc-toolset-13/root/usr/bin/c++, CXX_FLAGS= -fvisibility-inlines-hidden -DUSE_PTHREADPOOL -DNDEBUG -DUSE_KINETO -DLIBKINETO_NOROCTRACER -DLIBKINETO_NOXPUPTI=ON -DUSE_FBGEMM -DUSE_FBGEMM_GENAI -DUSE_PYTORCH_QNNPACK -DUSE_XNNPACK -DSYMBOLICATE_MOBILE_DEBUG_HANDLE -O2 -fPIC -DC10_NODEPRECATED -Wall -Wextra -Werror=return-type -Werror=non-virtual-dtor -Werror=range-loop-construct -Werror=bool-operation -Wnarrowing -Wno-missing-field-initializers -Wno-unknown-pragmas -Wno-unused-parameter -Wno-strict-overflow -Wno-strict-aliasing -Wno-stringop-overflow -Wsuggest-override -Wno-psabi -Wno-error=old-style-cast -faligned-new -Wno-maybe-uninitialized -fno-math-errno -fno-trapping-math -Werror=format -Wno-dangling-reference -Wno-error=dangling-reference -Wno-stringop-overflow, LAPACK_INFO=mkl, PERF_WITH_AVX=1, PERF_WITH_AVX2=1, TORCH_VERSION=2.10.0, USE_CUDA=ON, USE_CUDNN=ON, USE_CUSPARSELT=1, USE_GFLAGS=OFF, USE_GLOG=OFF, USE_GLOO=ON, USE_MKL=ON, USE_MKLDNN=ON, USE_MPI=OFF, USE_NCCL=1, USE_NNPACK=ON, USE_OPENMP=ON, USE_ROCM=OFF, USE_ROCM_KERNEL_ASSERT=OFF, USE_XCCL=OFF, USE_XPU=OFF, \n",
+    "numpy_build_config": {
+      "Compilers": {
+        "c": {
+          "name": "gcc",
+          "linker": "ld.bfd",
+          "version": "10.2.1",
+          "commands": "cc"
+        },
+        "cython": {
+          "name": "cython",
+          "linker": "cython",
+          "version": "3.1.0",
+          "commands": "cython"
+        },
+        "c++": {
+          "name": "gcc",
+          "linker": "ld.bfd",
+          "version": "10.2.1",
+          "commands": "c++"
+        }
+      },
+      "Machine Information": {
+        "host": {
+          "cpu": "x86_64",
+          "family": "x86_64",
+          "endian": "little",
+          "system": "linux"
+        },
+        "build": {
+          "cpu": "x86_64",
+          "family": "x86_64",
+          "endian": "little",
+          "system": "linux"
+        }
+      },
+      "Build Dependencies": {
+        "blas": {
+          "name": "scipy-openblas",
+          "found": true,
+          "version": "0.3.29",
+          "detection method": "pkgconfig",
+          "include directory": "/opt/_internal/cpython-3.12.7/lib/python3.12/site-packages/scipy_openblas64/include",
+          "lib directory": "/opt/_internal/cpython-3.12.7/lib/python3.12/site-packages/scipy_openblas64/lib",
+          "openblas configuration": "OpenBLAS 0.3.29  USE64BITINT DYNAMIC_ARCH NO_AFFINITY Haswell MAX_THREADS=64",
+          "pc file directory": "/project/.openblas"
+        },
+        "lapack": {
+          "name": "scipy-openblas",
+          "found": true,
+          "version": "0.3.29",
+          "detection method": "pkgconfig",
+          "include directory": "/opt/_internal/cpython-3.12.7/lib/python3.12/site-packages/scipy_openblas64/include",
+          "lib directory": "/opt/_internal/cpython-3.12.7/lib/python3.12/site-packages/scipy_openblas64/lib",
+          "openblas configuration": "OpenBLAS 0.3.29  USE64BITINT DYNAMIC_ARCH NO_AFFINITY Haswell MAX_THREADS=64",
+          "pc file directory": "/project/.openblas"
+        }
+      },
+      "Python Information": {
+        "path": "/tmp/build-env-sgs8db9u/bin/python",
+        "version": "3.12"
+      },
+      "SIMD Extensions": {
+        "baseline": [
+          "SSE",
+          "SSE2",
+          "SSE3"
+        ],
+        "found": [
+          "SSSE3",
+          "SSE41",
+          "POPCNT",
+          "SSE42",
+          "AVX",
+          "F16C",
+          "FMA3",
+          "AVX2"
+        ],
+        "not found": [
+          "AVX512F",
+          "AVX512CD",
+          "AVX512_KNL",
+          "AVX512_KNM",
+          "AVX512_SKX",
+          "AVX512_CLX",
+          "AVX512_CNL",
+          "AVX512_ICL"
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,119 @@
+We study an iteration $x_{t+1}=F(x_t)$ on $\R^n$ through two pieces of
+information only: a certified bound $q<1$ on the Euclidean Lipschitz constant
+of $F$, and one observed transition $F(u)=v$. Picard iteration for a
+contractive fixed-point equation is the classical instance
+\citep[Chap.~12]{ortega2000iterative}. A damped Picard map of a monotone
+operator equilibrium layer \citep{winston2020mondeq} also fits, provided its
+Euclidean Lipschitz constant has a certified upper bound below one
+(Section~\ref{sec:decisions-b} and Document~S1). Such computations often stop
+at a budget or a tolerance and read an output from the current state.
+That output may be affine: a class score margin, a linear constraint value,
+or an output functional.
+
+Convergence to a unique fixed point \citep{banach1922operations} does not
+determine whether an affine readout keeps its sign along the way.
+Even exact fixed-point localization leaves this question open.
+Starting from a positive readout at $v$, we seek a guarantee for a prescribed
+future window or for every later stopping time. This requires the largest
+possible displacement toward its zero hyperplane. Let
+$\mathcal R_k$ be the set of all possible $k$th iterates $F^k(v)$ as $F$ ranges over
+the maps consistent with the two pieces of information, and put
+$d=\norm{v-u}_2$. The largest displacement of the $k$th iterate in the
+direction $-a$, for a unit vector $a$,
+\[
+ \sup_{F}\ \langle -a,\,F^k(v)-v\rangle ,
+\]
+is the support function of $\mathcal R_k-v$ at $-a$; knowing it for every $a$
+determines the closed convex hull of $\mathcal R_k$. It controls the decrease of an affine readout: if
+$m(z)=m(v)+L\langle a,z-v\rangle$ with $L>0$, then $L$ times this
+support is the largest possible loss of margin at step $k$.
+Comparing that loss with $m(v)$ gives an exact condition for strict
+positivity. Taking the support over all later iterates and the fixed point
+gives the corresponding all-future condition (Section~\ref{sec:decisions-b}).
+
+Classical enclosures provide only part of this information. The Picard
+estimate places every $\mathcal R_k$ and the fixed point in the ball of radius
+$qd/(1-q)$ about $v$. It is a valid enclosure of the whole trajectory, but it
+uses only the length of the observed step and does not in general give the
+sharp directional support once the full transition is known. Two sets are
+known exactly. The first is $\mathcal R_1=B(v,qd)$. The second is the set of possible
+fixed points, the Apollonius ball
+$S=\{z:\norm{z-v}_2\le q\norm{z-u}_2\}$ \citep[Lemma~2.1]{huanginterior},
+the uncertainty set of the limit in the sense of information-based complexity
+\citep{traub1988ibc,sikorski1987complexity}. Neither of these two sets
+encloses the intermediate iterates.
+
+In the following example, the first step and every compatible fixed point
+have positive readouts, but the second step can have a negative one.
+In the plane, take $q=25/28$,
+$u=(-1,0)$, $v=0$ and the affine readout $m(z)=z_1+9/10$. The readout is
+positive on $\mathcal R_1$ and at least $227/530$ on $S$, so the endpoint is certified
+to have a positive margin. Yet an explicit affine contraction consistent with
+the observation gives $m(F^2(v))=-87/3920<0$ (Section~\ref{sec:two-step} and Figure~\ref{fig:directional-geometry}(a)), and
+the Picard ball, of radius $25/3$, cannot certify the sign either way.
+We determine the closed convex hulls of $\mathcal R_2$ and $\mathcal R_3$
+on stated ranges of $q$, and the support of the whole future orbit on a
+specified range of factors and directions.
+
+What constrains the intermediate iterates is that a single map generates
+every state. The observed
+pair and the future states must satisfy the Lipschitz inequality for every
+pair of inputs, including inputs that are not consecutive in time. By the
+Kirszbraun--Valentine theorem, these pairwise inequalities are also
+sufficient: any finite trajectory that satisfies them comes from a map
+defined on all of $\R^n$ \citep{kirszbraun1934transformationen,valentine1945extension}. Bounding the steps one
+at a time drops the inequalities between non-consecutive times. At the second
+iterate this overstates the backward displacement by up to a factor of two.
+The factor is attained at $q=1/2$, where chaining allows $q+q^2=3/4$ in units
+of $d$, whereas the true maximum is $3/8$.
+
+Performance estimation supplies a framework for formulating these constraints
+with Gram matrices and dual certificates
+\citep{drori2014performance,taylor2017interpolation,ryu2020ospep}.
+Scaled relative graphs give related geometry for operator secants
+\citep{ryu2022srg,padoan2026srg}. Here we solve the resulting directional
+orbit problem: we obtain exact support values, separate the effects of
+nonlinearity and dimension, and identify the trajectories forced by equality.
+Supplementary Section~\ref{sec:related-b} compares the related frameworks in more detail.
+
+Each finite-step result has a matching upper bound and attaining map.
+A weighted sum of the pairwise inequalities expresses the support gap as a
+nonnegative quadratic form in trajectory deviations plus nonnegative slack
+terms. An explicit map on all of $\R^n$ attains the bound. When the
+quadratic form is positive definite, it also gives trace rigidity and
+near-extremal stability. Control of the whole future requires a further
+argument: finite-step certificates and a tail estimate must exclude every
+remaining iterate.
+
+We answer three questions for $n\ge2$; Table~\ref{tab:directional-regimes} records the exact parameter
+ranges.
+\begin{enumerate}[label=(\roman*),leftmargin=*,itemsep=3pt,topsep=3pt]
+\item \emph{How far can the second iterate move opposite the observed step?}
+Theorem~\ref{thm:two-step-backward} gives the exact value over nonlinear, one-dimensional and affine
+maps. Below $q=1/2$, nonlinearity matters: a V-shaped map of the line beats
+every affine map. Above $q=1/2$, dimension matters: a planar rotation beats
+every map of the line.
+\item \emph{What are the convex hulls of $\mathcal R_2$ and $\mathcal R_3$?} Theorem~\ref{thm:angular-finite} gives
+their support functions in every direction, for $q\ge1/2$ and $q\ge4/5$
+respectively. Scaled planar rotations attain them. For directions not
+parallel to the observed step, no other trajectory does, and Corollary~\ref{cor:near-extremal}
+bounds how far a nearly extremal trajectory can be from the rotation. A
+planar reflection shows that the third-step result needs a lower bound on
+$q$.
+\item \emph{Can a later iterate exceed the sharp first-step bound?} The
+first iterate moves at most $qd$ in any direction, and this bound is
+attained. Opposite the observed step, a later iterate can exceed $qd$ exactly
+when $q>q_\dagger\approx0.8532$ (Theorem~\ref{thm:all-future-backward}).
+The third step crosses first, about $3.84\times10^{-4}$ below the second-step
+threshold. Although this gap is small, it shows that checking two steps does
+not certify the entire future; a tail argument is also needed.
+Theorem~\ref{thm:threshold-curve} characterizes the same property on a restricted
+directional range, with a computer-assisted proof of sufficiency. Theorem~\ref{thm:angular-future} determines the exact all-future
+support on a smaller range; each of the first three steps can be the farthest
+as the direction varies. Table~\ref{tab:directional-regimes} states both ranges.
+\end{enumerate}
+
+Section~\ref{sec:cert-b} fixes the setting. Sections~3--5 prove (i)--(iii); Appendices~A--C
+contain the longer proofs, and Table~\ref{tab:proof-map} marks which steps are analytic and
+which are computer-assisted. Section~\ref{sec:decisions-b} turns the results into tests for
+affine decisions, and Section~7 lists open questions.

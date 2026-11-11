@@ -1,0 +1,34 @@
+\section{Details of the Spectral Upper Enclosure}
+\label{app:spectral-proof}
+
+The SVD-residual bound in Supplementary Section~\ref{sec:constants-b} accounts for both
+factorization error and loss of orthogonality. Write
+$E=M-\widetilde U\widetilde S\widetilde V^{\mathsf H}$. Submultiplicativity
+and Weyl's inequality give
+\[
+ \norm{M}_2\le
+ \norm{\widetilde U}_2\,\widetilde s_1\,
+ \norm{\widetilde V}_2+\norm{E}_2
+ \le
+ \norm{\widetilde U}_2\,\widetilde s_1\,
+ \norm{\widetilde V}_2+\norm{E}_F.
+\]
+Since
+$\norm{\widetilde U}_2^2\le1+\norm{\widetilde U^{\mathsf H}\widetilde
+U-I}_2\le1+\varepsilon_U$, and analogously for $\widetilde V$, this yields
+the main-text formula. Upward evaluation of the product residual and the two
+orthogonality defects makes the formula an upper enclosure. Taking its
+minimum with the outward Schur bound preserves that property
+\citep{stewartsun1990,higham2002accuracy}.
+
+A small eigenpair residual alone does not provide such an enclosure.
+For $G=M^\top M$ and a unit vector $v$, the proposed shortcut
+\[
+  \lambda_{\max}(G) \;\overset{?}{\le}\;
+  v^\top Gv+\norm{Gv-(v^\top Gv)v}
+\]
+is false. With $G=\operatorname{diag}(2,1)$ and $v=e_2$, its right-hand
+side is $1$ although $\lambda_{\max}(G)=2$. A small residual places some
+eigenvalue near the Rayleigh quotient; it need not locate the largest one.
+Singular-value estimates and truncated power iterations can be used as
+diagnostics. A certified remainder is needed to turn them into upper bounds.

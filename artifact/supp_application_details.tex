@@ -1,0 +1,202 @@
+\section{Details of the Numerical Studies}
+\label{app:mondeq-baselines}
+
+\subsection{Sensitivity to the Contraction Upper Bound}
+\label{sec:qbar-sweep}
+
+To isolate how a conservative contraction bound delays stopping, consider
+the scalar map
+\[
+  F(h)=1+r(h-1),\qquad r=0.9,\qquad h_0=-1,
+\]
+with fixed point $h^\ast=1$ and decision boundary $h=0$. The trajectory is
+$h_k=1-2r^k$. We keep this trajectory fixed and sweep only the certified bound
+$\bar q\in[r,0.999]$. At state $h_k$, the Picard radius divided by the exact
+remaining distance is
+\[
+ \frac{R_{k-1}(\bar q)}{\abs{h^\ast-h_k}}
+ =\frac{\bar q(1-r)}{r(1-\bar q)}.
+\]
+The ratio is one at the exact factor and grows as $(1-\bar q)^{-1}$ when the
+supplied bound approaches one.
+
+With the exact factor, the strict orbit-closure rule first accepts at
+state 14 (Figure~\ref{fig:qbar-sweep}). As the supplied bound approaches
+one, both the radius and the acceptance index diverge; at $\bar q=0.999$ the
+radius is already $111\times$ the exact tail, and at $\bar q=0.99$ it is
+$11\times$. Because the trajectory never changes, this comparison isolates the
+effect of a loose upper bound.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.82\linewidth]{fig_synthetic_qbar_sweep.pdf}
+\caption{Effect of the certified contraction upper bound on a fixed scalar
+trajectory with true factor $r=0.9$. The left curve gives the first state that
+passes the strict rule. The right curve gives the Picard radius divided by the
+exact tail radius; its axis is logarithmic.}
+\label{fig:qbar-sweep}
+\end{figure}
+
+\subsection{Detailed monDEQ Empirical Baselines}
+\label{app:mondeq-detail}
+
+Table~\ref{tab:mondeq-baselines} gives the complete policy-level breakdown.
+
+\input{app_mondeq_methods}
+
+The original timings (Table~\ref{tab:mondeq-primary}) are recorded in
+\nolinkurl{mondeq_mnist10k.json}.
+The script \nolinkurl{reproduce_mondeq_mnist.py} generates them.
+The separate endpoint comparison uses
+\nolinkurl{measure_full_pair_rule.py} and is recorded in
+\nolinkurl{mondeq_full_pair_endpoint.json}: its full-pair and norm-only
+medians are $0.11196$ and $0.08397$ seconds, respectively. The later
+three-way comparison, including cached logits, uses
+\nolinkurl{measure_cached_endpoint.py} and
+\nolinkurl{mondeq_cached_endpoint.json}. Each record contains its own
+norm-only baseline and repeated timing samples; the reported runtime ratios
+compare policies within the same record.
+
+\begin{table}[H]
+\caption{Stopping comparisons on all 10,000 MNIST test images. Mean and median
+refer to the acceptance index. For Picard rows, ``Differences'' counts
+post-stop changes by step 300; for PR rows it counts stopped-output differences
+from the same step-300 reference. Paired gains compare policies within the same
+candidate sequence. All rows have 100\% coverage and $98.19\%$ accuracy
+against the MNIST labels. Online times are median seconds for one complete
+10,000-image test-set workload, excluding reusable setup. These are the
+original stopping-policy timings, separate from the full-pair endpoint
+comparison. Only the operator
+factor is enclosed. The released relative rule is run here on the damped
+Picard recurrence without the release's cap of $50$ updates, which
+$48.4$ percent of the images reach; the PR rows use the released solver at
+its own defaults.}
+\label{tab:mondeq-primary}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabular}{@{}
+>{\raggedright\arraybackslash}p{0.135\linewidth}
+>{\raggedright\arraybackslash}p{0.23\linewidth}
+>{\raggedleft\arraybackslash}p{0.07\linewidth}
+>{\raggedleft\arraybackslash}p{0.075\linewidth}
+>{\raggedleft\arraybackslash}p{0.11\linewidth}
+>{\raggedleft\arraybackslash}p{0.14\linewidth}
+>{\raggedleft\arraybackslash}p{0.10\linewidth}@{}}
+\toprule
+\textbf{Candidate sequence} & \textbf{Stopping policy} & \textbf{Mean} & \textbf{Median} & \textbf{Differences} & \textbf{Online time (s)} & \textbf{Paired gain} \\
+\midrule
+Damped Picard & Picard--margin test & 15.22 & 15 & 0 & 0.09669 & $1.34\times$ \\
+\addlinespace[3pt]
+Damped Picard & Released relative threshold $10^{-5}$ & 50.51 & 50 & 0 & 0.13003 & baseline \\
+\addlinespace[3pt]
+Released PR & Candidate + one-step test & 5.10 & 5 & 0 & 0.05394 & $1.65\times$ \\
+\addlinespace[3pt]
+Released PR & Released relative rule $10^{-5}$ & 18.65 & 19 & 0 & 0.08902 & baseline \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.98\linewidth]{fig_mondeq_certification.pdf}
+\caption{Stopping curves for 10,000 MNIST test images. (a) The Picard--margin
+test and empirical policies on the same damped Picard recurrence. (b) The
+one-step test on candidates from the released PR solver and its released
+relative rule. Legend counts are post-stop changes for Picard and differences
+from the common step-300 reference for PR. The test stops between the two
+fitted thresholds in mean index and has no recorded later change, whereas
+the fitted thresholds have 19 and 24; those thresholds also score $98.25$ and
+$98.24$ percent against the norm-only rule's $98.19$, the accuracy of the
+converged decision. Curves use fp64 states and margins with an enclosed
+contraction factor.}
+\label{fig:mondeq-certification}
+\end{figure}
+
+\begin{table}[h]
+\caption{Detailed stopping policies on the complete test set. ``Later
+changes'' counts a post-stop prediction difference by step 300. All rows have
+100\% coverage. Calibration and heuristic rows are empirical baselines and
+carry no deterministic guarantee.}
+\label{tab:mondeq-baselines}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabular}{@{}
+>{\raggedright\arraybackslash}p{0.19\textwidth}
+>{\raggedright\arraybackslash}p{0.30\textwidth}
+>{\raggedleft\arraybackslash}p{0.08\textwidth}
+>{\raggedleft\arraybackslash}p{0.08\textwidth}
+>{\raggedleft\arraybackslash}p{0.13\textwidth}
+>{\raggedleft\arraybackslash}p{0.10\textwidth}@{}}
+\toprule
+\textbf{Rule} & \textbf{Threshold or condition} & \textbf{Mean} & \textbf{Median} & \textbf{Later changes} & \textbf{Accuracy} \\
+\midrule
+Picard test (enclosed $\bar q$) & $q_t^\ast>\bar q$ & 15.22 & 15 & 0 & 98.19\% \\
+\addlinespace[3pt]
+Damped-Picard relative & $10^{-5}$ & 50.51 & 50 & 0 & 98.19\% \\
+\addlinespace[3pt]
+Calibration zero-change relative & $0.0110191$ & 16.34 & 16 & 19 & 98.25\% \\
+\addlinespace[3pt]
+Calibration matched-mean relative & $0.0151341$ & 14.86 & 15 & 24 & 98.24\% \\
+\addlinespace[3pt]
+Prediction unchanged & 5 steps & 5.34 & 5 & 448 & 94.88\% \\
+\addlinespace[3pt]
+Absolute increment & $10^{-2}$ & 33.03 & 33 & 1 & 98.18\% \\
+\addlinespace[3pt]
+Absolute increment & $10^{-3}$ & 44.33 & 44 & 0 & 98.19\% \\
+\addlinespace[3pt]
+Absolute increment & $10^{-4}$ & 55.71 & 56 & 0 & 98.19\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Observed-tail diagnostics.}
+For damped Picard candidates, the acceptance index has median 15, 90th
+percentile 18, 99th percentile 27, and maximum 52. At acceptance, the Picard
+radius divided by the largest recorded future displacement ranges from 2.35 to
+3.42; its mean, median, 90th-percentile, and 99th-percentile values are 2.76,
+2.75, 2.93, and 3.12. For PR candidates, the corresponding acceptance-index
+summary is median 5, 90th percentile 6, 99th percentile 9, and maximum 16.
+Along the damped Picard trajectory, the median normalised margin grows by
+$3.95\times$ and the median increment falls by $12.15\times$ before
+acceptance. At steps 15, 20, and 52, respectively, $70.01\%$, $95.31\%$, and
+$100\%$ of examples satisfy $q_t^\ast>\bar q$.
+
+The gap between the bound and the observed displacement suggests that
+additional information about the map could sharpen the test.
+Proposition~\ref{prop:optimal} shows why the same three observed quantities
+alone cannot support a smaller uniform bound. Figure~\ref{fig:mondeq-qstar}
+separates the shrinking increment from the widening margin; the increment
+undergoes the larger relative change.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.92\linewidth]{fig_mondeq_qstar.pdf}
+\caption{Why the Picard test accepts. (a) Median and 10th--90th percentile band
+of the decision threshold $q_t^\ast$; acceptance occurs above the enclosed
+$\bar q$. (b) Median normalised margin and increment relative to their step-2
+values. The vertical line marks the median acceptance step, $t=15$.}
+\label{fig:mondeq-qstar}
+\end{figure}
+
+\textbf{Operator diagnostics.}
+For the selected damped matrix, the outward Schur and SVD-residual routes give
+$3.180722943569$ and $0.902921159332$. Their minimum is the reported upper
+bound. It lies $3.4804\times10^{-12}$ above an independent 70-decimal-digit
+calculation and within $5.9\times10^{-7}$ of a Rayleigh lower bound. These two
+comparisons diagnose tightness and are excluded from the enclosure calculation.
+
+\textbf{Floating-point conditions.}
+For unit roundoff $u$ and $nu<1$, the standard model bounds a length-$n$ dot
+product by
+\[
+ |\operatorname{fl}(x^\top y)-x^\top y|
+ \le \frac{nu}{1-nu}\sum_i|x_i y_i|.
+\]
+A program-level use of Proposition~\ref{prop:robust} must combine such local bounds
+with a forward-invariant state region. The final comparison rounds margins
+down and Lipschitz constants, increments, contraction factors, and radii up.
+Flush-to-zero handling, TF32, and mixed-precision matrix modes require separate
+analysis; outward rounding of only the final scalar comparison cannot recover
+bounds omitted earlier in the computation.

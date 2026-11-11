@@ -1,0 +1,53 @@
+% Sharp all-future half-space threshold; not a full reachable-set theorem.
+\subsection{An Exact Threshold Decides When the First Step Bounds Every Later Step}
+\label{sec:all-future-backward}
+
+The first future step can move at most $qd$ in the backward direction. On the
+line, that value also bounds the rest of the orbit. Higher dimensions allow a
+later excursion to exceed it. The next theorem gives the exact transition,
+and reveals that as the contraction factor grows, the third step breaks the
+bound before the second step does.
+
+\begin{samepage}
+\begin{theorem}[Sharp all-future backward threshold]
+\label{thm:all-future-backward}
+Retain the Euclidean setting of Theorem~\ref{thm:two-step-backward} and let
+$n\ge2$. Let $q_\dagger$ be the unique root in $(0.853,0.8532)$ of
+\begin{equation}
+ \psi(q)=q,\qquad
+ \psi(q):=\frac{q^2}{2}+\frac{(9q^2-2)^{3/2}}{27}+\frac7{54}.
+ \label{eq:backward-critical}
+\end{equation}
+Numerically, $q_\dagger\approx0.85316953$. The bound
+\begin{equation}
+ \langle-\xi,F^k(v)-v\rangle\le qd\quad\text{for every }k\ge0
+ \label{eq:backward-all-future}
+\end{equation}
+holds uniformly over all globally defined maps with $F(u)=v$ and
+$\operatorname{Lip}_2(F)\le q$ if and only if $q\le q_\dagger$.
+In this regime the bound is attained after one future step and also holds at
+every compatible fixed point. For each $q>q_\dagger$, a planar affine
+contraction violates \eqref{eq:backward-all-future} at $k=3$.
+\end{theorem}
+\end{samepage}
+
+The threshold is invisible to a two-step analysis. It satisfies
+$q_\dagger<(2+\sqrt2)/4$, the factor at which the second-step support first
+exceeds $q$. The gap is approximately $3.84\times10^{-4}$: a small interval
+remains safe through two future steps but fails at the third.
+The upper bound covers nonlinear contractions in every
+stated dimension, while a planar affine map attains the violating excursion.
+
+An all-future proof must control the steps left open by the sharp
+finite-step formulas. The argument proceeds in order. The first step attains
+$qd$. The second satisfies
+$\beta_2(q)\le q$ below $(2+\sqrt2)/4$, hence throughout the relevant range.
+Appendix~\ref{app:all-future-backward} proves the sharp third-step value
+$\psi(q)$ for $q\ge4/5$, supplies an exact rational upper certificate for the
+fourth step, and bounds every later iterate through the classical fixed-point
+region. Together, the finite certificates and analytic tail bound exclude all
+competing steps below $q_\dagger$.
+
+This theorem resolves the supporting half-space aligned with the observed
+step. Tilting the boundary creates a second parameter: it changes both the
+support and the future time at which that support is attained.

@@ -1,0 +1,65 @@
+\section{Sufficient Conditions beyond Global Contraction}
+\label{sec:local-b}
+\label{supp:local}
+
+\input{body_local}
+
+\subsection{Bounded Auxiliary State}
+\label{sec:cascade-b}
+\input{body_cascade}
+
+\subsection{Further Bounded-Input Results}
+\label{app:cascade-support}
+
+\begin{corollary}[Region form]
+\label{cor:cascade-region}
+Let $S$ be star-shaped about $h$, with $F_x(S)\subseteq S$ and $h\in S$.
+Suppose $F_x$ is continuously differentiable on an open neighbourhood of $S$.
+If $0\le c_{11}<1$, $c_{12}\ge 0$, and
+\[
+ \sup_{z\in S}\norm{\Pi DF_x(z)\Pi}_2\le c_{11},
+ \quad
+ \sup_{z\in S}\norm{\Pi DF_x(z)\Pi^\perp}_2\le c_{12},
+ \quad
+ \sup_{z\in S}\norm{\Pi^\perp(z-h)}\le B,
+\]
+then Proposition~\ref{prop:cascade} applies.
+\end{corollary}
+
+\begin{proof}
+Forward invariance keeps the orbit in $S$. Because $S$ is star-shaped about
+$h$, the segment from $h$ to each orbit point lies in $S$. Integrating the two
+displayed Jacobian blocks along that segment yields the finite-difference
+inequality in Proposition~\ref{prop:cascade}; the trapping-region bound supplies
+$B$.
+\end{proof}
+
+These conditions separately bound contraction in the projected coordinates,
+coupling from the complementary coordinates, and the size of the trapping
+region. If the model exposes an auxiliary input directly, a bound on that input
+can replace $c_{12}B$. The same scalar recursion gives a sharp bound.
+
+\begin{proposition}[Sharp bound for a bounded auxiliary input]
+\label{prop:authority}
+Let $y_{t+1}=G(y_t,u_t)$ and $y'_{t+1}=G(y'_t,u'_t)$ start from the same
+decision-core state. Suppose $G$ is $c_{11}$-contractive in its first argument,
+where $0\le c_{11}<1$, and
+$\norm{G(y,u_t)-G(y,u'_t)}\le V$ for all admissible $y,t$, where $V\ge0$. Then
+\[
+ \norm{y_t-y'_t}\le \frac{V(1-c_{11}^t)}{1-c_{11}}
+ \le\frac{V}{1-c_{11}}.
+\]
+The limiting value is approached as the exact supremum in one dimension by
+$G(y,u)=c_{11}y+u$ with a constant input difference of magnitude $V$.
+Thus no certificate that covers all such input sequences can use a smaller
+worst-case radius.
+\end{proposition}
+
+\begin{proof}
+Writing $D_t=\norm{y_t-y'_t}$ gives $D_0=0$ and
+$D_{t+1}\le c_{11}D_t+V$. Summing the geometric recursion proves the bound. For
+the stated scalar map, choose two constant inputs whose difference has magnitude
+$V$ and a common initial state; equality holds at every finite $t$ and tends to
+$V/(1-c_{11})$.
+\end{proof}
+

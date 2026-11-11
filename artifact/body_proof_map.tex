@@ -1,0 +1,50 @@
+\begin{table}[!t]
+\caption{Proof dependencies and verification status. A: an analytic argument
+given in the paper. R: finite exact rational comparisons, with the data
+printed in the paper. C: a computer-assisted exact root-count or
+root-isolation step, whether or not its polynomial is printed. Code S1
+rechecks the stated identities and certificates; it is not a formal
+verification of every analytic argument.}
+\label{tab:proof-map}
+\centering\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}
+>{\raggedright\arraybackslash}p{0.15\linewidth}
+>{\raggedright\arraybackslash}p{0.31\linewidth}
+>{\raggedright\arraybackslash}p{0.22\linewidth}
+>{\raggedright\arraybackslash}p{0.26\linewidth}@{}}
+\toprule
+Result & Upper bound & Attainment or obstruction & Later iterates / status \\
+\midrule
+Theorem~\ref{thm:two-step-backward}
+& Two SOS identities and affine comparison (Section~\ref{sec:two-step})
+& Scalar V-map and planar rotation, Section~\ref{sec:two-step}
+& Finite step; A \\
+\addlinespace[4pt]
+Theorem~\ref{thm:angular-finite}, Corollary~\ref{cor:near-extremal}
+& Gram identities \eqref{eq:angular-two-identity}--\eqref{eq:angular-three-identity}; positive remainders
+& Planar rotations, Appendix A.2; equality fixes the trace
+& Finite steps; A \\
+\addlinespace[4pt]
+Theorem~\ref{thm:all-future-backward}
+& Theorems~\ref{thm:two-step-backward}--\ref{thm:angular-finite}; fourth-step integer matrix
+& First-step reflection; third-step rotation above $q_\dagger$, Appendix B.4
+& Endpoint tail estimate, Appendix B; A + R \\
+\addlinespace[4pt]
+Theorem~\ref{thm:threshold-curve}
+& Theorem~\ref{thm:angular-finite}; seven rational certificates, Tables~\ref{tab:third-ladder}--\ref{tab:fourth-ladder}
+& Explicit rotations prove necessity, Appendix C.5 (A)
+& Lemma~\ref{lem:curve-tail}; sufficiency A + R + C \\
+\addlinespace[4pt]
+Theorem~\ref{thm:angular-future}
+& Theorem~\ref{thm:angular-finite}; fourth-step certificate, Appendix A.3
+& First-step map or planar rotation, Appendix A.4
+& Analytic tail and rational cutoffs, Appendix A.4; A + R \\
+\addlinespace[4pt]
+Example~\ref{ex:reflection-nonrotation}
+& Rotation comparison by degree-12 polynomial
+& Explicit planar reflection, Section~\ref{sec:rotation-failure} (A)
+& Finite step; comparison C \\
+\bottomrule
+\end{tabular}
+\end{table}

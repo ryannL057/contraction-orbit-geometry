@@ -1,0 +1,213 @@
+% Decision consequences of the orbit geometry.
+\subsection{Decision Margins and the Classical Picard Rule}
+\label{sec:rule}
+
+The preceding supports bound the motion of a compatible orbit. A stopping rule
+asks whether that motion can cross a decision boundary. The difference between
+two scores is their decision margin: positivity keeps the current winner, zero
+is a tie, and negativity reverses their ordering. An affine margin changes only
+along the normal controlled above. We now derive the classical norm-only rule
+and identify when it is exact. Fix the external input $x$ and write $u=h_t$,
+$v=h_{t+1}=F_x(u)$ and $d_t=\norm{v-u}$.
+
+Each directional support controls one affine margin. With several outputs, the
+test checks every winner--competitor pair whose normal lies in the relevant
+theorem's regime; the normal enters through $c=\langle a,\xi\rangle$. It accepts
+only when every margin exceeds its largest possible loss. The decision then
+survives every compatible map in the stated regime. Failure to accept means
+only that a decision-changing compatible orbit has not been excluded.
+
+The decoder returns $P$ categorical outputs. For position
+$p\in\{1,\ldots,P\}$ and class $\kappa$ in its class set $\mathcal C_p$, let
+$z_{p,\kappa}(h)$ be the logit at state $h$. The predicted class at position $p$ is
+\[
+  \kappa_p(h):=\arg\max_{\kappa\in\mathcal C_p}z_{p,\kappa}(h),
+  \qquad
+  \mathrm{dec}(h):=(\kappa_1(h),\ldots,\kappa_P(h)).
+\]
+The rule requires a unique winner at every position and rejects ties, so it
+does not depend on the implementation's tie-breaking convention.
+
+For an affine decoder, $z_{p,\kappa}(h)=w_{p,\kappa}^{\top}h+b_{p,\kappa}$ with a linear
+functional $w_{p,\kappa}$ and a bias $b_{p,\kappa}\in\R$. Fix the current winner
+$\kappa_p=\kappa_p(h)$. For each competitor $j\in\mathcal C_p\setminus\{\kappa_p\}$ define
+the margin and its Lipschitz constant,
+\[
+  m_{p,\kappa_pj}(h):=z_{p,\kappa_p}(h)-z_{p,j}(h),
+  \qquad
+  L_{p,\kappa_pj}:=\norm{w_{p,\kappa_p}-w_{p,j}}_\ast ,
+\]
+so that $\abs{m_{p,\kappa_pj}(u)-m_{p,\kappa_pj}(v)}\le L_{p,\kappa_pj}\norm{u-v}$ for all
+$u,v$. By duality, $m_{p,\kappa_pj}(h)/L_{p,\kappa_pj}$ is exactly the distance from $h$
+to the hyperplane where classes $\kappa_p$ and $j$ tie: H\"older's inequality gives
+the lower bound and a norming vector attains it. The distance from $h$ to the
+nearest tie boundary is
+\[
+  \mu(h):=\min_{1\le p\le P}
+  \min_{j\in\mathcal C_p\setminus\{\kappa_p\}}
+  \frac{m_{p,\kappa_pj}(h)}{L_{p,\kappa_pj}} .
+\]
+Thus $\mu(h)$ measures the distance to the nearest possible change of winner
+in the chosen norm. A pair with $L_{p,\kappa_pj}=0$ and positive margin has no tie
+boundary and is omitted; if every pair is omitted the decoder is constant and
+$\mu(h):=+\infty$. For a nonlinear decoder, $L_{p,\kappa_pj}$ denotes a certified
+Lipschitz upper bound on the region of interest, and the ratio lower-bounds the
+boundary distance.
+
+A set is \emph{safe} when the current winners remain unique throughout it.
+Enclosing only the fixed point certifies its output; enclosing the whole future
+also certifies every later readout. The rule accepts once the relevant orbit
+lies in a safe set. Unless stated otherwise, \emph{safe} and \emph{certificate}
+refer to the orbit closure and exclude ties.
+
+The Picard ball of Lemma~\ref{lem:tail} now gives the classical sufficient
+test, with $R_t=q\,d_t/(1-q)$.
+
+\begin{proposition}[Picard--margin rule]
+\label{prop:cert}
+Under Lemma~\ref{lem:tail}, suppose each position $p$ predicts $\kappa_p$ at
+$h_{t+1}$. If
+\[
+  m_{p,\kappa_pj}(h_{t+1})\ge L_{p,\kappa_pj}R_t
+  \qquad\text{for every }p\text{ and }j\in\mathcal C_p\setminus\{\kappa_p\},
+\]
+then every finite future iterate decodes to the same output. If every
+inequality is strict, the same classes are also the unique winners at
+$h^\ast$, and the rule is safe for the orbit closure.
+\end{proposition}
+
+The proof applies the Lipschitz bound to each margin: along the finite orbit
+each margin loses less than $L_{p,\kappa_pj}R_t$, and at $h^\ast$ it loses at
+most that amount. The affine decoder supplies the closed form of
+$L_{p,\kappa_pj}$, while contraction supplies the orbit bound. Each position can
+be checked separately; the full output is certified when all positions pass.
+
+Let $\mu_t:=\mu(h_{t+1})$. Rearranging the strict comparison gives two
+equivalent forms of the rule.
+
+\begin{corollary}[Adaptive increment-norm threshold]
+\label{cor:adaptive}
+Let $\bar q\in(0,1)$ be a certified upper bound on the contraction factor and
+define
+\[
+ q_t^\ast:=
+ \begin{cases}
+ \displaystyle\frac{\mu_t}{\mu_t+d_t},
+   & \mu_t<+\infty,\\[2mm]
+ 1, & \mu_t=+\infty,
+ \end{cases}
+\]
+where the second case is the constant-decoder convention. The orbit-closure
+rule accepts if and only if
+\[
+  d_t<\mu_t\frac{1-\bar q}{\bar q}
+  \qquad\Longleftrightarrow\qquad
+  \bar q<q_t^\ast.
+\]
+For $\bar q=0$, $h_{t+1}$ is already the fixed point.
+\end{corollary}
+
+The first form permits a larger update when the margin is wider. The second
+gives the largest tolerated contraction factor, which must lie strictly below
+$q_t^\ast$.
+The statistic $q_t^\ast$ is unchanged by consistent rescaling of latent and
+logit units (Proposition~\ref{prop:invariant} in Supplementary Section~\ref{app:proofs}).
+A threshold fitted to data gives an empirical rule for $q_t^\ast$.
+It gives a certificate only if it is also a verified upper bound on the
+dynamics. Section~\ref{sec:instances-b} reports fitted rules as baselines.
+
+\subsection{Exact Thresholds and Candidate Verification}
+
+Every compatible instance shares $v$, hence the winners and margins at that
+state, without narrowing the map class of
+Definition~\ref{def:information-radius}. For an affine decoder, aligning the
+attaining construction with a normal makes the norm-only rule exact.
+
+\begin{corollary}[Exact affine decision threshold]
+\label{cor:affine-exact}
+Fix an affine decoder and let $R=\bar qd/(1-\bar q)$.
+All compatible instances $(F,u,v)\in\mathfrak C(\mathcal I)$ retain the
+current unique winners at all finite iterates if and only if $\mu(v)\ge R$.
+They all retain these winners throughout their orbit closures if and only if
+$\mu(v)>R$.
+\end{corollary}
+
+If some pair has $m_{p,\kappa_pj}(v)<L_{p,\kappa_pj}R$, the rank-one construction aimed
+along that pair's normal crosses the boundary after finitely many steps. If
+the pair has $m_{p,\kappa_pj}(v)=L_{p,\kappa_pj}R$, the same construction keeps the pair
+strictly ordered at every finite iterate and places its fixed point on the tie
+boundary. Since finite iterates lie in the open ball, no compatible map can
+do worse. The finite orbit and its closure therefore require different
+inequalities. Supplementary Section~\ref{app:proofs} gives the details, and
+Example~\ref{ex:threshold-three-cases} shows the three cases in one dimension.
+The exactness is specific to affine pairwise margins: for a nonlinear decoder a
+certified Lipschitz bound still gives Proposition~\ref{prop:cert}, but need not
+be tight.
+
+\begin{corollary}[Checking a candidate with one Picard step]
+\label{cor:one-step-verifier}
+Let $u$ be any state produced by any algorithm, let $v=F_x(u)$ be one Picard
+evaluation, and let $\bar q<1$ certify $\operatorname{Lip}(F_x)\le\bar q$ on
+$X$. Set $R=\bar q\norm{v-u}/(1-\bar q)$ and suppose the decoder has unique
+winners at $v$ with margin Lipschitz bounds valid throughout $B(v,R)$. If
+$\mu(v)>R$, then $\mathrm{dec}(v)=\mathrm{dec}(h^\ast)$ with unique winners at
+$h^\ast$, and every Picard iterate from $v$ has the same decision.
+\end{corollary}
+
+A state produced outside the Picard recurrence may come from Anderson acceleration
+\citep{anderson1965iterative}, Broyden's method \citep{broyden1965class},
+Newton's method, or any other solver. The verified output is $\mathrm{dec}(v)$, not
+necessarily $\mathrm{dec}(u)$; returning the candidate's output also requires
+checking that these decisions agree. The result does not enclose the
+intermediate states of the solver that produced $u$.
+
+When only the fixed-point decision matters, retaining the predecessor sharpens
+the comparison once more. The endpoint region of
+Proposition~\ref{prop:full-pair-fixed} replaces the Picard ball.
+
+\begin{corollary}[Exact endpoint test from the full pair]
+\label{cor:full-pair-endpoint}
+Let $X=\R^n$ be Euclidean, $F(u)=v$, $d=\norm{v-u}_2>0$ and $\xi=(v-u)/d$.
+Let $m(z)=m(v)+L\langle a,z-v\rangle$ with $L>0$, $\norm a_2=1$,
+$c=\langle a,\xi\rangle$ and $m(v)>0$. Every compatible fixed point has
+positive margin if and only if
+\begin{equation}
+ m(v)>L\,d\,\frac{\bar q-c\bar q^{2}}{1-\bar q^{2}} .
+ \label{eq:full-pair-endpoint}
+\end{equation}
+The right-hand side is $\dfrac{1-c\bar q}{1+\bar q}$ times the norm-only
+threshold $L\bar qd/(1-\bar q)$ of Corollary~\ref{cor:affine-exact}. That
+factor is at most one for every direction, and equals one only at $c=-1$.
+\end{corollary}
+
+\begin{proof}
+By Proposition~\ref{prop:full-pair-fixed} the compatible fixed points fill
+$B(v+\alpha_0d\xi,\beta_0d)$ with $\alpha_0=\bar q^2/(1-\bar q^2)$ and
+$\beta_0=\bar q/(1-\bar q^2)$. Since $m$ is affine, its minimum over that
+ball is $m(v)+Ld(c\alpha_0-\beta_0)$, and $\beta_0-c\alpha_0$ is the
+displayed coefficient. The region is exactly the compatible fixed-point set,
+so positivity of the minimum is necessary as well as sufficient. Dividing by
+$\bar q/(1-\bar q)$ gives $(1-c\bar q)/(1+\bar q)$, which is at most one
+because $c\ge-1$.
+\end{proof}
+
+The gain is largest when the observed step points away from the boundary and
+vanishes when it points straight at it. For affine margins,
+$Ld\,c=m(v)-m(u)$, so the endpoint test has the equivalent form
+\begin{equation}
+ m(v)-\bar q^2m(u)>\bar qLd.
+ \label{eq:full-pair-cached}
+\end{equation}
+When logits are already computed at each Picard step, caching the preceding
+logits supplies $m(u)$ without another decoder matrix product. Both margins
+must use the current winner and the same competitor, even if the preceding
+winner differs. The current margin must also be positive, as required in
+Corollary~\ref{cor:full-pair-endpoint}. Section~\ref{sec:instances-b}
+compares this implementation with explicit direction computation.
+This test covers the fixed-point decision alone; the norm-only rule above
+also covers every intervening iterate.
+
+Update errors enlarge each radius by a fixed amount.
+Appendix~\ref{app:perturbed} gives the sharp perturbed radius
+(Proposition~\ref{prop:robust}) and collects the stopping rules of this
+article in Table~\ref{tab:runtime-rules}.

@@ -1,0 +1,109 @@
+\section{Directional Supports and Rigidity of Extremal Traces}
+\label{sec:angular-finite}
+
+Theorem~\ref{thm:two-step-backward} measured $\mathcal R_2$ in one
+direction. We now determine the supports of $\mathcal R_2$ and
+$\mathcal R_3$ in all directions, and thus their closed convex hulls.
+By Euclidean symmetry the normalized support in direction $-a$ depends on
+$a$ only through $c=\langle a,\xi\rangle$; $c=1$ is the backward direction.
+
+The candidate maps are scaled planar rotations. In normalized coordinates
+$u=-\xi$, $v=0$, write $F(h)=qR_\theta(h+\xi)$. This map shrinks each
+increment by $q$ and turns it through the same angle $\theta$.
+Identify the plane with the complex numbers, with $\xi$ as $1$. Its $j$th
+iterate is $p_j(qe^{i\theta})$, where $p_j(z)=\sum_{\ell=1}^jz^\ell$.
+Choosing the orientation toward $-a$ and then the angle gives
+\begin{equation}
+ b_j(q,c):=\max_{0\le\theta\le\pi}
+ \left\{-c\,\operatorname{Re}p_j(qe^{i\theta})
+       +\sqrt{1-c^2}\,\operatorname{Im}p_j(qe^{i\theta})\right\},
+ \qquad j\ge1.
+ \label{eq:angular-rotation-support}
+\end{equation}
+Each value is attained by a globally compatible map, so $b_j(q,c)$ is a
+lower bound on the normalized support over all compatible maps. The next
+theorem proves equality for $j=2$ and $j=3$ on the stated ranges. In
+noncollinear directions, it also identifies every attaining trajectory.
+
+\begin{theorem}[Sharp all-angle supports and trace rigidity]
+\label{thm:angular-finite}
+Let $n\ge2$, $u\ne v$, $d=\norm{v-u}_2$, and $\xi=(v-u)/d$.
+For any unit $a$ with $c=\langle a,\xi\rangle$,
+\[
+ \sup_{\substack{\operatorname{Lip}_2(F)\le q\\F(u)=v}}
+ \frac{-\langle a,F^j(v)-v\rangle}{d}=b_j(q,c)
+\]
+for $j=2$ when $1/2\le q<1$, and for $j=3$ when $4/5\le q<1$.
+Both equalities hold for every $-1\le c\le1$ and are attained by globally
+compatible planar affine contractions. In either case, if $-1<c<1$, every
+attaining $j$-step trace $(F(v),\ldots,F^j(v))$, translated by $-v$ and
+divided by $d$, is the unique rotation trace in \eqref{eq:rotation-trace},
+lying in $\operatorname{span}\{\xi,a\}$.
+\end{theorem}
+
+Equality determines the sampled future states, including for nonlinear maps. For $-1<c<1$, put
+$\zeta=(a-c\xi)/\sqrt{1-c^2}$ and let $\theta_j$ maximize $b_j(q,c)$. The
+normalized future points are
+\begin{equation}
+ \frac{F^k(v)-v}{d}
+ =\operatorname{Re}p_k(qe^{i\theta_j})\,\xi
+  -\operatorname{Im}p_k(qe^{i\theta_j})\,\zeta,
+ \qquad k=1,\ldots,j.
+ \label{eq:rotation-trace}
+\end{equation}
+Alignment is the precise exception. At $c=1$, the quadratic remainder of the
+second-step certificate acquires a kernel. Rigidity then fails: at $q=1/2$,
+the scalar and planar constructions of
+Theorem~\ref{thm:two-step-backward} both attain $3/8$ along different traces.
+Away from alignment, the parameterizations in Appendix~\ref{app:angular-parameters} determine the angle uniquely.
+
+The proof gives the support and the rigidity at once. Write an arbitrary
+compatible trajectory as the rotation trajectory plus deviations.
+The bound minus its displacement equals a quadratic form in those deviations
+plus nonnegative multiples of the slack in the pairwise Lipschitz
+inequalities. The multipliers cancel all terms linear in the deviations.
+The quadratic form is positive semidefinite, proving the bound; for $c<1$
+it is positive definite, so equality forces every deviation to vanish.
+Appendix~\ref{app:angular-future} proves the two identities
+\eqref{eq:angular-two-identity} and \eqref{eq:angular-three-identity}
+and verifies their signs directly. Its final subsection explains how the
+multipliers were found. The proof of the theorem does not depend on
+Lemma~\ref{lem:multipliers} or its nondegeneracy condition.
+
+The positive definite remainder also controls near-extremal traces. A small
+shortfall from the largest displacement forces a small distance from the
+rotation trace.
+
+\begin{corollary}[Near-extremal traces stay near the rotation]
+\label{cor:near-extremal}
+Let $j\in\{2,3\}$ with $q$ in the range of Theorem~\ref{thm:angular-finite}
+for that $j$, and let $-1<c<1$. Write $x^*_1,\ldots,x^*_j$ for the rotation
+trace \eqref{eq:rotation-trace}. For a compatible $F$, put
+$X_i=(F^i(v)-v)/d$ and let
+$\delta_j=b_j(q,c)+\langle a,X_j\rangle\ge0$ be its shortfall from the
+support. There is a $\kappa_j(q,c)>0$, independent of $F$, with
+\begin{equation}
+ \sum_{i=1}^{j}\norm{X_i-x^*_i}_2^2\le\frac{\delta_j}{\kappa_j(q,c)}.
+ \label{eq:near-extremal}
+\end{equation}
+At $j=2$ one may take
+$\kappa_2=\bigl(3+2t-\sqrt{(2t-1)^2+4}\bigr)/(4W_2)$, with $t$ and $W_2$ as in
+\eqref{eq:angular-two-param}.
+\end{corollary}
+
+So a trace within $\varepsilon$ of the support lies within
+$d\sqrt{\varepsilon/\kappa_j}$ of the rotation trace in the original state
+units, and the same bound controls how far those states leave
+$\operatorname{span}\{\xi,a\}$. The
+square-root rate is what a positive definite remainder gives. The constant
+degenerates exactly where the rigidity does: $\kappa_2$ vanishes at
+$t=-1/4$, which is $c=1$. No constant is therefore uniform over all angles.
+
+The saturated sample distances also determine the map on the sampled inputs'
+convex hull: the isometric-extension result of
+\citet[Lemma~2.4]{ciosmak2021leaves} makes it affine there. Nonlinear
+extensions remain possible outside the hull.
+
+To determine the support over the whole future, we must also exclude larger
+excursions at every later time. Section~\ref{sec:entire-future} develops
+that argument, beginning with the direction opposite the observed step.

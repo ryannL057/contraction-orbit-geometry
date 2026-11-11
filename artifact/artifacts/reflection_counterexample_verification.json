@@ -1,0 +1,25 @@
+{
+  "verified": true,
+  "q": "2/5",
+  "c": "9/10",
+  "horizon": 3,
+  "coordinate_dimension": 2,
+  "radicand": 19,
+  "orbit_displacements": [
+    "2/5",
+    "32/125",
+    "8/25"
+  ],
+  "displacement": "8/25",
+  "rotation_upper": "3/10",
+  "separation": "1/50",
+  "globally_defined": true,
+  "needs_interpolation": false,
+  "norm_polynomial_degree": 12,
+  "nonnegative_real_roots": 0,
+  "endpoint_value": "171/625",
+  "chained_length_bound": "78/125",
+  "reflection_length_squared": "1676/15625",
+  "aligned_case_equals_theta_pi_rotation": true,
+  "scope": "separates from planar scaled rotations only; no optimality, minimum dimension or minimum horizon is claimed"
+}

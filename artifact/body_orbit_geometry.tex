@@ -1,0 +1,119 @@
+% Baseline geometry for the conditional orbit-extremum problem.
+\subsection{Observed Transitions and Compatible Futures}
+\label{sec:setting}
+
+Fix an input $x$. Let $X=(\R^n,\norm{\cdot})$ be a finite-dimensional normed
+space with dual norm $\norm{\cdot}_\ast$, let $F_x:X\to X$ be one iteration
+step, and let $h_{t+1}=F_x(h_t)$. The latest increment norm is
+$d_t:=\norm{h_{t+1}-h_t}$. When the step index is irrelevant we write
+$u=h_t$, $v=h_{t+1}$, and $d=\norm{v-u}$. For $y\in X$ and $r\ge0$,
+$B(y,r):=\{z:\norm{z-y}\le r\}$ is the closed ball and
+$B^\circ(y,r):=\{z:\norm{z-y}<r\}$ the open one.
+Table~\ref{tab:notation} in Supplementary Section~\ref{app:notation} lists the symbols.
+
+
+
+\begin{definition}[Future orbit and orbit closure]
+\label{def:cert}
+Starting from $h_{t+1}$, the finite-iterate orbit and its closure are
+\[
+ \mathcal O_t^{\mathrm{fin}}
+ :=\{F_x^k(h_{t+1}):k\in\mathbb N_0\},
+ \qquad
+ \mathcal O_t^{\mathrm{cl}}
+ :=\overline{\mathcal O_t^{\mathrm{fin}}}
+ =\mathcal O_t^{\mathrm{fin}}\cup\{h^\ast\},
+\]
+where the last equality uses that a contraction has a unique fixed point
+$h^\ast$ and no other limit point.
+\end{definition}
+
+One increment norm bounds every later state of a contraction
+\citep[Chap.~12]{ortega2000iterative}.
+
+\begin{lemma}[Remaining-orbit bound]
+\label{lem:tail}
+If $F_x$ is a $q$-contraction, then for every $s\ge t+1$,
+\[
+  \norm{h_s-h_{t+1}}
+  \le R_t:=\frac{q\,d_t}{1-q},
+\]
+and the fixed point $h^\ast$ lies in the same ball. When $qd_t>0$ the finite
+orbit lies in the open ball,
+$\mathcal O_t^{\mathrm{fin}}\subset B^\circ(h_{t+1},R_t)$, while
+$\mathcal O_t^{\mathrm{cl}}\subset B(h_{t+1},R_t)$; when $qd_t=0$ both orbits
+equal the singleton $\{h_{t+1}\}$.
+\end{lemma}
+
+Successive increments satisfy $\norm{h_{t+k+1}-h_{t+k}}\le q^kd_t$.
+Summing these bounds proves the claim. Every truncated sum is
+strictly smaller than $R_t$ when the radius is positive, so the finite orbit
+lies in the open ball (Supplementary Section~\ref{app:proofs}). Since $q\mapsto qd_t/(1-q)$
+is increasing, the lemma also holds with a certified upper bound $\bar q$ in
+place of $q$. The bound uses the increment norm but not its direction.
+
+\subsection{The Norm-Only Baseline}
+\label{sec:information-b}
+
+To determine whether the Picard ball can be reduced, suppose we record
+only $\bar q$, $v$, and $d$. Different maps and predecessors can produce
+these same recorded values. A guarantee based on this observation must
+therefore cover every future allowed by any of those maps and predecessors.
+
+\begin{definition}[Compatible instances and radius of information]
+\label{def:information-radius}
+Fix $\bar q\in[0,1)$. An instance is a triple $(F,u,v)$ with $F(u)=v$ and
+$\operatorname{Lip}(F)\le\bar q$; its observation is
+$\mathcal I=(\bar q,v,\norm{v-u})$. Call $\mathcal I$ \emph{attainable}
+when some instance has it as its observation; every triple with $d\ge0$ is
+attainable, so the hypothesis excludes nothing. For attainable data
+$\mathcal I$, the
+compatible instances and the possible futures, centred at $v$, are
+\[
+  \begin{gathered}
+  \mathfrak C(\mathcal I)
+  :=\{(F,u,v):(F,u,v)\text{ has observation }\mathcal I\},\\[3pt]
+  \mathcal U(\mathcal I)
+  :=\overline{\bigcup_{(F,u,v)\in\mathfrak C(\mathcal I)}
+    \{F^k(v)-v:k\ge0\}} .
+  \end{gathered}
+\]
+The overline takes the closure of the union of finite-iterate displacements;
+in particular, it includes every compatible fixed-point displacement.
+The radius of information \citep{micchelli1985optimal,traub1988ibc} is the
+Chebyshev radius of the possible futures,
+\[
+  \operatorname{rad}(\mathcal I)
+  :=\inf_{a\in X}\sup_{r\in\mathcal U(\mathcal I)}\norm{r-a}.
+\]
+\end{definition}
+
+The information radius is the radius of the smallest ball containing every
+possible future, after centring them at the current state.
+
+\begin{proposition}[One increment determines exactly the Picard ball]
+\label{prop:optimal}
+Let $\mathcal I=(\bar q,v,d)$ be attainable and $R:=\bar qd/(1-\bar q)$.
+\begin{enumerate}[label=(\roman*),leftmargin=*,itemsep=1pt,topsep=2pt]
+\item For every $(F,u,v)\in\mathfrak C(\mathcal I)$, every iterate $F^k(v)$
+and the fixed point of $F$ lie in $B(v,R)$.
+\item For every $z$ with $\norm{z}\le R$ there is an instance
+$(F_z,u_z,v)\in\mathfrak C(\mathcal I)$, with $F_z$ affine and its linear
+part of rank at most one, whose
+fixed point is $v+z$.
+\end{enumerate}
+Consequently $\mathcal U(\mathcal I)=B(0,R)$ and
+$\operatorname{rad}(\mathcal I)=R$: no rule using only the certified
+contraction bound, the current state, and one increment norm can return a
+proper subset of the Picard ball for every compatible map.
+\end{proposition}
+
+Part (i) is Lemma~\ref{lem:tail}. Part (ii) places a compatible fixed point at every point of the ball. For $z=rs$ with $\norm s=1$ and $0<r\le R$, the rank-one affine map $F_z(y)=v+q_z(\phi(y-v)+d)s$ sends $u_z=v-ds$ to $v$ and fixes $v+z$; here $q_z=r/(d+r)\le\bar q$ and $\phi$ is a norming functional for $s$. Supplementary Section~\ref{app:proofs} verifies this, treats the degenerate cases,
+and computes the Chebyshev radius. Throughout,
+$\bar q$ is an upper bound, so compatible maps may contract more strongly.
+
+Figure~\ref{fig:information-ball} in Supplementary Section~\ref{app:proofs} illustrates
+the ball and its relation to a decision boundary. Retaining the predecessor narrows the class of compatible maps, as the
+next subsection shows.
+
+\input{body_full_pair}

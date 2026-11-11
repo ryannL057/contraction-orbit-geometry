@@ -1,0 +1,72 @@
+The online measurements in Table~\ref{tab:mondeq-primary} use an Intel
+i9-14900K with 24 PyTorch threads, preloaded inputs, two warm-ups, ten retained
+runs, and rotating policy order. Online times are median wall-clock seconds
+per complete 10,000-image test-set workload. Three hundred damped Picard steps take $0.24627$ seconds, giving
+the $2.55\times$ and $4.56\times$ fixed-budget ratios relative to the Picard
+and PR tests, respectively. The PR ratio compares different solver families and gives
+only a common wall-clock reference. Reusable checkpoint setup takes median
+$0.14731$ seconds (interquartile range
+$0.14705$--$0.14791$); the grid enclosure alone takes $0.14634$ seconds. Against
+the 300-step fixed budget, setup breaks even after $0.985$ complete test-set
+workloads, or approximately 9848 images. The separate PR inverse factorisation
+takes $0.000136$ seconds. These measurements characterize this implementation;
+no hardware-independent complexity claim follows.
+
+\subsection{Cached-Logit Endpoint Comparison}
+
+The later three-way comparison uses the same checkpoint, normalization and
+test order, $\alpha=0.17$, and $\bar q=0.902921159332$.
+The two full-pair implementations have identical acceptance decisions on all
+$10{,}000\times300$ recorded states and identical first acceptance indices.
+After expressing their slacks in the common units of
+\eqref{eq:full-pair-cached}, the largest absolute fp64 discrepancy is
+$4.45\times10^{-14}$ (rounded upward); the smallest absolute competing-class
+slack recorded is $3.24\times10^{-6}$ (rounded downward).
+These are measured discrepancies, not validated error enclosures.
+
+The CPU timing protocol uses 24 threads, fp64 arithmetic, batches of 512,
+two warm-ups and ten retained rounds with cyclic policy order. Primary
+totals are uninstrumented. Separate instrumented runs assign $F$ to
+iteration, current logits to readout, and the increment norm and acceptance
+test to check; the explicit-direction product is included in check.
+The residual covers input projection, active-batch compaction, caching and
+timer overhead. Model setup is excluded from both sets of runs.
+Caching begins with the exact affine identity $z(0)=b_{\mathrm{out}}$.
+
+\begin{table}[ht]
+\centering\small
+\caption{Endpoint implementations on the same 10,000-image workload. Times
+are median seconds. Component medians are from separate instrumented runs
+and need not sum to the primary total or to the median instrumented total.}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+Rule & Mean step & Primary total & Iteration & Readout & Check & Residual \\
+\midrule
+Norm-only & 15.22 & 0.09266 & 0.01802 & 0.00788 & 0.04762 & 0.02141 \\
+Explicit direction & 11.84 & 0.11389 & 0.01519 & 0.00671 & 0.07522 & 0.01955 \\
+Cached logits & 11.84 & 0.09257 & 0.01525 & 0.00684 & 0.04926 & 0.02417 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The median of the ten paired norm-only/cached time ratios is $0.995$;
+this differs from the ratio of the two median times. Removing the additional
+decoder product brings runtime close to norm-only; the measurements do not
+establish a speedup.
+Raw paired and instrumented timings are in
+\nolinkurl{artifacts/mondeq_cached_endpoint.json}. They evaluate the classical
+endpoint baseline, not the new all-future laws.
+
+\subsection{A Threshold Ratio Is Not a General Step-Saving Bound}
+
+Consider $F(h)=\tfrac9{10}h$ in $\R^2$, starting from
+$h_0=(3/5,4/5)$, and $m(h)=h_1+1/100$.
+At the $k$th observed update, $d=\tfrac1{10}(9/10)^{k-1}$,
+$c=-3/5$, and $L=1$. The norm-only threshold is $(9/10)^k$;
+the full-pair threshold is $\rho(9/10)^k$ with $\rho=77/95$.
+The strict inequalities first hold at $k=36$ and $k=29$, respectively,
+as checked in exact rational arithmetic by \texttt{test\_endpoint\_revision.py}.
+The seven-step difference exceeds
+$\ln(95/77)/\ln(10/9)\approx1.994$.
+Even a constant threshold ratio and exactly geometric increments do not
+give a step-saving bound without a further condition on the margin.

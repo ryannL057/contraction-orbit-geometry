@@ -1,0 +1,24 @@
+\section{Proof of the Two-Block Bound}
+\label{app:quotient}
+\label{supp:quotient}
+
+\begin{proof}[Proof of Proposition~\ref{prop:quotient}]
+Let $\Delta_t=h_{t+1}-h_t$,
+$a_t=\norm{\Pi\Delta_t}$, and $b_t=\norm{\Pi^\perp\Delta_t}$. Applying the two
+hypotheses to successive states gives
+$(a_{t+1},b_{t+1})^\top\le M(a_t,b_t)^\top$ componentwise. Because $M$ is
+nonnegative, induction and the convergent matrix geometric series give
+\[
+ \norm{\Pi(h_s-h_{t+1})}
+ \le e_1^\top\sum_{j\ge1}M^j(a_t,b_t)^\top
+ =e_1^\top M(I-M)^{-1}(a_t,b_t)^\top.
+\]
+Every pairwise decoder normal lies in $\operatorname{range}(\Pi)$, so its margin
+can change by at most its Lipschitz constant times this projected radius. The
+strict margin inequalities therefore preserve every pairwise ordering.
+\end{proof}
+
+When $\Pi=I$, the comparison reduces to Lemma~\ref{lem:tail}. When
+$c_{12}=0$, the decision projection is autonomous, so complementary motion does
+not affect the bound. The matrix bound accounts for coupling from the complementary coordinates.
+

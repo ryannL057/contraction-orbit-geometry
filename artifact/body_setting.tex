@@ -1,0 +1,71 @@
+Throughout the main results, $\R^n$ carries the Euclidean norm. The
+observation consists of two distinct states $u,v$ and an upper bound
+$0<q<1$ on the Lipschitz constant of the unknown map.
+We write $B(y,r)$ for the closed Euclidean ball with centre $y$ and radius $r$.
+
+\begin{definition}[Contraction]
+\label{def:contraction}
+$F:\R^n\to\R^n$ is a $q$-contraction, $0\le q<1$, if
+$\norm{F(u)-F(v)}_2\le q\norm{u-v}_2$ for every $u,v$. We write $\bar q$ for a
+certified upper bound on the true factor; the certificate is valid only if
+$\bar q$ is not smaller than that factor.
+\end{definition}
+
+A map is \emph{compatible} with the observation if it is defined on all of
+$\R^n$, satisfies $F(u)=v$, and has $\operatorname{Lip}_2(F)\le q$.
+Thus $q$ is a cap; compatible maps may contract more strongly. We set
+$d=\norm{v-u}_2$ and $\xi=(v-u)/d$. Translation and scaling reduce the
+observation to $u=-\xi$, $v=0$, $d=1$, without changing the cap. We use
+this normalization in the proofs and restore the factor $d$ in the bounds.
+
+We call $F^k(v)$ the $k$th future iterate, or step $k$, counting from
+the observed endpoint $v$. A finite sequence of these states is a trajectory;
+``trace'' in the theorem statements means the same thing. Define the reachable set
+\[
+ \mathcal R_k=\{F^k(v): F:\R^n\to\R^n,\ F(u)=v,\ \operatorname{Lip}_2(F)\le q\}.
+\]
+For a unit direction $a$, write $c=\langle a,\xi\rangle$. The directional
+support is
+\[
+ h_k(a)=\sup_{z\in\mathcal R_k}-\langle a,z-v\rangle.
+\]
+It is the support function of $\mathcal R_k-v$ at $-a$; $h_k(a)/d$ depends
+only on $q,c,k$ and the dimension. The direction $c=1$ measures motion
+opposite the observed step. Every contraction has a unique fixed point $z_F$.
+The all-future support takes the supremum over
+$\{F^k(v):k\ge0\}\cup\{z_F\}$ and over all compatible maps.
+All uniform guarantees below refer to this class. Appendix~\ref{app:notation-main}
+collects the main notation.
+
+Two classical enclosures supply the baseline and the tail estimates. Summing
+the shrinking increments gives
+\[
+ \norm{F^k(v)-v}_2\le d\sum_{\ell=1}^kq^\ell
+ \le\frac{qd}{1-q},\qquad
+ \norm{z_F-v}_2\le\frac{qd}{1-q}
+\]
+\citep[Chap.~12]{ortega2000iterative}. When only $v,d,q$ are retained, the
+closed ball of radius $qd/(1-q)$ is exactly the set of compatible futures
+(Supplementary Proposition~\ref{prop:optimal}). Retaining the full
+transition confines the compatible fixed points to the classical ball
+\citep[Lemma~2.1]{huanginterior}
+\[
+ S=\{z:\norm{z-v}_2\le q\norm{z-u}_2\}
+ =B\!\left(v+\frac{q^2d}{1-q^2}\xi,\frac{qd}{1-q^2}\right).
+\]
+Every point of $S$ is the fixed point of a globally compatible affine map
+(Supplementary Proposition~\ref{prop:full-pair-fixed}). The possible first
+future states fill $B(v,qd)$, while later states can leave both that ball
+and $S$. These two exact enclosures therefore provide starting constraints
+for the directional orbit problem.
+
+The finite problems retain all pairwise Lipschitz inequalities among the
+observed and future input--output pairs. The Kirszbraun--Valentine theorem
+ensures that finite Euclidean data satisfying these inequalities admit a
+global extension with the same Lipschitz bound
+\citep{kirszbraun1934transformationen,valentine1945extension,ryu2020ospep}.
+Our core support theorems also provide explicit global maps attaining the
+bounds. The next section shows the mechanism in full for the second-step
+backward extremum. Supplementary Section~\ref{supp:baseline} develops
+the baseline geometry in general finite-dimensional norms, and
+Supplementary Table~\ref{tab:notation} adds the notation used there.

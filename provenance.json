@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "article": {
+    "title": "Directional Extremal Geometry of Nonlinear Contraction Orbits from One Observed Transition",
+    "authors": [
+      "Ruian Lei",
+      "Yazhou Ren",
+      "Zenglin Xu"
+    ],
+    "doi": "10.3390/math14203744",
+    "url": "https://www.mdpi.com/2227-7390/14/20/3744",
+    "published": "2026-10-15"
+  },
+  "source_delivery_date": "2026-10-15",
+  "source_archives": {
+    "mathematics-4594306-code.zip": {
+      "sha256": "09dd18775c6c02833319c99d7b9d68e92884f300e9c88e6271cf5ca45eab999c",
+      "bytes": 302933
+    },
+    "mathematics-4594306-data.zip": {
+      "sha256": "ef7cd270df8da261469d4eb94724676bcd7efbbd4dddb0cfb1baa834e2d49df8",
+      "bytes": 64196859
+    },
+    "mathematics-4594306-supplementary-material.pdf": {
+      "sha256": "fc9f407098ea7faca94fa1f9d694b8880977116ea3fc8b72761d12d3d5664589",
+      "bytes": 657688
+    }
+  },
+  "artifact_manifest_sha256": "327a24bde8d02785231a918e181ad773c9e6153060c170653fa4f1a47f607177",
+  "artifact_manifest_entries": 142,
+  "optional_trace": {
+    "path": "artifacts/mondeq_mnist10k_traces.npz",
+    "sha256": "d0dcb48529a03e7b5a5c021f39c9f4b2cf7be972921713679cfe7d034c0816c6",
+    "bytes": 64316277
+  },
+  "data_download": {
+    "url": "https://github.com/ryannL057/contraction-orbit-geometry/releases/download/v1.0.0/mathematics-4594306-data.zip",
+    "filename": "mathematics-4594306-data.zip",
+    "sha256": "ef7cd270df8da261469d4eb94724676bcd7efbbd4dddb0cfb1baa834e2d49df8",
+    "bytes": 64196859
+  },
+  "transformations": [
+    "Code S1 top-level directory renamed to artifact/.",
+    "Data S1 files assembled at their original relative paths inside artifact/.",
+    "The large trajectory is distributed as a Release asset rather than committed to Git.",
+    "No imported file contents were changed."
+  ]
+}

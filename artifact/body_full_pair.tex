@@ -1,0 +1,66 @@
+% Full-pair information: classical endpoint localization versus orbit safety.
+\subsection{Retaining the Predecessor: Fixed Points Are Not Future Orbits}
+\label{sec:full-pair}
+
+A solver normally retains both $u$ and $d=\norm{v-u}$. The observation
+$\mathcal I_1=(\bar q,u,v)$ therefore restricts compatibility to the same
+pair $F(u)=v$. Fixed-point envelope algorithms already use such data
+\citep{sikorski1987complexity,huanginterior,huang1999approximating}. Their
+localization region bounds the possible fixed points. We compare
+it with the region occupied by future Picard iterates.
+
+\begin{proposition}[Full-pair fixed-point region]
+\label{prop:full-pair-fixed}
+In any finite-dimensional norm, the fixed points of maps compatible with
+$\mathcal I_1$ fill exactly
+\[
+ S:=\{z:\norm{z-v}\le\bar q\norm{z-u}\}.
+\]
+In Euclidean space this is the Apollonius ball of the pair $(u,v)$ with
+ratio $\bar q$, the classical localization ball
+\citep[Lemma~2.1]{huanginterior}
+\[
+ S=B\!\left(v+\frac{\bar q^2}{1-\bar q^2}(v-u),\;
+ \frac{\bar q\norm{v-u}_2}{1-\bar q^2}\right).
+\]
+\end{proposition}
+
+\begin{proof}
+Necessity is $\norm{z-v}=\norm{F(z)-F(u)}\le\bar q\norm{z-u}$.
+If $u=v$, the region is $\{v\}$. Otherwise every $z\in S$ differs from $u$.
+Choose $\norm{\phi}_\ast=1$ with $\phi(u-z)=\norm{u-z}$. The affine map
+\[
+ F(y)=z+\frac{\phi(y-z)}{\norm{u-z}}(v-z)
+\]
+maps $u$ to $v$, fixes $z$, and has Lipschitz constant at most $\bar q$.
+Completing the square gives the Euclidean ball.
+\end{proof}
+
+Its radius is $R/(1+\bar q)$, but its centre has shifted from $v$.
+If the whole region supports the current decision, that certifies agreement
+with the fixed-point output. It leaves open whether an intermediate iterate
+can cross the decision boundary and return.
+Both enclosures are exact for that endpoint question, so they can be compared
+directly. Proposition~\ref{prop:optimal}(ii) already places a compatible fixed
+point at every point of the Picard ball, so the ball is what the norm-only
+observation allows; the region above is what the full pair allows.
+Corollary~\ref{cor:full-pair-endpoint} turns the comparison into a decision
+test.
+
+The two guarantees already differ on the line, where the full pair determines
+the future states exactly: they fill $v+s[-\bar qd,R)$ with
+$s=\operatorname{sign}(v-u)$, and the compatible fixed points supply the
+remaining endpoint $R$ (Proposition~\ref{prop:full-pair-scalar} in
+Supplementary Section~\ref{app:proofs}). Take $\bar q=1/2$, $u=-1$, and $v=0$, so the
+fixed-point interval is $[-1/3,1]$ and the closed future interval is
+$[-1/2,1]$. The margin $m(x)=x+2/5$ is positive at every compatible fixed
+point, yet $F(x)=-(x+1)/2$ gives $m(F(v))=-1/10$: endpoint safety does not
+give orbit safety. For the same observation, $m(x)=x+3/4$ is positive
+throughout the full-pair future interval although the norm-only Picard ball
+$[-1,1]$ fails its margin test: retaining the predecessor strengthens the
+orbit test as well.
+
+This argument uses the order structure of the line.
+Section~\ref{sec:two-step} shows how a second dimension permits more
+backward motion, including a future point outside the convex hull of the
+endpoint and first-step enclosures.

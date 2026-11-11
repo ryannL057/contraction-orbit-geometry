@@ -1,0 +1,63 @@
+{
+  "deep_scan": {
+    "cosine": 0.09,
+    "per_horizon": {
+      "16": {
+        "free_dimension": 105,
+        "margin": 0.043739878528080874,
+        "strict": true,
+        "theta": 0.17699834937161496
+      },
+      "24": {
+        "free_dimension": 253,
+        "margin": 0.017212733931069348,
+        "strict": true,
+        "theta": 0.1330948715376976
+      },
+      "32": {
+        "free_dimension": 465,
+        "margin": 0.004784716488475894,
+        "strict": true,
+        "theta": 0.11424543561615884
+      },
+      "8": {
+        "free_dimension": 21,
+        "margin": 0.08447364954676402,
+        "strict": true,
+        "theta": 0.3131855239047325
+      }
+    },
+    "qbar": 0.902921159332
+  },
+  "note": "the optimum is tight, so the best attainable margin is zero; values near zero mean feasible to solver tolerance",
+  "per_horizon": {
+    "10": {
+      "angles": 7,
+      "free_dimension": 36,
+      "worst_free_margin": -3.3796765976473696e-05,
+      "worst_sparse_margin": -0.2140493845294207
+    },
+    "12": {
+      "angles": 7,
+      "free_dimension": 55,
+      "worst_free_margin": -3.692072439398525e-05,
+      "worst_sparse_margin": -0.1900267607304982
+    },
+    "16": {
+      "angles": 7,
+      "free_dimension": 105,
+      "worst_free_margin": -7.954650321082957e-05,
+      "worst_sparse_margin": -0.06787160322942026
+    }
+  },
+  "qbar": 0.902921159332,
+  "structure_probes": {
+    "banded_margin": {
+      "1": -4.001461951768348e-16,
+      "2": -0.07145576011210256,
+      "3": -0.1621220498064974,
+      "4": -0.22228929136481923
+    },
+    "horizon": 12
+  }
+}

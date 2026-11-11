@@ -1,0 +1,54 @@
+{
+  "agreements": [
+    {
+      "affine_rank": 2,
+      "attained": 3.095896477292149,
+      "c": 0.09,
+      "excess_percent": -3.614364879611642e-05,
+      "feasible_at_q": true,
+      "k": 6,
+      "q": 0.902921159332,
+      "rotation_value": 3.0958975962625033,
+      "search_factor": 0.9029210690398841,
+      "worst_constraint": 5.872560587816267e-08
+    },
+    {
+      "affine_rank": 2,
+      "attained": 3.6207096776164347,
+      "c": 0.09,
+      "excess_percent": -4.5825216343775566e-05,
+      "feasible_at_q": true,
+      "k": 8,
+      "q": 0.902921159332,
+      "rotation_value": 3.620711336815238,
+      "search_factor": 0.9029210690398841,
+      "worst_constraint": 3.90325255728019e-08
+    },
+    {
+      "affine_rank": 2,
+      "attained": 2.255162349190607,
+      "c": 0.3,
+      "excess_percent": -3.5652938901176157e-05,
+      "feasible_at_q": true,
+      "k": 6,
+      "q": 0.85,
+      "rotation_value": 2.255163153222548,
+      "search_factor": 0.849999915,
+      "worst_constraint": 2.8448321198748516e-08
+    }
+  ],
+  "counterexample": {
+    "affine_rank": 5,
+    "attained": 0.5127964499116013,
+    "c": 0.7,
+    "excess_percent": 5.119674106149152,
+    "feasible_at_q": true,
+    "k": 5,
+    "q": 0.55,
+    "rotation_value": 0.4878215750495791,
+    "search_factor": 0.549999945,
+    "worst_constraint": 5.065898967676619e-10
+  },
+  "description": "numerical test of whether the scaled-rotation family is extremal for the directional support",
+  "scope": "search values are attained, hence proved lower bounds; the agreements are evidence, not proof, of extremality"
+}

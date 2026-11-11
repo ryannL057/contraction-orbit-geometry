@@ -1,0 +1,43 @@
+The direction of an observed transition gives information about future
+iterates that its length alone does not retain. Requiring one map to
+generate the full trajectory makes that information usable. The exact
+second-step backward support separates nonlinearity from dimension:
+a scalar nonlinear map is optimal below $q=1/2$, while a planar affine
+map attains the higher-dimensional optimum above it. At every angle,
+scaled rotations give the exact second-step support for $q\ge1/2$
+and third-step support for $q\ge4/5$. In noncollinear directions,
+these optima also determine the finite trajectory, and the support gap
+bounds deviations from it.
+
+The all-future results require a separate control of later iterates. In the
+backward direction, the first-step bound $qd$ controls the entire future
+exactly when $q\le q_\dagger$; the third iterate sets that threshold.
+Theorem~\ref{thm:threshold-curve} gives the corresponding criterion for
+$1/2\le q\le1067/1250$ and $22/27\le c\le1$, with a computer-assisted
+proof of sufficiency. On the smaller rectangle
+$4/5\le q\le83/100$, $199/200\le c\le1$,
+Theorem~\ref{thm:angular-future} determines the exact all-future support
+as $\max\{q,b_2,b_3\}$. Each of the first three steps can be uniquely
+worst as the direction varies. These ranges record what the present
+certificates prove; they do not give a complete solution for all factors
+and directions.
+
+For an affine readout, these supports bound the largest possible loss of
+margin over a finite window or, on the proved ranges, the entire future.
+The exact example in Section~\ref{sec:decisions-b} certifies strict
+positivity where both the Picard ball and a stronger classical
+fixed-point-plus-contraction enclosure fail to do so. In a double-precision
+replay of a released network, we evaluated the window criterion for keeping
+the current class unchanged over the next three iterates. The criterion was
+first satisfied $0.9$ iterations earlier on average than its classical
+comparator. The iteration still has to continue; the guarantee could allow
+some readouts to be omitted within a certified window. Whether this saves
+computation remains to be evaluated.
+
+Two geometric questions remain. Where are the exact boundaries of rotation
+extremality at later steps? The planar reflection proves failure of the
+third-step law at $q=2/5$; failure of a particular certificate alone does
+not locate the nonlinear optimum. For which additional factors and
+directions do finitely many supports determine the entire future? Extending
+the present results requires both identifying possible later extrema and
+excluding the remaining tail.

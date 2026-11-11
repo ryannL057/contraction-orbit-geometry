@@ -1,0 +1,87 @@
+{
+  "instance": "fc_mondeq_mnist_complete_test_set",
+  "n": 10000,
+  "q_upper": 0.9029211593313204,
+  "q_reported_upward_12dp": 0.902921159332,
+  "horizon": 300,
+  "rules": {
+    "t_operator_enclosed_picard_test": {
+      "label": "Picard--margin test",
+      "coverage": 1.0,
+      "n_released": 10000,
+      "mean": 15.2159,
+      "median": 15.0,
+      "p90": 18.0,
+      "p99": 27.0,
+      "max": 52,
+      "later_changed": 0,
+      "accuracy_at_stop": 0.9819,
+      "difference_count": 0
+    },
+    "t_damped_picard_released_relative_1e-5": {
+      "label": "released relative 10^{-5}",
+      "coverage": 1.0,
+      "n_released": 10000,
+      "mean": 50.5067,
+      "median": 50.0,
+      "p90": 53.0,
+      "p99": 56.0,
+      "max": 59,
+      "later_changed": 0,
+      "accuracy_at_stop": 0.9819,
+      "difference_count": 0
+    },
+    "t_calibration_zero_flip_relative": {
+      "label": "relative, zero-flip calibration",
+      "coverage": 1.0,
+      "n_released": 10000,
+      "mean": 16.3417,
+      "median": 16.0,
+      "p90": 17.0,
+      "p99": 18.0,
+      "max": 18,
+      "later_changed": 19,
+      "accuracy_at_stop": 0.9825,
+      "difference_count": 19
+    },
+    "t_calibration_matched_mean_relative": {
+      "label": "relative, matched-mean calibration",
+      "coverage": 1.0,
+      "n_released": 10000,
+      "mean": 14.8622,
+      "median": 15.0,
+      "p90": 15.0,
+      "p99": 16.0,
+      "max": 17,
+      "later_changed": 24,
+      "accuracy_at_stop": 0.9824,
+      "difference_count": 24
+    },
+    "t_pr_candidate_operator_enclosed_test": {
+      "label": "one-step test on PR candidates",
+      "coverage": 1.0,
+      "n_released": 10000,
+      "mean": 5.1014,
+      "median": 5.0,
+      "p90": 6.0,
+      "p99": 9.0,
+      "max": 16,
+      "step_300_reference_differences": 0,
+      "accuracy_at_stop": 0.9819,
+      "difference_count": 0
+    },
+    "t_pr_released_relative_1e-5": {
+      "label": "released PR relative 10^{-5}",
+      "coverage": 1.0,
+      "n_released": 10000,
+      "mean": 18.649,
+      "median": 19.0,
+      "p90": 19.0,
+      "p99": 20.0,
+      "max": 23,
+      "step_300_reference_differences": 0,
+      "accuracy_at_stop": 0.9819,
+      "difference_count": 0
+    }
+  }
+}

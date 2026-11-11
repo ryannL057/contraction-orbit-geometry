@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "role": "independent high-precision diagnostic; not an interval proof",
+  "decimal_digits": 70,
+  "damped_operator_sha256": "daa26c92b069f4f880800385e1ca5f453083e46b6d47a3bf31207dc7c6da142c",
+  "sigma_max": "0.9029211593278400409895342676865584303234144683957712650749090497913355",
+  "rayleigh_lower": "0.9029205731854644811917865",
+  "outward_upper": "0.9029211593313204442523556",
+  "upper_minus_high_precision": "3.480403262821360436482812e-12",
+  "bracketed": true,
+  "elapsed_seconds_observational": 1.7367247090442106
+}

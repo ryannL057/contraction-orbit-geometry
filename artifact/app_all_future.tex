@@ -1,0 +1,154 @@
+\section{Proof of the All-Future Backward Threshold}
+\label{app:all-future-backward}
+
+Normalize the observed pair to $u=-\xi$, $v=0$, $\norm{\xi}_2=1$.
+All quantities below are dimensionless; multiplication by $d$ restores the
+original coordinates. Three bounds suffice to control every step.
+
+\subsection{A Directional Tail Bound}
+
+Let $w$ be the fixed point and $\rho=\norm{w}_2$. The classical endpoint
+region and contraction around $w$ give
+\[
+ \langle\xi,w\rangle\ge
+ \max\left\{-\rho,\frac{1-q^2}{2q^2}\rho^2-\frac12\right\},
+ \qquad
+ -\langle\xi,F^k(0)\rangle\le-\langle\xi,w\rangle+q^k\rho.
+\]
+The two lower bounds on $\langle\xi,w\rangle$ meet at
+$\rho=q/(1+q)$. Maximizing the resulting linear and concave quadratic
+pieces over $0\le\rho\le q/(1-q)$ yields
+\begin{equation}
+ -\langle\xi,F^k(0)\rangle\le T_k(q):=
+ \begin{cases}
+ \dfrac{q(1+q^k)}{1+q},&q^{k+1}\le1-q,\\[4pt]
+ \dfrac12+\dfrac{q^{2k+2}}{2(1-q^2)},&q^{k+1}\ge1-q.
+ \end{cases}
+ \label{eq:directional-fixed-tail}
+\end{equation}
+For the second branch the maximizing radius is
+$q^{k+2}/(1-q^2)$, which lies below $q/(1-q)$.
+The bound decreases with $k$ and increases with $q$. The latter also follows
+by maximizing $-\langle\xi,w\rangle+q^k\norm{w}_2$ over the nested
+endpoint balls. This optimizes a classical enclosure; it is not asserted to
+be a sharp orbit bound.
+
+\subsection{The Sharp Third-Step Value near the Threshold}
+
+The all-angle formula in Theorem~\ref{thm:angular-finite}, specialized to
+$c=1$, proves for every $q\ge4/5$ that
+\begin{equation}
+ \sup_F-\langle\xi,F^3(0)\rangle=\psi(q).
+ \label{eq:third-future}
+\end{equation}
+At $t=(\sqrt{9q^2-2}-1)/6$, the parameterization has $c=1$ and
+the value in \eqref{eq:angular-three-param} simplifies to $\psi(q)$.
+The general quadratic certificate proves the upper bound for nonlinear maps;
+the same lemma supplies a globally compatible planar rotation attaining it.
+Thus the aligned identity is a specialization of the directional result and
+needs no separate proof.
+
+\subsection{An Exact Fourth-Step Upper Certificate}
+
+For all $q\le6/7$, it suffices to prove
+\begin{equation}
+ -\langle\xi,F^4(0)\rangle\le\frac{21}{25}.
+ \label{eq:fourth-future-upper}
+\end{equation}
+Use the five pairs $(-\xi,0),(0,x_1),(x_1,x_2),(x_2,x_3),(x_3,x_4)$,
+where $x_j=F^j(0)$, and form $C_{ij}$ with factor $6/7$. They remain
+nonpositive for every map with Lipschitz constant at most $6/7$.
+In the order $01,02,03,04,12,13,14,23,24,34$, choose
+\[
+ (\lambda_{ij})=\frac1{1000}(290,28,114,306,333,29,29,348,114,439).
+\]
+For the vector list $V=(\xi,x_1,x_2,x_3,x_4)$, exact expansion gives
+\[
+ \frac{21}{25}+\langle\xi,x_4\rangle
+ =\frac1{49000}\sum_{i,j=0}^4N_{ij}\langle V_i,V_j\rangle
+   -\sum_{i<j}\lambda_{ij}C_{ij},
+\]
+with the integer matrix
+\[
+ N=\begin{pmatrix}
+ 14592&-1008&-4104&-11016&24500\\
+ -1008&3741&-3789&2683&-1421\\
+ -4104&-3789&6847&-1248&-5586\\
+ -11016&2683&-1248&13602&-21511\\
+ 24500&-1421&-5586&-21511&43512
+ \end{pmatrix}.
+\]
+Its successive leading principal minors are
+\[
+ 14592,\quad53572608,\quad62963404992,\quad
+ 6792297213120,\quad6106503711280.
+\]
+They are positive, so Sylvester's criterion proves $N\succ0$ and hence
+\eqref{eq:fourth-future-upper}. This is an exact rational certificate, not
+a floating-point positive-semidefiniteness test.
+
+\subsection{Excluding Every Later Step}
+
+\begin{proof}[Proof of Theorem~\ref{thm:all-future-backward}]
+First establish the critical factor and the lower bounds. For $q\ge4/5$,
+\[
+ (\psi(q)-q)'=q(1+\sqrt{9q^2-2})-1>0.
+\]
+On this interval, $\psi(q)-q$ has the same sign as
+\[
+ P(q)=108q^6-99q^4+108q^3-106q^2+28q-3,
+\]
+because
+$4(9q^2-2)^3-(54q-27q^2-7)^2=27P(q)$ and both quantities being
+squared are positive on $[4/5,1)$: $2(9q^2-2)^{3/2}>0$, while
+$54q-27q^2-7$ is concave and has endpoint values $473/25$ and $20$.
+The exact sign evaluations are
+\[
+ \begin{aligned}
+ P(853/1000)&=-\frac{5503934595906717}{250000000000000000}<0,\\
+ P(2133/2500)&=\frac{241737428557696263}{61035156250000000000}>0.
+ \end{aligned}
+\]
+They establish the stated unique root and its bracket.
+The planar map in \eqref{eq:third-future} violates the bound whenever
+$q>q_\dagger$. Conversely, the reflection
+$F(z)=-q(\langle\xi,z\rangle+1)\xi$ attains backward displacement
+$q$ at the first future step, for every $q$.
+
+The violating third-step map proves necessity independently of the tail
+estimate. For sufficiency, the tail estimate need only stay below $q$;
+it need not be the exact support of those later iterates. Hence its lack of
+sharpness does not affect the exactness of $q_\dagger$.
+
+It remains to prove the uniform upper bound for $q\le q_\dagger$.
+The first step is bounded by $q$. The second step is also bounded by $q$,
+by Theorem~\ref{thm:two-step-backward}: the bracket above implies
+$q_\dagger<0.8532<(2+\sqrt2)/4$. The remaining steps are covered as
+follows.
+\begin{enumerate}
+\item If $q\le2/3$, then $q^3\le1-q$, so
+$T_2(q)=q(1+q^2)/(1+q)\le q$. Monotonicity in $k$ bounds every
+$k\ge2$.
+\item If $2/3\le q\le4/5$, the first branch of $T_3$ is at most $q$.
+For its second branch, the required inequality is
+$P_8(q):=q^8-(2q-1)(1-q^2)\le0$. This polynomial is convex on the
+interval since $P_8''(q)=56q^6+12q-2>0$, and its endpoint values are
+$-959/6561$ and $-18839/390625$. Thus every $k\ge3$ is covered.
+\item If $4/5\le q\le21/25$, the third step is bounded by
+$\psi(q)\le q$. For every $k\ge4$,
+\[
+ T_k(q)\le T_4(21/25)
+ =\frac{44756052853201}{56152343750000}<\frac45\le q.
+\]
+\item If $21/25\le q\le q_\dagger$, use $\psi(q)\le q$ for the
+third step and \eqref{eq:fourth-future-upper} for the fourth. Since
+$q_\dagger<6/7$, every $k\ge5$ satisfies
+\[
+ T_k(q)\le T_5(6/7)
+ =\frac{5848960573}{7344356474}<\frac{21}{25}\le q.
+\]
+\end{enumerate}
+The initial point has zero displacement. Convergence and continuity of the
+linear functional extend the bound to the fixed point. The first-step
+attainment proves sharpness and the strict margin condition.
+\end{proof}

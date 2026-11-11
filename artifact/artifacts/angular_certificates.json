@@ -1,0 +1,131 @@
+{
+  "checks": {
+    "2": {
+      "appendix_differences": [
+        "0",
+        "0",
+        "0"
+      ],
+      "lemma": {
+        "expected_rank": 3,
+        "kept_columns": 3,
+        "kept_rank": 3,
+        "objective_orthogonal_to_tangent": 0.0,
+        "rank": 3,
+        "smallest_wedge": 0.5436188034719173,
+        "tangent_annihilates": 5.081784165492852e-17
+      },
+      "multipliers": [
+        "Q + t",
+        "1/2",
+        "1/2"
+      ],
+      "pairs": [
+        "01",
+        "02",
+        "12"
+      ],
+      "parameterization_matches": true,
+      "parameterization_residuals": {
+        "angle": "0",
+        "modulus": "0",
+        "support": "0"
+      },
+      "reproduces_appendix": true
+    },
+    "3": {
+      "appendix_differences": [
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+      ],
+      "lemma": {
+        "expected_rank": 5,
+        "kept_columns": 5,
+        "kept_rank": 5,
+        "objective_orthogonal_to_tangent": 0.0,
+        "rank": 5,
+        "smallest_wedge": 0.5436188034719173,
+        "tangent_annihilates": 1.635301058730173e-16
+      },
+      "multipliers": [
+        "3*Q**2/2 + 2*Q*t - Q/2 + 2*t**2",
+        "(Q**2 + 2*Q*t - Q + 4*t**2)/(2*(Q + 2*t))",
+        "(Q + t)/(Q + 2*t)",
+        "Q + t",
+        "0",
+        "(Q + 4*t + 1)/(2*(Q + 2*t))"
+      ],
+      "pairs": [
+        "01",
+        "02",
+        "03",
+        "12",
+        "13",
+        "23"
+      ],
+      "parameterization_matches": true,
+      "parameterization_residuals": {
+        "angle": "0",
+        "modulus": "0",
+        "support": "0"
+      },
+      "reproduces_appendix": true
+    },
+    "4": {
+      "lemma": {
+        "expected_rank": 7,
+        "kept_columns": 7,
+        "kept_rank": 7,
+        "objective_orthogonal_to_tangent": 0.0,
+        "rank": 7,
+        "smallest_wedge": 0.22016795840316938,
+        "tangent_annihilates": 1.5798818457919715e-16
+      },
+      "multipliers": [
+        "2*Q**3 + 3*Q**2*t - Q**2 + 4*Q*t**2 - 2*Q*t + 4*t**3",
+        "(Q**3 + 2*Q**2*t - Q**2 + 4*Q*t**2 - 4*Q*t + 8*t**3)/(2*(Q + 2*t))",
+        "(Q**4 + 3*Q**3*t - Q**3 + 6*Q**2*t**2 - 5*Q**2*t + 12*Q*t**3 - 4*Q*t**2 + 8*t**4)/(Q**3 + 4*Q**2*t - Q**2 + 8*Q*t**2 - 2*Q*t + 8*t**3)",
+        "(3*Q**2 + 4*Q*t - Q + 4*t**2)/(2*(Q**2 + 2*Q*t - Q + 4*t**2))",
+        "3*Q**2/2 + 2*Q*t - Q/2 + 2*t**2",
+        "0",
+        "0",
+        "(Q**2 + 4*Q*t + 4*t**2 + t)/(Q + 2*t)",
+        "0",
+        "(Q**2/2 + 2*Q*t - Q + 6*t**2 + 2*t + 1/2)/(Q**2 + 2*Q*t - Q + 4*t**2)"
+      ],
+      "pairs": [
+        "01",
+        "02",
+        "03",
+        "04",
+        "12",
+        "13",
+        "14",
+        "23",
+        "24",
+        "34"
+      ]
+    }
+  },
+  "description": "derivation behind the angular parameterizations and their certificate multipliers",
+  "parameterization": {
+    "Pi_k": "sum_{l=1..k} l z^l",
+    "b_k": "Re(conj(Pi_k) p_k) / |Pi_k|",
+    "c_k": "-Re Pi_k / |Pi_k|"
+  },
+  "scope": "records how existing constants are obtained; no new claim",
+  "sparsity_depth": {
+    "qbar": 0.902921159332,
+    "smallest_multiplier": {
+      "10": -1.0414448717623108,
+      "14": -7.781794338592762,
+      "4": 0.1282788371957282,
+      "6": 0.09009630833179427,
+      "8": 0.028230214097011652
+    }
+  }
+}

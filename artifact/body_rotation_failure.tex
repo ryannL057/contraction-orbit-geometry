@@ -1,0 +1,71 @@
+% Scope boundary of the rotation law.
+\subsection{A Planar Reflection Exceeds the Rotation Support}
+\label{sec:rotation-failure}
+
+Theorem~\ref{thm:angular-finite} identifies scaled rotations as extremal
+on its stated factor ranges. At a smaller factor, an explicit affine
+reflection of the plane exceeds every scaled rotation at the third step.
+
+\begin{example}[A planar reflection beyond the scaled-rotation support]
+\label{ex:reflection-nonrotation}
+Set $q=2/5$, $u=-e_1$, $v=0$ and $a=(9/10,\sqrt{19}/10)\in\R^2$, so $d=1$,
+$\xi=e_1$ and $c=9/10$. Let
+\begin{equation}
+ R=\begin{pmatrix}-9/10&-\sqrt{19}/10\\-\sqrt{19}/10&9/10\end{pmatrix},
+ \qquad F(z)=qR(z+\xi).
+ \label{eq:reflection-witness}
+\end{equation}
+Then $R^{\mathsf T}R=R^2=I$ and $R\xi=-a$, so $F$ is defined on all of $\R^2$,
+$\operatorname{Lip}_2(F)=q$ exactly, and $F(u)=v$. Since $R^j\xi$ alternates
+between $\xi$ and $-a$,
+\begin{equation}
+ -\langle a,F^k(0)\rangle
+ =\sum_{\substack{1\le j\le k\\ j\ \text{odd}}}q^j
+ -c\sum_{\substack{1\le j\le k\\ j\ \text{even}}}q^j .
+ \label{eq:reflection-displacement}
+\end{equation}
+At $k=3$ this is $q+q^3-cq^2=8/25$, whereas $b_3(2/5,9/10)<3/10$. The
+third-step displacement therefore exceeds the support of every planar scaled
+rotation by at least $1/50$.
+\end{example}
+
+The comparison with rotations is computer-assisted, using an exact real-root
+count. To make its input explicit, set $t=\tan(\theta/2)$ and
+\[
+ A(t)=\frac{3(11t^6+285t^4-135t^2+359)}{125},\qquad
+ B(t)=\frac{4t(17t^4+10t^2+57)}{125}.
+\]
+The shortfall of the rotation objective from $3/10$ is
+$(A(t)-\sqrt{19}B(t))/(10(1+t^2)^3)$. Its norm polynomial is
+\[
+ \begin{aligned}
+ N(t)&=15625\bigl(A(t)^2-19B(t)^2\bigr)\\
+ &=1089t^{12}-31426t^{10}+600935t^8-1241020t^6\\
+ &\qquad{}+1659135t^4-1860066t^2+1159929.
+ \end{aligned}
+\]
+Exact root counting gives no root of $N$ on $[0,\infty)$.
+Since $A(0)=1077/125>0$ and $B(0)=0$, neither factor
+$A\pm\sqrt{19}B$ can change sign there. At the omitted angle $\theta=\pi$,
+the objective is $171/625<3/10$. Continuity on $[0,\pi]$ then gives the
+strict bound $b_3(2/5,9/10)<3/10$.
+Code S1's \nolinkurl{reflection_counterexample.py} reproduces the
+polynomial construction and root count. Printing the polynomial makes the
+calculation explicit; the root-count step remains computer-assisted.
+
+The two families turn increments differently. A scaled rotation turns each
+increment through the same angle, while $\det R=-1$ makes these increments
+alternate between two directions. The effect is purely angular. For the
+norm objective, chaining the contraction bounds $\norm{F^k(v)-v}_2$
+by $(q+\cdots+q^k)d$ for every compatible map, with equality at $A=qI$.
+The two families also agree in the backward direction: at $c=1$ the reflection
+must send $\xi$ to $-\xi$, giving the rotation value at $\theta=\pi$.
+At intermediate angles, the longitudinal and transverse components compete,
+and the reflection can give a larger projection.
+
+The example establishes the need for a factor restriction in
+Theorem~\ref{thm:angular-finite}: the third-step rotation law holds for
+$q\ge4/5$ and fails at $q=2/5$. The exact lower boundary of its validity
+remains open. Supplementary Example~\ref{ex:five-step-nonrotation} gives a larger
+separation at the fifth step, verified by an exact rational certificate.
+

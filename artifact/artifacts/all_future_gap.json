@@ -1,0 +1,89 @@
+{
+  "angles": [
+    0.0,
+    0.09,
+    0.2
+  ],
+  "depth_scanned": 120,
+  "description": "value and depth of an all-future directional bound at small angles, for the network's contraction factor",
+  "extremal_check": {
+    "0.0": {
+      "10": {
+        "feasible_search": 4.196011854368198,
+        "rotation": 4.1960118543637765
+      },
+      "2": {
+        "feasible_search": 1.5059374272072885,
+        "rotation": 1.5059374272001993
+      },
+      "3": {
+        "feasible_search": 2.021642153556762,
+        "rotation": 2.0216421535555815
+      },
+      "4": {
+        "feasible_search": 2.4711219341266046,
+        "rotation": 2.4711219340601254
+      },
+      "6": {
+        "feasible_search": 3.2083610007009167,
+        "rotation": 3.2083610006597443
+      },
+      "8": {
+        "feasible_search": 3.7709083741540432,
+        "rotation": 3.7709083738792186
+      }
+    },
+    "0.09": {
+      "10": {
+        "feasible_search": 4.01188069902795,
+        "rotation": 4.011880699010626
+      },
+      "2": {
+        "feasible_search": 1.481656497651949,
+        "rotation": 1.4816564976456652
+      },
+      "3": {
+        "feasible_search": 1.9736935524595256,
+        "rotation": 1.9736935524484738
+      },
+      "4": {
+        "feasible_search": 2.4005662313007567,
+        "rotation": 2.400566231297373
+      },
+      "6": {
+        "feasible_search": 3.0958975962812336,
+        "rotation": 3.0958975960622146
+      },
+      "8": {
+        "feasible_search": 3.620711336860468,
+        "rotation": 3.620711336475294
+      }
+    }
+  },
+  "norm_only_radius_factor": 9.300905873195385,
+  "per_angle": {
+    "0.0": {
+      "argmax_horizon": 25,
+      "best_possible_gain": 1.803429317015512,
+      "endpoint_support": 4.887699013479027,
+      "rotation_supremum": 5.157344280388775,
+      "tail_crossing_depth": 32
+    },
+    "0.09": {
+      "argmax_horizon": 23,
+      "best_possible_gain": 1.9322135841961745,
+      "endpoint_support": 4.490510396104555,
+      "rotation_supremum": 4.813601327135209,
+      "tail_crossing_depth": 30
+    },
+    "0.2": {
+      "argmax_horizon": 21,
+      "best_possible_gain": 2.1144644298042805,
+      "endpoint_support": 4.005057641535756,
+      "rotation_supremum": 4.3987052901411525,
+      "tail_crossing_depth": 27
+    }
+  },
+  "qbar": 0.902921159332,
+  "scope": "the rotation values are attained, hence proved lower bounds; no upper bound beyond the third horizon is claimed"
+}

@@ -1,0 +1,55 @@
+% Numerical instance: setup of the monDEQ study. The results continue
+% in body_instances.tex within the same subsection.
+
+\subsection{A Public Monotone Equilibrium Network}
+\label{sec:exp-mondeq}
+
+We evaluate the norm-only test on the pretrained
+fully connected monDEQ of \citet{winston2020mondeq} without changing its
+checkpoint. The network has 784 inputs, an 87-dimensional equilibrium state,
+and 10 output logits.
+
+The undamped equilibrium equation is
+\[
+ h=\operatorname{ReLU}(Wh+Ux+b).
+\]
+For $0<\alpha\le1$, the evaluated Picard map is
+\[
+ F_{x,\alpha}(h)
+ =\operatorname{ReLU}(M_\alpha h+b_x),
+ \qquad
+ M_\alpha=(1-\alpha)I+\alpha W,
+ \qquad
+ b_x=\alpha(Ux+b).
+\]
+Positive damping preserves the fixed-point set
+(Supplementary Section~\ref{app:mondeq-methods}).
+
+ReLU is nonexpansive in $\ell_2$, so $\norm{M_\alpha}_2$ bounds the map's
+Lipschitz factor. Decoder row-difference norms give the margin constants.
+We select $\alpha=0.17$ by minimizing the outward operator bound over a
+prespecified 197-point grid, before loading any trajectory. The two upper
+bounds of Supplementary Section~\ref{sec:constants-b} give
+\[
+  \bar q=0.902921159332.
+\]
+These constants are computed once per checkpoint and reused across inputs.
+Supplementary Section~\ref{app:mondeq-baselines} gives the selection protocol, diagnostics
+and separate setup cost.
+
+To examine candidates from a different solver, we apply
+Corollary~\ref{cor:one-step-verifier} to the released Peaceman--Rachford (PR)
+solver with its public defaults.
+Each PR candidate $z_{k+1}$ supplies one damped Picard image
+$v=F_{x,0.17}(z_{k+1})$, where the strict test is applied.
+Supplementary Section~\ref{app:mondeq-methods} records the PR equations and defaults.
+
+The operator bound treats each coefficient of the stored fp64 damped
+matrix as an exact real number. It excludes the rounding used to assemble
+that matrix from the checkpoint factors. States, increments, margins,
+winners, and observed continuations use ordinary fp64 arithmetic. No
+program-level error bound $e$ for Proposition~\ref{prop:robust} is established.
+Thus $\bar q$ is enclosed, but the floating-point trajectory is not certified.
+This scope applies to all results below. The checkpoint supplies no
+verified region or block bounds, so the local, projected, and
+bounded-auxiliary rules of the Supplementary Materials are not evaluated.

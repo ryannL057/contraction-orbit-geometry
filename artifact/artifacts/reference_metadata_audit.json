@@ -1,0 +1,1131 @@
+{
+  "audit_date": "2026-09-09",
+  "entries": {
+    "padoan2026srg": {
+      "audit_date": "2026-09-09",
+      "claim_locator": "Abstract; Sections III-IV and V-C, arXiv v1",
+      "claim_source": "https://arxiv.org/html/2604.02407v1",
+      "crosscheck_source": "https://api.datacite.org/dois/10.48550/arXiv.2604.02407",
+      "source": "https://arxiv.org/abs/2604.02407",
+      "status": "verified",
+      "supported_claim": "Regular pairings extend SRGs to normed spaces; their asymmetry gives directional angles and SRGs, with containment tests for operator properties and Bellman contraction examples. The present manuscript distinguishes that notion of direction from a prescribed boundary normal in an observed-pair orbit-support problem.",
+      "metadata_note": "Author, title, 2026 year and arXiv identifier agree between the repository and the DataCite DOI record (version 1). The DOI record corroborates repository metadata; it is not an independent validation of the paper's results.",
+      "verified_fields": [
+        "author",
+        "title",
+        "year",
+        "eprint",
+        "doi"
+      ]
+    },
+    "lee2026bellman": {
+      "audit_date": "2026-09-09",
+      "claim_locator": "Abstract and Introduction, arXiv v4",
+      "claim_source": "https://arxiv.org/html/2604.17457v4",
+      "crosscheck_source": "https://api.datacite.org/dois/10.48550/arXiv.2604.17457",
+      "source": "https://arxiv.org/abs/2604.17457",
+      "status": "verified",
+      "supported_claim": "Q-value iteration identifies the optimal action class in finite time by entering an invariant tube, with transverse convergence governed by a projected switching-family joint spectral radius. Policy identification is distinguished from subsequent Q-value convergence.",
+      "metadata_note": "Author, title, 2026 year and arXiv identifier agree between the repository and the DataCite DOI record (version 4). This is a preprint, with no journal venue claimed.",
+      "verified_fields": [
+        "author",
+        "title",
+        "year",
+        "eprint",
+        "doi"
+      ]
+    },
+    "jang2026derivatives": {
+      "audit_date": "2026-09-09",
+      "claim_locator": "Abstract, arXiv v1",
+      "claim_source": "https://arxiv.org/abs/2607.05947",
+      "crosscheck_source": "https://api.datacite.org/dois/10.48550/arXiv.2607.05947",
+      "source": "https://arxiv.org/abs/2607.05947",
+      "status": "verified",
+      "supported_claim": "Finite-order derivative information does not accelerate the worst-case complexity of smooth contractive fixed-point computation. Cited to distinguish active oracle complexity from the present passive observed-transition uncertainty model.",
+      "metadata_note": "Both authors, title, 2026 year and arXiv identifier agree between the repository and the DataCite DOI record (version 1).",
+      "verified_fields": [
+        "authors",
+        "title",
+        "year",
+        "eprint",
+        "doi"
+      ]
+    },
+    "bravo2026mann": {
+      "audit_date": "2026-09-09",
+      "claim_locator": "Abstract, arXiv v1",
+      "claim_source": "https://arxiv.org/abs/2607.18121",
+      "crosscheck_source": "https://api.datacite.org/dois/10.48550/arXiv.2607.18121",
+      "source": "https://arxiv.org/abs/2607.18121",
+      "status": "verified",
+      "supported_claim": "Explicit distances between Krasnosel'skii-Mann iterates and non-asymptotic fixed-point residual bounds are derived for contractions and nonexpansive maps in normed spaces, with an extension to inexact iteration.",
+      "metadata_note": "Both authors, title, 2026 year and arXiv identifier agree between the repository and the DataCite DOI record (version 1). Title capitalization and the hyphen are normalized for BibTeX.",
+      "verified_fields": [
+        "authors",
+        "title",
+        "year",
+        "eprint",
+        "doi"
+      ]
+    },
+    "alefeld1994efficient": {
+      "claim_locator": "Abstract",
+      "claim_source": "https://epubs.siam.org/doi/10.1137/0731013",
+      "crosscheck_source": "https://api.crossref.org/works/10.1137%2F0731013",
+      "source": "https://doi.org/10.1137/0731013",
+      "status": "verified",
+      "supported_claim": "An approximate solution and interval validation operator are combined to prove existence and uniqueness for nonlinear systems.",
+      "verified_fields": [
+        "authors",
+        "title",
+        "journal",
+        "volume",
+        "issue",
+        "pages",
+        "year",
+        "doi"
+      ]
+    },
+    "althoff2021setpropagation": {
+      "audit_date": "2026-09-10",
+      "claim_locator": "Abstract, first and third sentences",
+      "claim_source": "https://api.semanticscholar.org/graph/v1/paper/DOI:10.1146/annurev-control-071420-081941?fields=abstract",
+      "crosscheck_source": "https://api.semanticscholar.org/graph/v1/paper/DOI:10.1146/annurev-control-071420-081941?fields=title,authors,venue,year,journal,externalIds",
+      "source": "https://api.crossref.org/works/10.1146%2Fannurev-control-071420-081941",
+      "status": "verified",
+      "supported_claim": "Reachability analysis computes the set of states a dynamical system can reach from all initial states and all admissible inputs, and set-propagation methods obtain it as a guaranteed overapproximation propagated along the trajectory. The article cites this survey to name that literature, not to attribute any conditional orbit result to it.",
+      "metadata_note": "Crossref and Semantic Scholar independently supply volume 4, pages 369-395 and year 2021, the volume of record; OpenAlex reports 2020, the Review in Advance posting date. The bibliography follows the volume year. The publisher page at annualreviews.org returns HTTP 403 to automated retrieval, so metadata was taken from the Crossref record for the same DOI rather than from publisher HTML.",
+      "verified_fields": [
+        "authors",
+        "title",
+        "journal",
+        "volume",
+        "pages",
+        "year",
+        "doi"
+      ],
+      "revision_check": {
+        "date": "2026-09-29",
+        "source": "https://www.annualreviews.org/content/journals/10.1146/annurev-control-071420-081941",
+        "locator": "Abstract, first two sentences",
+        "action": "Restored an explicit citation in Document S1 related-work comparison after the introductory rewrite removed its citation context."
+      }
+    },
+    "anderson1965iterative": {
+      "audit_date": "2026-09-08",
+      "claim_locator": "title and abstract",
+      "claim_source": "https://api.crossref.org/works/10.1145/321296.321305",
+      "crosscheck_source": "https://api.openalex.org/works/doi:10.1145/321296.321305",
+      "metadata_note": "Crossref and OpenAlex agree on author, title, journal, volume 12, issue 4, pages 547-560, year 1965 and the DOI.",
+      "source": "https://api.crossref.org/works/10.1145/321296.321305",
+      "status": "verified",
+      "supported_claim": "Origin of the extrapolation scheme now called Anderson acceleration. Cited only to name a solver whose iterates this paper does not enclose.",
+      "verified_fields": [
+        "author",
+        "title",
+        "journal",
+        "volume",
+        "issue",
+        "pages",
+        "year",
+        "doi"
+      ]
+    },
+    "bai2019deq": {
+      "claim_locator": "Abstract",
+      "claim_source": "https://proceedings.neurips.cc/paper/2019/hash/01386bd6d8e091c2ab4c7c7de644d37b-Abstract.html",
+      "crosscheck_source": "https://dblp.org/rec/conf/nips/BaiKK19",
+      "source": "https://proceedings.neurips.cc/paper/2019/hash/01386bd6d8e091c2ab4c7c7de644d37b-Abstract.html",
+      "status": "verified",
+      "supported_claim": "Deep equilibrium models represent an effectively infinite-depth layer through an equilibrium solved by root finding.",
+      "verified_fields": [
+        "authors",
+        "title",
+        "venue",
+        "pages",
+        "year"
+      ]
+    },
+    "bai2021stabilizing": {
+      "claim_locator": "Section 3 and abstract",
+      "claim_source": "https://proceedings.mlr.press/v139/bai21b/bai21b.pdf",
+      "crosscheck_source": "https://dblp.org/rec/conf/icml/BaiKK21",
+      "source": "https://proceedings.mlr.press/v139/bai21b.html",
+      "status": "verified",
+      "supported_claim": "DEQ practice uses residual tolerances and iteration caps, while Jacobian regularization improves forward and backward fixed-point stability.",
+      "verified_fields": [
+        "authors",
+        "title",
+        "venue",
+        "volume",
+        "pages",
+        "publisher",
+        "year"
+      ]
+    },
+    "banach1922operations": {
+      "audit_date": "2026-09-08",
+      "claim_locator": "the contraction principle of the paper",
+      "claim_source": "https://eudml.org/doc/213289",
+      "crosscheck_source": "https://eudml.org/doc/213289",
+      "metadata_note": "Crossref and EuDML agree on author, title, journal, volume 3, pages 133-181 and year 1922; EuDML additionally records issue 1.",
+      "source": "https://api.crossref.org/works/10.4064/fm-3-1-133-181",
+      "status": "verified",
+      "supported_claim": "Primary source for the Banach contraction principle: a contraction of a complete metric space has a unique fixed point and Picard iteration converges to it. Cited for attribution of the setting, not as evidence for any result here.",
+      "verified_fields": [
+        "author",
+        "title",
+        "journal",
+        "volume",
+        "pages",
+        "year",
+        "doi"
+      ]
+    },
+    "bousselmi2024linear": {
+      "audit_date": "2026-09-05",
+      "claim_locator": "Theorem 3.1, manuscript pp.6-7; proof in Section 3.2.3",
+      "claim_source": "https://arxiv.org/pdf/2302.08781v3",
+      "crosscheck_source": "https://arxiv.org/abs/2302.08781",
+      "metadata_note": "Publisher-deposited Crossref metadata gives SIAM Journal on Optimization 34(3), 3033-3063, 5 September 2024 and the DOI. The author-deposited arXiv v3 manuscript matches all authors and the title. Journal pagination and issue are verified from Crossref, not independently supplied by arXiv. Direct SIAM page access was unavailable.",
+      "source": "https://api.crossref.org/works/10.1137/23M1575391",
+      "status": "verified",
+      "supported_claim": "Bounded linear operator interpolation has exact matrix Gram conditions, separately from general nonlinear Lipschitz pairwise inequalities. Translation to affine maps is our elementary specialization. No nonlinear conditional orbit support or all-future formula is attributed to this source.",
+      "verified_fields": [
+        "authors",
+        "title",
+        "journal",
+        "volume",
+        "issue",
+        "pages",
+        "year",
+        "doi"
+      ]
+    },
+    "bravo2026halpern": {
+      "audit_date": "2026-09-05",
+      "claim_locator": "Condition (b_kappa), printed p.5; Proposition 9 and Theorem 10, printed pp.22-24",
+      "claim_source": "https://arxiv.org/pdf/2601.15996v1",
+      "crosscheck_source": "https://api.datacite.org/dois/10.48550/arXiv.2601.15996",
+      "metadata_note": "The author repository and DataCite DOI record agree on all authors, title, identifier, year, and v1 submission date 22 January 2026. DataCite mirrors depositor metadata rather than constituting an independent scholarly assessment. This is cited as a preprint, not a peer-reviewed journal article.",
+      "source": "https://arxiv.org/abs/2601.15996",
+      "status": "verified",
+      "supported_claim": "Under an a priori orbit bound, the authors give bounds on every pairwise Mann-iterate distance and residual norm and construct one Lipschitz map on a suitable normed space attaining them simultaneously, using optimal transport. This differs from the Euclidean directional support under one observed Picard-pair normalization.",
+      "verified_fields": [
+        "authors",
+        "title",
+        "year",
+        "doi",
+        "eprint"
+      ]
+    },
+    "broyden1965class": {
+      "audit_date": "2026-09-08",
+      "claim_locator": "title and abstract",
+      "claim_source": "https://api.crossref.org/works/10.1090/S0025-5718-1965-0198670-6",
+      "crosscheck_source": "https://api.openalex.org/works/doi:10.1090/s0025-5718-1965-0198670-6",
+      "metadata_note": "Crossref and OpenAlex agree on author, title, journal, volume 19, issue 92, pages 577-593, year 1965 and the DOI.",
+      "source": "https://api.crossref.org/works/10.1090/S0025-5718-1965-0198670-6",
+      "status": "verified",
+      "supported_claim": "Origin of the quasi-Newton update now called Broyden's method. Cited only to name a solver whose iterates this paper does not enclose.",
+      "verified_fields": [
+        "author",
+        "title",
+        "journal",
+        "volume",
+        "issue",
+        "pages",
+        "year",
+        "doi"
+      ]
+    },
+    "chen2020learning": {
+      "claim_locator": "Abstract",
+      "claim_source": "https://proceedings.mlr.press/v119/chen20c.html",
+      "crosscheck_source": "https://dblp.org/rec/conf/icml/ChenD0GS20",
+      "source": "https://proceedings.mlr.press/v119/chen20c.html",
+      "status": "verified",
+      "supported_claim": "A predictive model and learned stopping policy are trained together to choose input-dependent computational depth.",
+      "verified_fields": [
+        "authors",
+        "title",
+        "venue",
+        "volume",
+        "pages",
+        "publisher",
+        "year"
+      ]
+    },
+    "ciosmak2021leaves": {
+      "audit_date": "2026-09-05",
+      "claim_locator": "Lemma 2.4 and its proof, manuscript pp.6-7",
+      "claim_source": "https://arxiv.org/pdf/2108.07193",
+      "crosscheck_source": "https://arxiv.org/abs/2108.07193",
+      "metadata_note": "Publisher-deposited Crossref metadata gives journal, volume 154, pages 212-244, October 2021, author, title and DOI. The author-deposited arXiv record and PDF match author, title and year and record acceptance at the journal. Pagination and journal DOI are Crossref-verified rather than independently supplied by arXiv. The Oxford archive search record additionally matches the DOI, but direct access returned 403 and is not counted as a fully inspected source.",
+      "source": "https://api.crossref.org/works/10.1016/j.matpur.2021.08.003",
+      "status": "verified",
+      "supported_claim": "An isometry on a sampled subset has a unique 1-Lipschitz extension to its convex hull, which is affine and isometric. Applying this to F/q after sampled contraction distances saturate is our specialization. The source does not establish the directional optimizer or force our particular rotation trace.",
+      "verified_fields": [
+        "author",
+        "title",
+        "journal",
+        "volume",
+        "pages",
+        "year",
+        "doi"
+      ]
+    },
+    "dehghani2019universal": {
+      "claim_locator": "Abstract",
+      "claim_source": "https://arxiv.org/abs/1807.03819",
+      "crosscheck_source": "https://api.datacite.org/dois/10.48550/arxiv.1807.03819",
+      "source": "https://arxiv.org/abs/1807.03819",
+      "status": "verified",
+      "supported_claim": "The model is a parallel-in-time self-attentive recurrent sequence model with a dynamic per-position mechanism for the number of update steps.",
+      "verified_fields": [
+        "author",
+        "title",
+        "venue",
+        "submission_date",
+        "revision_date",
+        "arxiv_id",
+        "primary_class",
+        "doi",
+        "year"
+      ]
+    },
+    "diakonikolas2025complexity": {
+      "claim_locator": "Abstract, version 3",
+      "claim_source": "https://arxiv.org/abs/2506.17698",
+      "crosscheck_source": "https://api.datacite.org/dois/10.48550/arxiv.2506.17698",
+      "metadata_note": "Key renamed on 2026-09-08 to match the recorded year. The eprint is from 2025; the arXiv record's comment says the paper is to appear in SIAM Journal on Optimization in 2026, which is not yet a published record and is not claimed as one.",
+      "source": "https://arxiv.org/abs/2506.17698",
+      "status": "verified",
+      "supported_claim": "Recent fixed-point oracle-complexity work gives adaptive near-optimal methods across contractive and nonexpansive regimes and extends them to controlled expansion.",
+      "verified_fields": [
+        "author",
+        "title",
+        "submission_date",
+        "revision_date",
+        "arxiv_id",
+        "primary_class",
+        "doi"
+      ]
+    },
+    "drori2014performance": {
+      "audit_date": "2026-09-08",
+      "claim_locator": "the Performance Estimation Problem, Section 2",
+      "claim_source": "https://arxiv.org/pdf/1206.3209",
+      "crosscheck_source": "https://arxiv.org/abs/1206.3209",
+      "metadata_note": "Crossref supplies journal, volume 145, issue 1-2, pages 451-482, year 2014 and the DOI. The author-deposited arXiv record independently matches title and both authors; it carries no journal reference, so the pagination and volume are verified in the Crossref record alone.",
+      "source": "https://api.crossref.org/works/10.1007/s10107-013-0653-0",
+      "status": "verified",
+      "supported_claim": "Origin of the performance estimation formulation: worst-case analysis of a first-order method posed as an optimization problem over admissible functions and relaxed to a semidefinite program. Cited as methodological precedent for the Gram formulations used here, not as evidence for the present directional results or their priority.",
+      "verified_fields": [
+        "authors",
+        "title",
+        "journal",
+        "volume",
+        "issue",
+        "pages",
+        "year",
+        "doi"
+      ]
+    },
+    "farahmand2011actiongap": {
+      "claim_locator": "Abstract",
+      "claim_source": "https://papers.nips.cc/paper_files/paper/2011/hash/013d407166ec4fa56eb1e1f8cbe183b9-Abstract.html",
+      "crosscheck_source": "https://dblp.org/rec/conf/nips/Farahmand11",
+      "note": "Official spelling is Amir-massoud; the given name is braced in BibTeX to prevent the MDPI style from producing A.m.",
+      "source": "https://papers.nips.cc/paper_files/paper/2011/hash/013d407166ec4fa56eb1e1f8cbe183b9-Abstract.html",
+      "status": "verified",
+      "supported_claim": "Action gaps explain how approximation error in an action-value function affects the performance of its greedy policy.",
+      "verified_fields": [
+        "author",
+        "title",
+        "venue",
+        "pages",
+        "year"
+      ]
+    },
+    "fercoq2015gapsafe": {
+      "claim_locator": "Abstract and Sections 2.2--2.3",
+      "claim_source": "https://proceedings.mlr.press/v37/fercoq15.html",
+      "crosscheck_source": "https://dblp.org/rec/conf/icml/FercoqGS15",
+      "source": "https://proceedings.mlr.press/v37/fercoq15.html",
+      "status": "verified",
+      "supported_claim": "Gap Safe screening constructs a safe region containing the dual optimum and uses it for safe feature elimination.",
+      "verified_fields": [
+        "authors",
+        "title",
+        "venue",
+        "volume",
+        "pages",
+        "year"
+      ]
+    },
+    "gabor2024pcdeq": {
+      "claim_locator": "Abstract",
+      "claim_source": "https://proceedings.mlr.press/v235/gabor24a.html",
+      "crosscheck_source": "https://dblp.org/rec/conf/icml/GaborPC24.html",
+      "source": "https://proceedings.mlr.press/v235/gabor24a.html",
+      "status": "verified",
+      "supported_claim": "Positive-concave DEQs use nonlinear Perron--Frobenius theory for equilibrium existence, uniqueness, and geometric convergence.",
+      "verified_fields": [
+        "authors",
+        "title",
+        "venue",
+        "volume",
+        "pages",
+        "year"
+      ]
+    },
+    "gao2024srsdeq": {
+      "claim_locator": "Abstract",
+      "claim_source": "https://proceedings.neurips.cc/paper_files/paper/2024/hash/02cf868040aa0f0a1e1121cf255fdcfb-Abstract-Conference.html",
+      "crosscheck_source": "https://doi.org/10.52202/079017-0043",
+      "source": "https://proceedings.neurips.cc/paper_files/paper/2024/hash/02cf868040aa0f0a1e1121cf255fdcfb-Abstract-Conference.html",
+      "status": "verified",
+      "supported_claim": "Serialized randomized smoothing is used to certify robustness of deep equilibrium models.",
+      "verified_fields": [
+        "authors",
+        "title",
+        "venue",
+        "pages",
+        "year",
+        "doi"
+      ]
+    },
+    "granzotto2021stop": {
+      "claim_locator": "Abstract",
+      "claim_source": "https://proceedings.mlr.press/v144/granzotto21a.html",
+      "crosscheck_source": "https://dblp.org/rec/conf/l4dc/GranzottoPNBD21",
+      "note": "The official venue begins with Proceedings of; the BibTeX booktitle omits that prefix only to avoid the MDPI style rendering Proceedings of the Proceedings.",
+      "source": "https://proceedings.mlr.press/v144/granzotto21a.html",
+      "status": "verified",
+      "supported_claim": "Value-iteration stopping criteria are related to policy stability, near-optimality, and computation time.",
+      "verified_fields": [
+        "authors",
+        "title",
+        "venue",
+        "volume",
+        "pages",
+        "publisher",
+        "year"
+      ]
+    },
+    "granzotto2026stop": {
+      "claim_locator": "Abstract",
+      "claim_source": "https://arxiv.org/abs/2606.23229",
+      "crosscheck_source": "https://api.datacite.org/dois/10.48550/arxiv.2606.23229",
+      "source": "https://arxiv.org/abs/2606.23229",
+      "status": "verified",
+      "supported_claim": "A value-iteration stopping criterion is analyzed for finite termination, stability, and near-optimality guarantees.",
+      "verified_fields": [
+        "authors",
+        "title",
+        "submission_date",
+        "arxiv_id",
+        "primary_class",
+        "doi"
+      ]
+    },
+    "graves2016act": {
+      "claim_locator": "Abstract",
+      "claim_source": "https://arxiv.org/abs/1603.08983",
+      "crosscheck_source": "https://api.datacite.org/dois/10.48550/arxiv.1603.08983",
+      "source": "https://arxiv.org/abs/1603.08983",
+      "status": "verified",
+      "supported_claim": "Adaptive computation time lets a recurrent network learn how many computational steps to take between receiving an input and emitting an output.",
+      "verified_fields": [
+        "author",
+        "title",
+        "submission_date",
+        "revision_date",
+        "arxiv_id",
+        "primary_class",
+        "doi",
+        "year"
+      ]
+    },
+    "hein2017formal": {
+      "claim_locator": "Abstract",
+      "claim_source": "https://papers.nips.cc/paper/2017/hash/e077e1a544eec4f0307cf5c3c721d944-Abstract.html",
+      "crosscheck_source": "https://dblp.org/rec/conf/nips/HeinA17",
+      "source": "https://papers.nips.cc/paper/2017/hash/e077e1a544eec4f0307cf5c3c721d944-Abstract.html",
+      "status": "verified",
+      "supported_claim": "A classifier's margin and a Lipschitz bound yield a certified perturbation region in which the decision cannot change.",
+      "verified_fields": [
+        "authors",
+        "title",
+        "venue",
+        "pages",
+        "year"
+      ]
+    },
+    "higham2002accuracy": {
+      "claim_locator": "Sections 6.2--6.4 and Chapter 7",
+      "claim_source": "https://epubs.siam.org/doi/book/10.1137/1.9780898718027",
+      "crosscheck_source": "https://api.crossref.org/works/10.1137%2F1.9780898718027",
+      "source": "https://doi.org/10.1137/1.9780898718027",
+      "status": "verified",
+      "supported_claim": "Matrix norms, singular values, backward error, and perturbation theory support residual-based norm estimates.",
+      "verified_fields": [
+        "author",
+        "title",
+        "edition",
+        "publisher",
+        "year",
+        "doi"
+      ]
+    },
+    "huang1999approximating": {
+      "audit_date": "2026-09-08",
+      "claim_locator": "title and abstract",
+      "claim_source": "https://api.crossref.org/works/10.1006/jcom.1999.0504",
+      "crosscheck_source": "https://api.openalex.org/works/doi:10.1006/jcom.1999.0504",
+      "metadata_note": "Crossref and OpenAlex agree on the three author surnames, title, journal, volume 15, issue 2, pages 200-213, year 1999 and the DOI. They differ on the first author's given name: the publisher-deposited Crossref record gives the initial \"Z\", while OpenAlex's disambiguated profile expands it to \"Ziyi\". Rechecked on 2026-09-13; the entry prints the initial, which both records support. This is the published companion to the Utah technical report already cited; the pinpoint Lemma 2.1 reference is kept on the report because the two documents number their lemmas differently.",
+      "source": "https://api.crossref.org/works/10.1006/jcom.1999.0504",
+      "status": "verified",
+      "supported_claim": "Published reference for fixed-point localization from queried input-output pairs under a weak contraction hypothesis, the setting of the Apollonius region used here.",
+      "verified_fields": [
+        "authors",
+        "title",
+        "journal",
+        "volume",
+        "issue",
+        "pages",
+        "year",
+        "doi"
+      ]
+    },
+    "huanginterior": {
+      "audit_date": "2026-09-04",
+      "claim_locator": "Section 2.1 (printed p.4), and Section 2.3, Lemma 2.1 (printed p.6); the department-hosted version has the same section and lemma numbering but different pagination",
+      "claim_source": "https://collections.lib.utah.edu/dl_files/25/07/2507b1d7cb471aeef268289e63768a3fd7170443.pdf",
+      "crosscheck_source": "https://collections.lib.utah.edu/dl_files/25/07/2507b1d7cb471aeef268289e63768a3fd7170443.pdf",
+      "metadata_note": "The department's 1998 report catalog gives UUCS-98-006, Zhijian Huang and Kris Sikorski; the institutional-repository full text independently matches title, author initials and department. Year and report number come from the department catalog. These are different hosts of the same university, not independent institutions. The 2003 date in some aggregator records is not used.",
+      "source": "https://www.cs.utah.edu/research/technical-reports/",
+      "status": "verified",
+      "supported_claim": "Fixed-point envelopes use previously computed input-output pairs; the classical Euclidean localization ball has centre x+(f(x)-x)/(1-q^2) and radius q*||f(x)-x||/(1-q^2). This is endpoint localization, not a claimed enclosure of every future Picard iterate.",
+      "verified_fields": [
+        "authors",
+        "title",
+        "institution",
+        "report_number",
+        "year"
+      ]
+    },
+    "jachymski2016perov": {
+      "claim_locator": "Introduction, pages 367--368, and Section 3",
+      "claim_source": "https://www.math.ubbcluj.ro/~nodeacj/download.php?f=162-ja-kl-1396-final.pdf",
+      "crosscheck_source": "https://im.p.lodz.pl/JacekJachymski",
+      "source": "https://www.math.ubbcluj.ro/~nodeacj/download.php?f=162-ja-kl-1396-final.pdf",
+      "status": "verified",
+      "supported_claim": "Perov-type fixed-point theory uses a nonnegative comparison matrix with spectral radius below one in place of a scalar contraction factor.",
+      "verified_fields": [
+        "authors",
+        "title",
+        "journal",
+        "volume",
+        "issue",
+        "pages",
+        "year"
+      ]
+    },
+    "jafarpour2022robustness": {
+      "claim_locator": "Abstract",
+      "claim_source": "https://proceedings.mlr.press/v168/jafarpour22a.html",
+      "crosscheck_source": "https://dblp.org/rec/conf/l4dc/JafarpourA0B022",
+      "source": "https://proceedings.mlr.press/v168/jafarpour22a.html",
+      "status": "verified",
+      "supported_claim": "Mixed-monotone and contractive analysis provides robustness certificates for implicit neural networks.",
+      "verified_fields": [
+        "authors",
+        "title",
+        "venue",
+        "volume",
+        "pages",
+        "year"
+      ]
+    },
+    "jazbec2024nested": {
+      "claim_locator": "Abstract",
+      "claim_source": "https://proceedings.mlr.press/v244/jazbec24a.html",
+      "crosscheck_source": "https://dblp.org/rec/conf/uai/JazbecFMZN24",
+      "source": "https://proceedings.mlr.press/v244/jazbec24a.html",
+      "status": "verified",
+      "supported_claim": "Anytime-valid confidence sequences are used to obtain nested prediction sets across early exits.",
+      "verified_fields": [
+        "authors",
+        "title",
+        "venue",
+        "volume",
+        "pages",
+        "year"
+      ]
+    },
+    "jiang1994smallgain": {
+      "claim_locator": "Abstract",
+      "claim_source": "https://cas.mines-paristech.fr/~praly/Telechargement/Journaux/1994-MCSS-Jiang-Teel-Praly.pdf",
+      "crosscheck_source": "https://api.crossref.org/works/10.1007%2FBF01211469",
+      "source": "https://doi.org/10.1007/BF01211469",
+      "status": "verified",
+      "supported_claim": "A nonlinear small-gain theorem controls interconnections of input-to-state stable subsystems.",
+      "verified_fields": [
+        "authors",
+        "title",
+        "journal",
+        "volume",
+        "issue",
+        "pages",
+        "year",
+        "doi"
+      ]
+    },
+    "jiranek2010posteriori": {
+      "claim_locator": "Abstract and Introduction",
+      "claim_source": "https://www.karlin.mff.cuni.cz/~strakos/download/2008_JiStVo.pdf",
+      "crosscheck_source": "https://api.crossref.org/works/10.1137%2F08073706X",
+      "source": "https://doi.org/10.1137/08073706X",
+      "status": "verified",
+      "supported_claim": "A posteriori estimates separate discretization and algebraic error and yield stopping criteria for iterative solvers.",
+      "verified_fields": [
+        "authors",
+        "title",
+        "journal",
+        "volume",
+        "issue",
+        "pages",
+        "year",
+        "doi"
+      ]
+    },
+    "kirszbraun1934transformationen": {
+      "audit_date": "2026-09-08",
+      "claim_locator": "the extension theorem of the paper, pp. 77-108",
+      "claim_source": "https://eudml.org/doc/212681",
+      "crosscheck_source": "https://api.crossref.org/works/10.4064/fm-22-1-77-108",
+      "metadata_note": "EuDML gives author, title, journal, volume 22, issue 1, pages 77-108, year 1934; the Crossref record for the journal DOI independently returns the same author, title, journal, volume, page range and year. Both print the author as M. Kirszbraun, so the entry uses that form rather than the M. D. initials seen in some secondary citations.",
+      "source": "https://eudml.org/doc/212681",
+      "status": "verified",
+      "supported_claim": "Primary source for the Kirszbraun extension theorem: a Lipschitz map defined on a subset of Euclidean space extends to the whole space without increasing its Lipschitz constant. Cited for attribution of the interpolation characterization used here, not as evidence for any result of the present paper.",
+      "verified_fields": [
+        "author",
+        "title",
+        "journal",
+        "volume",
+        "pages",
+        "year",
+        "doi"
+      ]
+    },
+    "li1994constrained": {
+      "audit_date": "2026-09-08",
+      "claim_locator": "the article title and its subject, the range of a constrained sesquilinear form",
+      "claim_source": "https://api.crossref.org/works/10.1080/03081089408818311",
+      "crosscheck_source": "https://api.openalex.org/works/doi:10.1080/03081089408818311",
+      "metadata_note": "Crossref and OpenAlex agree on all three authors, the title, journal, volume 37, issue 1-3, pages 25-49, year 1994 and the DOI.",
+      "source": "https://api.crossref.org/works/10.1080/03081089408818311",
+      "status": "verified",
+      "supported_claim": "Canonical reference for the object this paper's affine sub-problem is an instance of: the range of the sesquilinear form <x, Ay> under a prescribed inner product <x, y> = q, also called the q-numerical range. Cited for attribution of that classical object. The upper bounds over nonlinear maps in this paper are proved by the exact multiplier certificates, not by any numerical-range theorem.",
+      "verified_fields": [
+        "authors",
+        "title",
+        "journal",
+        "volume",
+        "issue",
+        "pages",
+        "year",
+        "doi"
+      ]
+    },
+    "li2011quadratic": {
+      "audit_date": "2026-09-05",
+      "claim_locator": "Section 4.1, definition and equations (4.1)-(4.2), printed p.1085",
+      "claim_source": "https://faculty.sites.iastate.edu/ytpoon/files/inline-files/11_gen_quad.pdf",
+      "crosscheck_source": "https://cklixx.people.wm.edu/pub.html",
+      "metadata_note": "The author-hosted published PDF supplies all fields, including issue 10 and DOI. Coauthor Li's publication list, item 256, independently matches coauthors, journal, volume, year and pages on a different university host; its title contains obvious typographical errors, so the published PDF governs spelling. Issue and DOI are PDF-verified, not claimed as independently supplied by the list. Publisher full-page access returned 403; its indexed issue contents also matched the article but are not the sole metadata evidence.",
+      "source": "https://faculty.sites.iastate.edu/ytpoon/files/inline-files/11_gen_quad.pdf",
+      "status": "verified",
+      "supported_claim": "The constrained complex bilinear numerical range with prescribed unit-vector inner product is classical. Our identification of the affine orbit target with a real constrained form is an algebraic comparison, not a claim that the source proves our nonlinear orbit support, real-dimension attainment, or all-future reduction.",
+      "verified_fields": [
+        "authors",
+        "title",
+        "journal",
+        "volume",
+        "issue",
+        "pages",
+        "year",
+        "doi"
+      ]
+    },
+    "li2022cerdeq": {
+      "claim_locator": "Abstract",
+      "claim_source": "https://proceedings.mlr.press/v162/li22t.html",
+      "crosscheck_source": "https://dblp.org/rec/conf/icml/Li0L22",
+      "source": "https://proceedings.mlr.press/v162/li22t.html",
+      "status": "verified",
+      "supported_claim": "Bound propagation is developed to certify robustness of deep equilibrium models under input perturbations.",
+      "verified_fields": [
+        "authors",
+        "title",
+        "venue",
+        "volume",
+        "pages",
+        "year"
+      ]
+    },
+    "lieder2021halpern": {
+      "audit_date": "2026-09-05",
+      "claim_locator": "Abstract, Introduction, Theorem 2.1 and the semidefinite proof in Section 2.2",
+      "claim_source": "https://link.springer.com/article/10.1007/s11590-020-01617-9",
+      "crosscheck_source": "https://api.crossref.org/works/10.1007/s11590-020-01617-9",
+      "metadata_note": "The publisher record and publisher-deposited Crossref metadata agree on author, title, journal, volume 15, issue 2, pages 405-418 and DOI. The issue year is 2021; online publication was 9 July 2020. Crossref is a metadata cross-check, not an independent scholarly assessment. The author manuscript at Optimization Online also matches the author, title and central residual-bound claim.",
+      "source": "https://link.springer.com/article/10.1007/s11590-020-01617-9",
+      "status": "verified",
+      "supported_claim": "Semidefinite programming and duality yield a sharp residual bound for Halpern iteration of nonexpansive maps in a Hilbert space. This is a methodological predecessor, with a different iteration and performance target from our conditional directional Picard-orbit support.",
+      "verified_fields": [
+        "author",
+        "title",
+        "journal",
+        "volume",
+        "issue",
+        "pages",
+        "year",
+        "doi"
+      ]
+    },
+    "meidner2009goal": {
+      "claim_locator": "Abstract and Introduction",
+      "claim_source": "https://doi.org/10.1515/JNUM.2009.009",
+      "crosscheck_source": "https://api.crossref.org/works/10.1515%2FJNUM.2009.009",
+      "source": "https://doi.org/10.1515/JNUM.2009.009",
+      "status": "verified",
+      "supported_claim": "Dual-weighted residuals provide goal-oriented control and stopping criteria for iterative finite-element solves.",
+      "verified_fields": [
+        "authors",
+        "title",
+        "journal",
+        "volume",
+        "issue",
+        "pages",
+        "year",
+        "doi"
+      ]
+    },
+    "micchelli1976optimal": {
+      "claim_locator": "Abstract",
+      "claim_source": "https://research.ibm.com/publications/the-optimal-recovery-of-smooth-functions",
+      "crosscheck_source": "https://api.crossref.org/works/10.1007%2FBF01395972",
+      "source": "https://doi.org/10.1007/BF01395972",
+      "status": "verified",
+      "supported_claim": "The paper derives optimal recovery bounds for functions from finitely many data values.",
+      "verified_fields": [
+        "authors",
+        "title",
+        "journal",
+        "volume",
+        "pages",
+        "year",
+        "doi"
+      ]
+    },
+    "micchelli1985optimal": {
+      "claim_locator": "Chapter pages 21--93",
+      "claim_source": "https://doi.org/10.1007/BFb0075157",
+      "crosscheck_source": "https://api.crossref.org/works/10.1007%2FBFb0075157",
+      "source": "https://doi.org/10.1007/BFb0075157",
+      "status": "verified",
+      "supported_claim": "Optimal recovery studies the smallest worst-case error achievable from specified information.",
+      "verified_fields": [
+        "authors",
+        "title",
+        "booktitle",
+        "editor",
+        "series",
+        "volume",
+        "pages",
+        "publisher",
+        "year",
+        "doi"
+      ]
+    },
+    "miellou2005stopping": {
+      "claim_locator": "Abstract",
+      "claim_source": "https://academic.oup.com/imajna/article-abstract/25/3/429/709219",
+      "crosscheck_source": "https://api.crossref.org/works/10.1093%2Fimanum%2Fdri005",
+      "source": "https://doi.org/10.1093/imanum/dri005",
+      "status": "verified",
+      "supported_claim": "Forward- and backward-error stopping criteria are analyzed for perturbed asynchronous linear fixed-point iterations in finite precision.",
+      "verified_fields": [
+        "authors",
+        "title",
+        "journal",
+        "volume",
+        "issue",
+        "pages",
+        "year",
+        "doi"
+      ]
+    },
+    "moore2009interval": {
+      "claim_locator": "Publisher description and table of contents",
+      "claim_source": "https://epubs.siam.org/doi/book/10.1137/1.9780898717716",
+      "crosscheck_source": "https://api.crossref.org/works/10.1137%2F1.9780898717716",
+      "source": "https://doi.org/10.1137/1.9780898717716",
+      "status": "verified",
+      "supported_claim": "Interval analysis supplies outward enclosures and validated methods for numerical problems, including nonlinear systems.",
+      "verified_fields": [
+        "authors",
+        "title",
+        "publisher",
+        "year",
+        "isbn",
+        "doi"
+      ]
+    },
+    "mueller2023craft": {
+      "claim_locator": "Abstract",
+      "claim_source": "https://arxiv.org/abs/2110.08260",
+      "crosscheck_source": "https://api.crossref.org/works/10.1145%2F3591252",
+      "source": "https://doi.org/10.1145/3591252",
+      "status": "verified",
+      "supported_claim": "Abstract interpretation is applied to overapproximate fixpoint iterators and certify neural-network properties.",
+      "verified_fields": [
+        "authors",
+        "title",
+        "journal",
+        "volume",
+        "issue",
+        "pages",
+        "year",
+        "doi"
+      ]
+    },
+    "ortega2000iterative": {
+      "claim_locator": "Chapter 12, Contractions and Nonlinear Majorants",
+      "claim_source": "https://epubs.siam.org/doi/10.1137/1.9780898719468.ch12",
+      "crosscheck_source": "https://api.crossref.org/works/10.1137%2F1.9780898719468",
+      "source": "https://doi.org/10.1137/1.9780898719468",
+      "status": "verified",
+      "supported_claim": "Contractive Picard iteration admits an a posteriori tail bound obtained by summing successive increments.",
+      "verified_fields": [
+        "authors",
+        "title",
+        "publisher",
+        "series",
+        "volume",
+        "year",
+        "doi"
+      ]
+    },
+    "patera2001output": {
+      "claim_locator": "Abstract",
+      "claim_source": "https://doi.org/10.1142/S0218202501001057",
+      "crosscheck_source": "https://api.crossref.org/works/10.1142%2FS0218202501001057",
+      "source": "https://doi.org/10.1142/S0218202501001057",
+      "status": "verified",
+      "supported_claim": "An adjoint-based output bound controls discretization and iteration error for a selected output functional.",
+      "verified_fields": [
+        "authors",
+        "title",
+        "journal",
+        "volume",
+        "issue",
+        "pages",
+        "year",
+        "doi"
+      ]
+    },
+    "perov1964cauchy": {
+      "claim_locator": "Introduction, pages 367--368; reference 20, page 379",
+      "claim_source": "https://www.math.ubbcluj.ro/~nodeacj/download.php?f=162-ja-kl-1396-final.pdf",
+      "crosscheck_source": "https://www.carpathian.cunbm.utcluj.ro/article/extensions-of-perov-theorem/",
+      "source": "https://www.math.ubbcluj.ro/~nodeacj/download.php?f=162-ja-kl-1396-final.pdf",
+      "status": "verified",
+      "supported_claim": "Perov introduced the vector-valued contraction framework with a nonnegative comparison matrix whose spectral radius is below one.",
+      "verified_fields": [
+        "author",
+        "translated title",
+        "language",
+        "venue",
+        "volume",
+        "pages",
+        "year"
+      ]
+    },
+    "puterman1994markov": {
+      "claim_locator": "Chapter 6, Discounted Markov Decision Problems",
+      "claim_source": "https://onlinelibrary.wiley.com/doi/10.1002/9780470316887.ch6",
+      "crosscheck_source": "https://api.crossref.org/works/10.1002%2F9780470316887",
+      "source": "https://doi.org/10.1002/9780470316887",
+      "status": "verified",
+      "supported_claim": "The discounted Bellman optimality operator and value iteration have the standard contraction and optimality properties used in the example.",
+      "verified_fields": [
+        "author",
+        "title",
+        "publisher",
+        "year",
+        "print_isbn",
+        "online_isbn",
+        "doi"
+      ]
+    },
+    "rump2010verification": {
+      "claim_locator": "Abstract",
+      "claim_source": "https://www.cambridge.org/core/journals/acta-numerica/article/abs/verification-methods-rigorous-results-using-floatingpoint-arithmetic/770FE58E5293985CCAB770AF09C4F3FF",
+      "crosscheck_source": "https://api.crossref.org/works/10.1017%2FS096249291000005X",
+      "source": "https://doi.org/10.1017/S096249291000005X",
+      "status": "verified",
+      "supported_claim": "Rigorous floating-point verification combines numerical approximations with provable error enclosures.",
+      "verified_fields": [
+        "author",
+        "title",
+        "journal",
+        "volume",
+        "pages",
+        "year",
+        "doi"
+      ]
+    },
+    "ryu2020ospep": {
+      "audit_date": "2026-09-05",
+      "claim_locator": "Fact 2 on printed p.5 (Kirszbraun--Valentine); Section 3 (operator performance estimation); Section 4.1 (matching analytic worst cases)",
+      "claim_source": "https://arxiv.org/pdf/1812.00146v3",
+      "crosscheck_source": "https://arxiv.org/abs/1812.00146",
+      "metadata_note": "Publisher record gives the journal metadata and DOI; the author-deposited arXiv v3 independently matches title, all authors and publication venue. Volume, issue, pagination and journal DOI are verified in the publisher record, not claimed as independently supplied by arXiv.",
+      "source": "https://epubs.siam.org/doi/10.1137/19M1304854",
+      "status": "verified",
+      "supported_claim": "All-pairs squared-distance inequalities characterize Hilbert-space Lipschitz interpolation. Operator interpolation and semidefinite performance estimation are established methods for exact worst-case analysis. This source is methodological precedent, not evidence for the present two-step directional formula or its priority.",
+      "verified_fields": [
+        "authors",
+        "title",
+        "journal",
+        "volume",
+        "issue",
+        "pages",
+        "year",
+        "doi"
+      ]
+    },
+    "ryu2022srg": {
+      "audit_date": "2026-09-05",
+      "claim_locator": "Section 3.1, equation (1), printed pp.7-8; Theorems 6 and 7, printed pp.24 and 26",
+      "claim_source": "https://arxiv.org/pdf/1902.09788v4",
+      "crosscheck_source": "https://arxiv.org/abs/1902.09788",
+      "metadata_note": "Springer supplies volume 194, pages 569-619 and issue year 2022 (online publication 2021). The arXiv author record matches authors and journal DOI; its abstract-page title uses singular Graph whereas the v4 PDF and published title use plural Graphs. The bibliography follows the published title. Pagination and issue year are publisher-verified, not independently supplied by arXiv.",
+      "source": "https://link.springer.com/article/10.1007/s10107-021-01639-w",
+      "status": "verified",
+      "supported_claim": "The real part of an SRG secant is the normalized inner product of output and input differences. SRG calculus treats operator sums and compositions. The orbit-restricted telescoping identity and the unrestricted same-map counterexample in our text are our explicit algebraic comparisons, not results attributed to this source.",
+      "verified_fields": [
+        "authors",
+        "title",
+        "journal",
+        "volume",
+        "pages",
+        "year",
+        "doi"
+      ]
+    },
+    "sikorski1987complexity": {
+      "claim_locator": "Abstract",
+      "claim_source": "https://www.sciencedirect.com/science/article/pii/0885064X87900082",
+      "crosscheck_source": "https://dblp.org/rec/journals/jc/SikorskiW87",
+      "source": "https://www.sciencedirect.com/science/article/pii/0885064X87900082",
+      "status": "verified",
+      "supported_claim": "Worst-case information complexity is studied for approximating fixed points of contractions, including dimension-dependent comparisons with simple iteration.",
+      "verified_fields": [
+        "authors",
+        "title",
+        "journal",
+        "volume",
+        "issue",
+        "pages",
+        "year",
+        "doi"
+      ]
+    },
+    "sikorski2009complexity": {
+      "claim_locator": "Abstract and Sections 1--3",
+      "claim_source": "https://link.springer.com/article/10.1007/s11784-009-0128-3",
+      "crosscheck_source": "https://api.crossref.org/works/10.1007%2Fs11784-009-0128-3",
+      "source": "https://doi.org/10.1007/s11784-009-0128-3",
+      "status": "verified",
+      "supported_claim": "Fixed-point computation is surveyed under absolute, residual, and relative error criteria, with optimal or near-optimal algorithms for Lipschitz classes.",
+      "verified_fields": [
+        "author",
+        "title",
+        "journal",
+        "volume",
+        "issue",
+        "pages",
+        "year",
+        "doi"
+      ]
+    },
+    "sontag1989smooth": {
+      "claim_locator": "Abstract and Introduction",
+      "claim_source": "https://www.sontaglab.org/FTPDIR/coprime-factorizations.pdf",
+      "crosscheck_source": "https://api.crossref.org/works/10.1109%2F9.28018",
+      "source": "https://doi.org/10.1109/9.28018",
+      "status": "verified",
+      "supported_claim": "Input-to-state stability describes state behavior under bounded external inputs.",
+      "verified_fields": [
+        "author",
+        "title",
+        "journal",
+        "volume",
+        "issue",
+        "pages",
+        "year",
+        "doi"
+      ]
+    },
+    "stewartsun1990": {
+      "claim_locator": "Part I, Section 4.2; Part II, Sections 2--3",
+      "claim_source": "https://shop.elsevier.com/books/matrix-perturbation-theory/stewart/978-0-08-092613-1",
+      "crosscheck_source": "https://openlibrary.org/books/OL1873615M/Matrix_perturbation_theory",
+      "source": "https://shop.elsevier.com/books/matrix-perturbation-theory/stewart/978-0-08-092613-1",
+      "status": "verified",
+      "supported_claim": "Standard singular-value inequalities and matrix-norm perturbation tools bound the effect of factorization residuals.",
+      "verified_fields": [
+        "authors",
+        "title",
+        "publisher",
+        "year"
+      ]
+    },
+    "taylor2017interpolation": {
+      "audit_date": "2026-09-08",
+      "claim_locator": "the interpolation conditions and the exact worst-case reformulation, Sections 2 and 3",
+      "claim_source": "https://arxiv.org/pdf/1502.05666",
+      "crosscheck_source": "https://arxiv.org/abs/1502.05666",
+      "metadata_note": "Crossref supplies journal, volume 161, issue 1-2, pages 307-345, print year 2017 and the DOI. The author-deposited arXiv record independently matches title, all three authors, and carries a journal reference to Mathematical Programming with the same DOI.",
+      "source": "https://api.crossref.org/works/10.1007/s10107-016-1009-3",
+      "status": "verified",
+      "supported_claim": "Origin of the interpolation-conditions methodology for performance estimation: necessary and sufficient conditions on a finite set of points for membership in a function class, which turn worst-case analysis into an exactly solvable semidefinite program. Cited as methodological precedent, not as evidence for the present results or their priority.",
+      "verified_fields": [
+        "authors",
+        "title",
+        "journal",
+        "volume",
+        "issue",
+        "pages",
+        "year",
+        "doi"
+      ]
+    },
+    "traub1988ibc": {
+      "claim_locator": "Chapters 2--3 (General Formulation and Theory)",
+      "claim_source": "https://books.google.com/books/about/Information_based_complexity.html?id=Fx1PAQAAIAAJ",
+      "crosscheck_source": "https://dblp.dagstuhl.de/rec/books/daglib/0069073.html",
+      "source": "https://books.google.com/books/about/Information_based_complexity.html?id=Fx1PAQAAIAAJ",
+      "status": "verified",
+      "supported_claim": "Information-based complexity formalizes information operators and the residual uncertainty of an information class.",
+      "verified_fields": [
+        "authors",
+        "title",
+        "publisher",
+        "series",
+        "year",
+        "isbn"
+      ]
+    },
+    "tsuzuku2018lipschitz": {
+      "claim_locator": "Abstract",
+      "claim_source": "https://proceedings.neurips.cc/paper_files/paper/2018/hash/485843481a7edacbfce101ecb1e4d2a8-Abstract.html",
+      "crosscheck_source": "https://dblp.org/rec/conf/nips/TsuzukuSS18",
+      "metadata_note": "The official NeurIPS BibTeX gives pages 6541--6550, whereas DBLP and some indexes give 6542--6551. The bibliography retains the official proceedings pagination and does not claim cross-source page agreement.",
+      "source": "https://proceedings.neurips.cc/paper_files/paper/2018/hash/485843481a7edacbfce101ecb1e4d2a8-Abstract.html",
+      "status": "verified",
+      "supported_claim": "A lower bound on the prediction margin together with a Lipschitz upper bound certifies perturbation invariance.",
+      "verified_fields": [
+        "authors",
+        "title",
+        "venue",
+        "year"
+      ]
+    },
+    "valentine1945extension": {
+      "audit_date": "2026-09-08",
+      "claim_locator": "Fact 2 on printed p.5",
+      "claim_source": "https://arxiv.org/pdf/1812.00146v3",
+      "crosscheck_source": "https://api.semanticscholar.org/graph/v1/paper/DOI:10.2307/2371917",
+      "metadata_note": "Crossref and Semantic Scholar agree on author, title, journal, volume 67, issue 1, year 1945 and the DOI, and both record only the first page, 83. The terminal page 93 printed in the entry follows standard citation practice and is NOT confirmed by either record; JSTOR and zbMATH were not reachable at audit time. Both records may derive from the same publisher deposit, so the crosscheck confirms the identifiers rather than supplying independent pagination.",
+      "source": "https://api.crossref.org/works/10.2307/2371917",
+      "status": "verified",
+      "supported_claim": "Primary source for the Hilbert-space form of the extension theorem stated as Fact 2 in the cited source. Together with Kirszbraun it is the attribution for the pairwise-inequality characterization of Lipschitz interpolation used throughout this paper; it is not evidence for any result of the present paper.",
+      "verified_fields": [
+        "author",
+        "title",
+        "journal",
+        "volume",
+        "issue",
+        "first_page",
+        "year",
+        "doi"
+      ]
+    },
+    "winston2020mondeq": {
+      "claim_locator": "Abstract",
+      "claim_source": "https://proceedings.neurips.cc/paper_files/paper/2020/hash/798d1c2813cbdf8bcdb388db0e32d496-Abstract.html",
+      "crosscheck_source": "https://dblp.org/rec/conf/nips/WinstonK20",
+      "source": "https://proceedings.neurips.cc/paper_files/paper/2020/hash/798d1c2813cbdf8bcdb388db0e32d496-Abstract.html",
+      "status": "verified",
+      "supported_claim": "Monotone-operator equilibrium networks impose conditions that give well-posed equilibria and stable convergence.",
+      "verified_fields": [
+        "authors",
+        "title",
+        "venue",
+        "pages",
+        "year"
+      ]
+    },
+    "milanese2005prediction": {
+      "audit_date": "2026-10-13",
+      "claim_locator": "Section II (pp. 1656-1657) and Section III, remarks after Theorem 3 (p. 1661)",
+      "claim_source": "https://doi.org/10.1109/TAC.2005.858693",
+      "crosscheck_source": "https://api.crossref.org/works/10.1109/TAC.2005.858693",
+      "metadata_note": "Authors, title, journal, volume 50, issue 11, pages 1655-1669, November 2005 and DOI agree between the article PDF (running head and DOI line) and the Crossref record.",
+      "source": "https://ieeexplore.ieee.org/document/1532395",
+      "status": "verified",
+      "supported_claim": "Set-membership prediction under a gradient bound on a scalar regression function and bounded noise. A k-step-ahead prediction uses a direct model y^{t+k} = f(w^t); iterating the one-step prediction k times is stated to carry no optimality guarantee (p. 1661).",
+      "verified_fields": [
+        "authors",
+        "title",
+        "journal",
+        "volume",
+        "issue",
+        "pages",
+        "year",
+        "doi"
+      ]
+    },
+    "milanese2011unified": {
+      "audit_date": "2026-10-13",
+      "claim_locator": "Sections 2-4 (feasible systems set, Definitions 1-7, Theorems 2-3, Section 4.2) and Section 6(b), p. 2149",
+      "claim_source": "https://doi.org/10.1016/j.automatica.2011.03.013",
+      "crosscheck_source": "https://api.crossref.org/works/10.1016/j.automatica.2011.03.013",
+      "metadata_note": "Authors, title, journal, volume 47, issue 10, pages 2141-2151, October 2011 and DOI agree between the article PDF and the Crossref record.",
+      "source": "https://www.sciencedirect.com/science/article/pii/S000510981100344X",
+      "status": "verified",
+      "supported_claim": "Identification, prediction and filtering of nonlinear systems as instances of one set-membership inference problem: feasible systems set from a gradient bound and bounded noise (scalar output), optimal bounds, central (optimal) and interpolatory (2-optimal) algorithms and the local radius of information; multi-step prediction follows the direct approach of the 2005 paper, and iterated one-step prediction carries no optimality guarantee.",
+      "verified_fields": [
+        "authors",
+        "title",
+        "journal",
+        "volume",
+        "issue",
+        "pages",
+        "year",
+        "doi"
+      ]
+    }
+  },
+  "entry_count": 63,
+  "method": "For every entry, bibliographic metadata was retrieved from a primary venue, publisher, or repository record and cross-checked against a record on a different host. For the inaccessible 1964 Perov original, the full bibliography was independently matched in two later scholarly journal sources. Claim relevance was checked against the cited paper's abstract or full text, or against a located book chapter; title-only matches were not accepted. The build validates this evidence ledger offline so that network availability cannot change a submission build. The two 2026-09-08 additions on iterative computation depth were verified on that date against the arXiv abstract page and the DataCite DOI record, on different hosts; the conference venue of the second entry also appears on the published conference PDF supplied by the authors. The two 2026-10-13 additions (Milanese and Novara, 2005 and 2011) were checked against the publisher PDFs supplied by the authors and against the Crossref records; the publisher landing pages are listed as primary records, and each claim was read in the full text at the stated locator.",
+  "schema_version": 2,
+  "scope": "all entries in references_b.bib and every manuscript claim attached to them"
+}

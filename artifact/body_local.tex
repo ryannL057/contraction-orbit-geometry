@@ -1,0 +1,93 @@
+% Extensions of the margin rule under additional verified information.
+
+The norm-only Picard--margin rule in Proposition~\ref{prop:cert} assumes a
+global contraction and permits any state norm. The sharp directional results
+in Section~\ref{sec:two-step} require Euclidean geometry. This appendix
+extends the sufficient margin rule when additional information is verified:
+a local invariant ball, a two-block bound on decoder-relevant directions,
+or a contraction driven by bounded auxiliary coordinates. Each construction
+gives a sufficient radius, without a proof of minimality. None is evaluated in Section~\ref{sec:instances-b}, because the checkpoint supplies no verified
+region or block bounds. The projected analysis separates the decision
+coordinates with an orthogonal projector in Euclidean space.
+
+\subsection{A Local Invariant Ball}
+
+Let $B(h,r_0):=\{u:\norm{u-h}_2\le r_0\}$, and write $DF_x(u)$ for the Jacobian
+of $F_x$ at $u$.
+
+\begin{proposition}[Local rule]
+\label{prop:localcert}
+Fix an anchor $h$ and radius $r_0$. Suppose $F_x$ is continuously
+differentiable on an open neighbourhood of $B(h,r_0)$ and
+$\sup_{u\in B(h,r_0)}\norm{DF_x(u)}_2\le q<1$. Let
+$\eta=\norm{F_x(h)-h}_2$ and $R=\eta/(1-q)$. If $R\le r_0$ and
+$m_{p,\kappa_pj}(h)>L_{p,\kappa_pj}R$ for every competitor, then the decoded output at $h$
+is invariant under every future iterate.
+\end{proposition}
+
+\begin{proof}
+Continuous differentiability, the Jacobian bound, and integration along the
+segment between two points of the ball give
+$\norm{F_x(u)-F_x(v)}\le q\norm{u-v}$. For
+$u\in B(h,R)\subseteq B(h,r_0)$,
+\[
+ \norm{F_x(u)-h}\le q\norm{u-h}+\norm{F_x(h)-h}
+ \le qR+\eta=R.
+\]
+Thus $B(h,R)$ is forward invariant. Every future state is at distance at most
+$R$ from $h$, and the strict margin comparisons keep each current class unique.
+\end{proof}
+
+The hypotheses concern the entire ball and cannot be established from
+trajectory samples alone. The proposition uses the anchor-centred radius $R$;
+the smaller predecessor-based radius of Lemma~\ref{lem:tail} requires a
+contractive set containing both successive states.
+
+\subsection{A Two-Block Bound for Decoder-Relevant Directions}
+\label{sec:quotient}
+
+The decoder ignores every state direction orthogonal to its pairwise weight
+differences. Let $\Pi$ be the orthogonal projector onto the span of these
+decoder normals and $\Pi^\perp:=I-\Pi$, and track increments in the decision
+subspace $\operatorname{range}(\Pi)$ and in its orthogonal complement
+separately. Perov contraction theory bounds a vector of componentwise
+distances with a nonnegative matrix whose spectral radius is below one
+\citep{perov1964cauchy,jachymski2016perov}.
+
+\begin{proposition}[Two-block decision bound]
+\label{prop:quotient}
+Suppose a nonnegative comparison matrix
+$M=\begin{psmallmatrix}c_{11}&c_{12}\\c_{21}&c_{22}\end{psmallmatrix}$ with
+spectral radius $\rho(M)<1$ satisfies, for all $u,v$,
+\[
+\begin{aligned}
+\norm{\Pi(F_x(u)-F_x(v))}
+&\le c_{11}\norm{\Pi(u-v)}+c_{12}\norm{\Pi^\perp(u-v)},\\
+\norm{\Pi^\perp(F_x(u)-F_x(v))}
+&\le c_{21}\norm{\Pi(u-v)}+c_{22}\norm{\Pi^\perp(u-v)}.
+\end{aligned}
+\]
+Define the observed decision and complement increments by
+\[
+ a_t=\norm{\Pi(h_{t+1}-h_t)},
+ \qquad
+ b_t=\norm{\Pi^\perp(h_{t+1}-h_t)}.
+\]
+Then the norm of every future projected displacement is at most
+\[
+  R_t^\Pi=e_1^\top M(I-M)^{-1}(a_t,b_t)^\top ,
+\]
+where $e_1=(1,0)^\top$ selects the decision component. If every pairwise margin
+exceeds its Lipschitz constant times $R_t^\Pi$, the decision is invariant.
+\end{proposition}
+
+Appendix~\ref{app:quotient} proves the componentwise matrix recursion and sums
+its nonnegative geometric series. Setting $\Pi=I$ recovers
+Lemma~\ref{lem:tail}; if $c_{12}=0$, complementary motion cannot change the
+projected bound. The next subsection treats bounded complementary motion
+without requiring that component to contract. Applying
+Proposition~\ref{prop:robust} to these exact-recurrence results requires
+additional error analysis. A local application needs a region invariant
+under the perturbed updates and a contraction bound valid there. A blockwise
+application needs a corresponding error recursion. Bounded auxiliary motion
+in the exact recurrence alone supplies neither condition.

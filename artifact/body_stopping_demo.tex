@@ -1,0 +1,70 @@
+% A demonstration of the proved laws on constructed instances; not an
+% application.
+\subsection{The Proved Laws on Instances That Satisfy Them}
+\label{sec:stopping-demo}
+
+This subsection evaluates the proved directional tests on constructed
+instances within their factor and angle ranges. We measure how replacing
+the Picard radius changes the first acceptance index. The two application
+studies that follow evaluate the classical tests; the monDEQ study also
+evaluates the three-step window test.
+
+Both tests have the same shape. With current state $v$, last step
+$d=\norm{v-u}_2$, unit boundary normal $a$, $c=\langle a,\xi\rangle$ and margin
+slope $L$, each certifies that an affine margin keeps its sign at every later
+iterate and at the fixed point once $m(v)>Ld\,R$. Only the radius differs: the
+Picard ball gives $R=q/(1-q)$, while Theorem~\ref{thm:angular-future} gives
+$R=\Sigma(q,c)$ on \eqref{eq:angular-region}. We fix $q=83/100$ and take the
+three directions of Table~\ref{tab:angular-horizons}, so that the worst future
+step among the first three is $1$, $2$ and $3$ in turn
+(Table~\ref{tab:stopping-demo}).
+
+\begin{table}[H]
+\caption{The proved directional test against the classical one at $q=83/100$,
+at the three directions of Table~\ref{tab:angular-horizons}. Steps are first
+acceptance indices for one fixed margin. Four instance families were run at
+each direction: a planar scaled rotation, a non-normal affine map
+$qR_\theta\operatorname{diag}(1,3/5)$, a nonlinear
+$F(z)=qR_\theta\tanh(z)$, and a five-dimensional rotation. The three affine and
+high-dimensional families accept at the steps shown; the nonlinear family
+accepts three steps earlier on both tests, with the same difference.}
+\label{tab:stopping-demo}
+\centering
+\small
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}cccccc@{}}
+\toprule
+$c$ & $\Sigma(q,c)$ & Worst step & $\dfrac{q/(1-q)}{\Sigma}$
+& Classical & Directional \\
+\midrule
+$0.99980$ & $0.8300$ & 1 & $5.88$ & 12 & 9 \\
+\addlinespace[3pt]
+$0.99778$ & $0.8401$ & 2 & $5.81$ & 12 & 9 \\
+\addlinespace[3pt]
+$0.99501$ & $0.8565$ & 3 & $5.70$ & 12 & 9 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The maps satisfy the contraction bound by construction. The affine families
+have operator norm at most $q$, and coordinatewise $\tanh$ cannot increase
+Euclidean distances. The code supplements these analytic bounds with
+computed singular values and $10^5$ random pairs for the nonlinear family.
+After the directional test accepts, each orbit is continued for $200$
+further steps; all recorded margins remain positive. The sharp support also
+supplies a counterexample to reducing the radius. At $c=0.998$,
+$\Sigma=0.838817$, and a test using $0.95\Sigma=0.796876$ would be unsound:
+the compatible rotation that attains the support reaches $0.838817$, exceeding
+that radius by $0.041941$. The directional radius is therefore the smallest one
+this test admits, which is the content of sharpness.
+
+The radius ratio is near six, while the measured saving is three iterations.
+Converting the ratio directly to $\log 6/\log(1/q)$ would predict about nine.
+The acceptance time also depends on the evolving margin. For the aligned
+comparison with steps decaying at the bound, the margin contains a $q^k$
+term, and the acceptance condition gives a saving of
+$\log\frac{2}{2-q}/\log(1/q)$, under three steps at $q=83/100$.
+Integer acceptance indices give the observed saving of three. Thus even in
+these constructed instances, an iteration saving depends on both margin
+evolution and radius reduction. Section~\ref{sec:limitations} bounds the
+radius reduction; runtime savings require a separate evaluation.

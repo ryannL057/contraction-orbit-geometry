@@ -1,0 +1,35 @@
+% Lead of the numerical section.
+
+We first evaluate the new directional tests on constructed instances within
+their proved ranges (Section~\ref{sec:stopping-demo}). The two application
+studies then measure the behavior and cost of classical stopping rules. Value
+iteration checks the full test in exact rational arithmetic.
+The equilibrium-network study combines a certified factor with ordinary
+fp64 trajectories (Table~\ref{tab:claim-levels}) and compares the norm-only
+rule with the full-pair endpoint test. Both tests target agreement with the fixed-point output. Every
+contraction bound is fixed before its trajectory is evaluated. Empirical
+thresholds are prespecified or chosen on data disjoint from the test set and
+then frozen.
+
+\begin{table}[H]
+\caption{Bounds and arithmetic used in each numerical study. The
+value-iteration program evaluates every quantity in the stopping test exactly.
+Policy optimality under model misspecification lies outside this claim. The
+scalar sweep, which isolates the effect of a conservative contraction bound,
+is in Supplementary Section~\ref{app:mondeq-baselines}.}
+\label{tab:claim-levels}
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}llll@{}}
+\toprule
+\textbf{Instance} & \textbf{Contraction bound} & \textbf{Arithmetic} & \textbf{What is proved} \\
+\midrule
+Scalar sensitivity sweep & analytic & analytic & effect of a loose bound \\
+\addlinespace[3pt]
+Discounted value iteration & exact rational $\gamma$ & exact rational & stopping decision certified \\
+\addlinespace[3pt]
+monDEQ/MNIST & outward bound on $\bar q$ & ordinary fp64 & $\bar q$ certified only \\
+\bottomrule
+\end{tabular}
+\end{table}

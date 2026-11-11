@@ -1,0 +1,53 @@
+{
+  "alpha": 0.17,
+  "attained_spectral_norm": 0.90292115932784,
+  "checkpoint_digest": "3297f30ef04a1c03de09af0b41f097ab72a3fe1d65810a182b54882c88a6e0f2",
+  "description": "cosine between the observed step and competing-class decision normals on the released monDEQ",
+  "images": 10000,
+  "iterations": 300,
+  "lags": [
+    1,
+    2,
+    4,
+    6
+  ],
+  "max_cosine_over_lags": 0.6030572871296989,
+  "most_aligned_degrees": 52.9108250582025,
+  "operator_m": 1.0,
+  "per_lag": {
+    "1": {
+      "max_abs_cosine": 0.5975203095521059,
+      "max_cosine": 0.5975203095521059,
+      "mean_abs_cosine": 0.11790830293676942,
+      "samples": 14210397,
+      "share_above_corner": 0.0
+    },
+    "2": {
+      "max_abs_cosine": 0.5977152713438433,
+      "max_cosine": 0.5977152713438433,
+      "mean_abs_cosine": 0.11749270723771496,
+      "samples": 14481198,
+      "share_above_corner": 0.0
+    },
+    "4": {
+      "max_abs_cosine": 0.5988020477731283,
+      "max_cosine": 0.5988020477731283,
+      "mean_abs_cosine": 0.11682539925226751,
+      "samples": 14704119,
+      "share_above_corner": 0.0
+    },
+    "6": {
+      "max_abs_cosine": 0.6030572871296989,
+      "max_cosine": 0.6030572871296989,
+      "mean_abs_cosine": 0.11628624735850147,
+      "samples": 14794605,
+      "share_above_corner": 0.0
+    }
+  },
+  "published_upper_bound": 0.902921159332,
+  "random_direction_mean_abs_cosine": 0.08554220389903007,
+  "scope": "descriptive measurement; it enters no bound and certifies nothing about the network",
+  "state_dimension": 87,
+  "widest_corner_cosine": 0.8148148148148148,
+  "widest_corner_degrees": 35.4309446873358
+}

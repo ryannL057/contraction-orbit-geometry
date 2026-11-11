@@ -1,0 +1,249 @@
+% Established tools and the precise scope of the conditional orbit results.
+
+The conditional orbit problem uses established tools from fixed-point
+localization, operator interpolation and decision-margin analysis.
+Table~\ref{tab:related-map} separates those
+tools from the support laws proved here. The comparison below identifies
+which observation, objective and map class each result concerns.
+
+Set-propagation methods enclose states reachable from sets of initial
+conditions and admissible inputs and parameters
+\citep{althoff2021setpropagation}. Here the uncertainty is the global
+contraction map compatible with one observed transition.
+
+\textbf{Operator interpolation and finite trajectories.}
+The Kirszbraun--Valentine theorem
+\citep{kirszbraun1934transformationen,valentine1945extension} characterizes
+Euclidean Lipschitz interpolation by pairwise distance inequalities, in the
+form stated by \citet[Fact~2]{ryu2020ospep}. We impose these inequalities on
+the observed transition and a candidate future chain. Performance estimation,
+introduced by \citet{drori2014performance} and given its interpolation-based
+form by \citet{taylor2017interpolation}, supplies Gram formulations and dual
+certificates; we follow its nonexpansive-operator instantiation
+\citep[Section~3]{ryu2020ospep}. These tools also yield sharp bounds for
+nonlinear iterations.
+For example, \citet{lieder2021halpern} uses semidefinite duality to prove a
+sharp Halpern residual bound. Here we optimize the directional displacement
+of a Euclidean Picard orbit conditioned on one observed transition. The
+additional work is to solve this objective analytically, identify its equality
+cases and, for the all-future laws, exclude competing later horizons.
+
+\citet[Theorem~3.1]{bousselmi2024linear} characterize bounded linear
+operators by matrix Gram inequalities; translation applies their result to
+affine maps. These conditions are stronger than nonlinear pairwise
+Lipschitz consistency. Theorem~\ref{thm:two-step-backward} identifies where
+the two classes have different optima; Theorem~\ref{thm:angular-finite}
+proves equality with the planar rotation support on its stated ranges.
+The upper bounds hold in every stated dimension. Explicit globally defined
+planar maps prove attainment in those dimensions.
+
+For an affine compatible map in normalized coordinates,
+$F(h)=A(h+\xi)$ and $F^k(0)=p_k(A)\xi$. Pairing this vector with a unit
+$a$ at prescribed $\langle a,\xi\rangle=c$ gives a real constrained
+bilinear form. Its complex counterpart, the range of a sesquilinear form at a
+prescribed inner product, is classical \citep{li1994constrained}, and for
+some operator classes that range is an explicit elliptical disk
+\citep{li2011quadratic}. The angular representation parameterizes the affine subproblem. The
+multiplier certificates in Appendix~\ref{app:angular-future} establish
+optimality over nonlinear maps. Within \eqref{eq:angular-region}, a certificate
+for the fourth step and an analytic tail estimate exclude every later horizon.
+
+\citet[Lemma~2.4]{ciosmak2021leaves} proves that isometric sampled data
+have a unique 1-Lipschitz extension to their convex hull, necessarily
+affine. For noncollinear directions, the positive definite remainders of our
+second- and third-step certificates force the specified rotation trace. The resulting saturated
+distances allow the classical extension result to be applied to $F/q$,
+determining the map on that hull. The equality cases of the support law
+therefore fix the map on the hull while allowing nonlinear extensions
+outside it.
+
+Scaled relative graphs encode the direction and magnitude of operator
+secants \citep[Section~3.1]{ryu2022srg}.
+\citet{padoan2026srg} extends this geometry to normed spaces through
+regular pairings, whose asymmetry gives directional angles and SRGs.
+The resulting containment tests certify operator properties, including
+contraction of Bellman operators. Here the direction is a prescribed
+boundary normal, and the target is a future displacement conditioned on
+an observed orbit pair. For the pointwise sum
+$S_k=\sum_{j=1}^kF^j$, the
+observed relation $v=F(u)$ implies
+\[
+ S_k(v)-S_k(u)=F^k(v)-v.
+\]
+Thus the normalized backward displacement is the negative real part of an
+SRG secant of $S_k$ at consecutive orbit points. An unrestricted pair can
+give a larger value: for $G(t)=1+q|t-1|$ and $(0,1)$,
+$G^j(1)-G^j(0)=-q^j$. The corresponding backward secant of
+$\sum_{j=1}^kG^j$ attains $\sum_{j=1}^kq^j$, even though every iterate
+uses the same global contraction. At $k=2$ this exceeds our two-step bound.
+The improvement therefore depends on the observed pair belonging to the orbit.
+
+Sharp simultaneous trajectory bounds also occur in
+\citet[Proposition~9 and Theorem~10]{bravo2026halpern}: an
+optimal-transport construction attains the Mann iterate-distance and residual
+bounds in a suitable normed space under an a priori orbit bound.
+\citet{bravo2026mann} derive explicit iterate-distance and residual
+estimates for Krasnosel'skii--Mann iterations, including inexact updates.
+These norm estimates address different targets and assumptions from the
+Euclidean directional support conditioned on one observed Picard pair.
+
+\textbf{State error and fixed-point information.}
+The a posteriori Picard bound is a standard stopping tool
+\citep[Chap.~12]{ortega2000iterative}. Optimal recovery and
+information-based complexity supply the language of compatible instances
+and radii of information
+\citep{micchelli1976optimal,micchelli1985optimal,traub1988ibc}.
+Set-membership identification applies the same worst-case framework to
+nonlinear systems known from noisy data. A bound on the gradient of a scalar
+regression function and a noise bound define, together with the data, a
+feasible systems set; \citet{milanese2011unified} review the resulting
+optimal bounds and inference algorithms. The multistep construction of
+\citet[p.~1661]{milanese2005prediction} identifies a predictor for each
+horizon; iterating the one-step predictor has no general optimality guarantee.
+In this language, the compatible
+maps form a feasible systems set for a vector-valued map observed at one
+exact pair, and the set of possible $k$th iterates is the feasible set of its
+$k$-step prediction. For the orbit problem studied here, every feasible $k$th
+iterate belongs to a trajectory generated throughout by the same compatible map.
+Fixed-point complexity asks for the evaluation cost of approximating an
+endpoint under relative, absolute or residual error
+criteria \citep{sikorski1987complexity,sikorski2009complexity}; recent
+work extends this question across contractive,
+nonexpansive and controlled expansive regimes
+\citep{diakonikolas2025complexity}.
+Even finite-order derivative queries do not improve the worst-case rate
+for smooth contractions \citep{jang2026derivatives}. These results concern
+oracle complexity. Our observation model fixes an already executed Picard
+transition and determines the future displacements it permits.
+Classical fixed-point localization also conditions on queried pairs. The
+localization ball in
+Proposition~\ref{prop:full-pair-fixed} appears in
+\citet[Lemma~2.1]{huanginterior}, whose published companion is
+\citet{huang1999approximating}; it is the Apollonius ball of the observed
+pair.
+The norm-only construction here fills the Picard ball. Retaining the full
+pair gives bounds on future iterates that can leave the endpoint region.
+The resulting supports quantify the uncertainty left by the fixed observation.
+
+\citet{miellou2005stopping} analyze forward and backward errors in
+perturbed asynchronous linear fixed-point methods.
+For our observed-increment model of a uniformly perturbed contractive
+recurrence, Proposition~\ref{prop:robust} gives the sharp additive $2e$ term and a
+matching scalar construction.
+
+\textbf{Output-aware stopping and discrete decisions.}
+A posteriori finite-element analysis separates discretisation and algebraic
+error; goal-oriented methods use adjoints or dual-weighted residuals to
+control a selected continuous functional
+\citep{jiranek2010posteriori,patera2001output,meidner2009goal}. Safe screening
+constructs a region containing an optimiser and discards a variable when that
+region misses its KKT boundary \citep{fercoq2015gapsafe}. Margin--Lipschitz tests
+similarly preserve a classifier decision on a prescribed input ball
+\citep{hein2017formal,tsuzuku2018lipschitz}. The selected output may stabilise
+before the full state is accurate. Learned stopping policies choose
+input-dependent depth
+\citep{chen2020learning}, and anytime-valid confidence sequences can make
+prediction sets nested across early exits \citep{jazbec2024nested}; their
+guarantees are learned or statistical. The deterministic rule here applies
+the standard margin--Lipschitz implication to an enclosure of the
+uncomputed Picard tail.
+Section~\ref{sec:information-b} determines the uncertainty set when only
+the step norm is retained and distinguishes it from the full-pair problem.
+
+\textbf{Value iteration and implicit networks.}
+Value-iteration stopping has been related to policy stability, finite
+termination, and near-optimality
+\citep{granzotto2021stop,granzotto2026stop}. The nearest classical precedent
+for the test used here is action elimination, which discards an action once
+its action gap exceeds the a posteriori value-error bound
+\citep[Sec.~6.7]{puterman1994markov}. Our study instantiates that comparison
+with the contraction radius and executes the whole chain without rounding. Action-gap analysis explains when
+an approximate action-value function still yields a near-optimal greedy policy
+\citep{farahmand2011actiongap}.
+More directly, \citet{lee2026bellman} proves finite-time identification of
+the optimal action class in Q-value iteration using its switching structure
+and a projected joint spectral radius. The policy can become optimal before
+the Q-values converge. That result uses MDP structure to establish
+optimality; our orbit bounds certify decision invariance uniformly over
+compatible contractions. The discounted-MDP example uses action gaps as
+affine margins in the classical norm-only test.
+
+Deep equilibrium models define their hidden state implicitly as a fixed point
+and have no prescribed unrolled depth \citep{bai2019deq}. Their practical
+stopping uses residual tolerances and iteration caps, and Jacobian
+regularisation can improve solver stability \citep{bai2021stabilizing}.
+Monotone-operator networks impose well-posedness by construction
+\citep{winston2020mondeq}; positive-concave DEQs obtain existence, uniqueness,
+and geometric convergence from nonlinear Perron--Frobenius theory
+\citep{gabor2024pcdeq}. Geometric convergence alone does not supply the global
+norm-contraction bound assumed here. Implicit-network certificates usually enclose
+a fixed point or its output under input perturbations, using abstract
+interpretation, mixed-monotone contraction, bound propagation, or randomised
+smoothing \citep{mueller2023craft,jafarpour2022robustness,li2022cerdeq,gao2024srsdeq}.
+For the stopping rule studied here, the input is fixed and the enclosure
+covers every later state of the specified Picard recurrence. It certifies
+continuation of the iteration, which complements robustness to changes in input.
+
+\textbf{Validated constants and extensions.}
+To bound the exact operator, validated solvers combine numerical
+approximations with interval
+enclosures or self-mapping tests
+\citep{alefeld1994efficient,moore2009interval,rump2010verification}.
+Supplementary Section~\ref{sec:constants-b} applies standard backward-error and
+matrix-perturbation analysis \citep{stewartsun1990,higham2002accuracy} to the
+operator; floating-point states require separate bounds.
+Beyond scalar contraction, the two-block bound in the Supplementary Materials
+uses the same nonnegative comparison matrix as Perov's matrix-valued
+contraction theorem \citep{perov1964cauchy}, reviewed by
+\citet{jachymski2016perov}. The bound here needs only the Neumann series. The bound for auxiliary coordinates uses an elementary estimate for bounded
+inputs, a setting generalized by ISS and small-gain theory
+\citep{sontag1989smooth,jiang1994smallgain}.
+
+\begin{table}[t]
+\caption{Established ingredients and the conditional orbit questions they
+leave to be solved. The right column states the results derived here using these tools.}
+\label{tab:related-map}
+\centering
+\small
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{>{\raggedright\arraybackslash}p{0.25\linewidth}
+                >{\raggedright\arraybackslash}p{0.34\linewidth}
+                >{\raggedright\arraybackslash}p{0.33\linewidth}}
+\toprule
+\textbf{Established tool} & \textbf{What it supplies}
+& \textbf{Conclusion established here} \\
+\midrule
+Picard estimates and fixed-point envelopes
+& Norm-only tail bounds and full-pair endpoint localization
+& Exact scalar futures and sharp directional bounds for the intervening orbit \\
+\addlinespace[3pt]
+Lipschitz interpolation and performance estimation
+& Pairwise compatibility, Gram formulations and dual certificates
+& Analytic nonlinear support laws, dimensional attainment and later-horizon exclusion \\
+\addlinespace[3pt]
+Linear interpolation and constrained numerical ranges
+& Affine compatibility and prescribed-angle operator geometry
+& Regimes of nonlinear/affine equality or separation for the observed orbit \\
+\addlinespace[3pt]
+Isometric extension from saturated data
+& Unique affine behavior on the convex hull of an isometric sample
+& A specific directional optimum forces the specified rotation trace \\
+\addlinespace[3pt]
+Margin--Lipschitz decision tests
+& Decision invariance on a supplied safe enclosure
+& Exact uniform thresholds from the proved conditional support laws \\
+\bottomrule
+\end{tabular}
+\end{table}
+This setting arises whenever a decision is read from an unconverged
+iteration. Discounted value iteration produces a greedy policy
+\citep[Chap.~6]{puterman1994markov}, and its stopping time has been related to
+policy stability
+\citep{granzotto2021stop,granzotto2026stop}. Equilibrium networks compute
+a hidden state from which a class label is read, and their solvers stop
+on residual tolerances and iteration caps
+\citep{bai2019deq,winston2020mondeq,bai2021stabilizing}. Early-exit and anytime prediction
+stop a computation once its output appears stable
+\citep{chen2020learning,jazbec2024nested}, and recurrent architectures
+adapt their computation depth \citep{graves2016act,dehghani2019universal};
+neither supplies the certified contraction premise required here.

@@ -1,0 +1,225 @@
+\subsection{A Larger Separation from Scaled Rotations}
+\begin{example}[A larger separation at the fifth step]
+\label{ex:five-step-nonrotation}
+Set $q=55/100$, $u=-e_1$, $v=0$ and
+$a=(7/10,\sqrt{51}/10,0,\ldots,0)\in\R^7$, so $d=1$ and $c=7/10$.
+There is a globally defined map with $F(u)=v$ and
+$\operatorname{Lip}_2(F)\le q$ whose fifth-step directional displacement
+$-\langle a,F^5(0)\rangle$ is
+strictly above $0.51279$, whereas $b_5(q,c)$ is strictly below $0.487822$.
+Thus its displacement exceeds the support of every planar scaled rotation
+by more than $0.024968$. Its five future states are fixed rational
+coordinates, and \nolinkurl{certify_rotation_counterexample.py} in Code S1
+certifies both compatibility and separation exactly, without rerunning the
+search that found it.
+\end{example}
+
+Both examples compare compatible maps with planar scaled rotations. They
+locate failure of that family outside the proved ranges. Determining the full
+nonlinear or affine optimum, and the smallest dimension needed to attain it,
+requires a separate optimization.
+
+\subsection{An Angular Screen and Its Spherical Measure}
+The same endpoint calculation also yields an unconditional screen. It gives a
+necessary condition for the first-step bound to control the entire future,
+without restricting the contraction factor or direction.
+
+\begin{proposition}[Angular admissibility]
+\label{prop:angular-admissibility}
+Let $n\ge1$, let $F(u)=v$ with $d=\norm{v-u}_2>0$, let $\norm a_2=1$ and
+$c=\langle a,\xi\rangle$, and let $0<q<1$. If
+$\langle-a,F^k(v)-v\rangle\le qd$ holds for every compatible $F$ and every
+$k\ge1$, then $q\le c$.
+\end{proposition}
+
+\begin{proof}
+Each compatible $F$ is a $q$-contraction, so $F^k(v)$ converges to the unique
+fixed point $z_F$ and the hypothesis passes to the limit,
+$\langle-a,z_F-v\rangle\le qd$. By Proposition~\ref{prop:full-pair-fixed} the
+set of such $z_F$ is exactly the ball centred at $v+\frac{q^2d}{1-q^2}\xi$
+with radius $\frac{qd}{1-q^2}$, whose support in the direction $-a$ is
+$d(q-cq^2)/(1-q^2)$. Hence $(q-cq^2)/(1-q^2)\le q$, which rearranges to
+$q^3\le cq^2$, that is $q\le c$.
+\end{proof}
+
+The proposition is an impossibility screen requiring only one inner product:
+$q>c$ rules out the first-step guarantee in every dimension. Passing the
+screen does not certify the guarantee.
+The exact condition on the range of Theorem~\ref{thm:threshold-curve}
+is $\max\{b_2(q,c),b_3(q,c)\}\le q$.
+For $22/27\le c\le199/200$, only the second-step constraint is active.
+There, write $C_2(q)$ for the inverse of the increasing function $Q_2(c)$.
+The equivalent angular condition is $\arccos c\le\arccos C_2(q)$.
+Closer to alignment, the third-step constraint must also be checked.
+A cosine below $22/27$ leaves this theorem's sufficient range; it does
+not rule out other directional bounds.
+
+Replacing $F$ by $F^m$ lowers the contraction bound but also changes the
+observed transition and its direction, which must be recomputed.
+At a fixed direction, a smaller factor can relax the angular requirement.
+The widest angle covered by this theorem is $35.4$ degrees, at its lower
+corner $q=1/2$, $c=22/27$. This is a limit of the proved range, not an
+impossibility result for smaller factors or other directional guarantees.
+
+Under a uniform model for the margin normal, this necessary screen becomes
+restrictive in high dimension even at a fixed positive factor.
+
+\begin{corollary}[Generic normals fail the screen]
+\label{cor:angular-measure}
+Let $a$ be uniformly distributed on the unit sphere of $\mathbb R^n$ with
+$n\ge2$. For every $0<q<1$,
+\[
+ \mathbb P\bigl[\langle a,\xi\rangle\ge q\bigr]
+ \le\frac{(1-q^2)^{(n-1)/2}}{q\sqrt{2\pi(n-1)}}.
+\]
+By Proposition~\ref{prop:angular-admissibility} the same quantity bounds the
+probability that a uniform first-step guarantee is available at all.
+\end{corollary}
+
+\begin{proof}
+The cosine has density $C_n(1-t^2)^{(n-3)/2}$ on $[-1,1]$, with normalizing
+constant
+\[
+ C_n=\frac{\Gamma(n/2)}{\sqrt\pi\,\Gamma\bigl(\tfrac{n-1}2\bigr)}
+ \le\sqrt{\frac{n-1}{2\pi}},
+\]
+the inequality being $\Gamma(x+\tfrac12)\le\sqrt x\,\Gamma(x)$, which follows
+from log-convexity of $\Gamma$. Since $t\ge q$ on the range of integration,
+\begin{align*}
+ \mathbb P\bigl[\langle a,\xi\rangle\ge q\bigr]
+ &=C_n\int_q^1(1-t^2)^{(n-3)/2}\,dt\\
+ &\le\frac{C_n}q\int_q^1 t(1-t^2)^{(n-3)/2}\,dt
+ =\frac{C_n}{q}\cdot\frac{(1-q^2)^{(n-1)/2}}{n-1}. \qedhere
+\end{align*}
+\end{proof}
+
+At $n=87$, the bound exceeds the true tail by under one percent at each of
+the factors below. At that dimension a uniformly oriented
+normal clears the widest corner of Theorem~\ref{thm:threshold-curve} with
+probability at most $2.3\times10^{-22}$, and clears the factor
+$\bar q=0.902921159332$ of the network in
+Section~\ref{sec:instances-b} with probability at most $1.4\times10^{-33}$.
+These probabilities describe uniformly distributed normals; they do not
+establish the distribution of a particular model's readout directions.
+They suggest checking alignment before seeking a first-step all-future
+guarantee at these factors. Section~\ref{sec:limitations} reports that
+screen on the network studied here. Table~\ref{tab:threshold-curve} in the article lists representative points
+on the second-step threshold curve.
+
+
+\subsection{Additional Exact Margin Consequences}
+Because the extrema are attained, the formula yields an exact finite-horizon
+decision test. For a directional margin in $n\ge2$,
+$m(z)=m(v)+L\langle\xi,z-v\rangle$ with $L>0$, uniform positivity at both
+$F(v)$ and $F^2(v)$ is equivalent to
+\[
+ m(v)>Ld\max\{q,\beta_2(q)\}.
+\]
+Both extrema are attained, so equality is unsafe. The inequality
+$\beta_2(q)>q$ holds exactly when $q>(2+\sqrt2)/4$: a first-step-safe margin
+can fail at the second step. Certifying the entire future also requires
+bounds on every later iterate.
+
+The threshold now returns to the stopping question. For an affine margin
+$m(z)=m(v)+L\langle a,z-v\rangle$ with $L>0$, suppose the theorem's range and
+joint condition $\max\{b_2(q,c),b_3(q,c)\}\le q$ hold. Then $m(v)>Lqd$ is an
+exact uniform all-future test: no compatible iterate loses more than $Lqd$,
+and the first step attains that loss. Outside this condition, a larger support
+may still certify the margin. Section~\ref{sec:angular-finite} gives exact
+finite-horizon supports, but extending them through the tail requires the
+additional control developed next.
+
+\subsection{Using an Additional Observation}
+\label{supp:observed-prefix}
+
+The history correction in \eqref{eq:observed-prefix-bound} follows directly
+from Corollary~\ref{cor:near-extremal}. For $j=2$ with $q\ge1/2$, or
+$j=3$ with $q\ge4/5$, and $-1<c<1$, that corollary gives
+\[
+ b_j(q,c)+\langle a,X_j\rangle
+ \ge\kappa_j(q,c)\sum_{i=1}^j\norm{X_i-x_i^*}_2^2
+ \ge\kappa_j(q,c)\norm{X_1-x_1^*}_2^2.
+\]
+Here the reference trace is chosen for the target $j$ and the original
+direction $a$. Observing $w=F(v)$ fixes $X_1=(w-v)/d$ and thus the last
+term. Rearrangement yields the stated upper bound uniformly over all maps
+compatible with both observed transitions. The correction is positive
+whenever $X_1\ne x_1^*$; sharpness after conditioning on $w$ is not asserted.
+
+For a comparison with a bound restarted at $w$, put
+$r=\norm{X_1}_2$. If $r>0$, the new increment length is $d_w=dr$ and its
+direction cosine is $c_w=\langle a,X_1\rangle/r$. The target
+$F^j(v)=F^{j-1}(w)$ is now $j-1$ steps ahead, so
+\begin{align}
+ -\frac{\langle a,F^j(v)-v\rangle}{d}
+ &=-\langle a,X_1\rangle
+   -\frac{\langle a,F^{j-1}(w)-w\rangle}{d} \notag\\
+ &\le -\langle a,X_1\rangle+r b_{j-1}(q,c_w)
+ =:E_j(X_1),
+ \label{eq:restarted-support}
+\end{align}
+where $b_1(q,c_w)=q$. For $j=3$ the restarted second-step formula is
+valid because $q\ge4/5$. If $r=0$, then $w=v$ is a fixed point, the
+target displacement is zero, and we set $E_j(0)=0$. Both bounds can therefore
+be combined as
+\begin{equation}
+ -\langle a,X_j\rangle\le
+ \min\left\{b_j(q,c)-\kappa_j(q,c)\norm{X_1-x_1^*}_2^2,
+             E_j(X_1)\right\}.
+ \label{eq:combined-prefix-support}
+\end{equation}
+Multiplying by $Ld$ gives the corresponding loss bound for the margin at
+the original target, relative to $m(v)$. This common reference point is
+essential when comparing the two expressions.
+
+\paragraph{An exact comparison.}
+Take $q=2/3$, $u=-e_1$, $v=0$ and $a=(4/5,3/5)$. In
+\eqref{eq:angular-two-param}, $t=0$ gives
+\[
+ c=\frac45,\qquad W_2=\frac{10}{9},\qquad
+ b_2=\frac{34}{45},\qquad
+ x_1^*=\left(0,-\frac23\right),\qquad
+ \kappa_2=\frac{9(3-\sqrt5)}{40}.
+\]
+Suppose the next observation is $w=-(2/3)a=(-8/15,-2/5)$.
+These two observations are compatible: the globally defined affine map
+$F(z)=(z_1+1)w$ sends $u$ to $v$ and $v$ to $w$, and its linear part
+$we_1^{\mathsf T}$ has Euclidean operator norm $\norm w_2=q$.
+Since $d=1$ and $\norm{X_1-x_1^*}_2^2=16/45$,
+\begin{equation}
+ -\langle a,F^2(v)-v\rangle
+ \le\frac{34}{45}-\frac{2(3-\sqrt5)}{25}
+ <\frac{34}{45}<\frac{10}{9}=E_2(X_1).
+ \label{eq:prefix-comparison-example}
+\end{equation}
+The corrected bound is strictly smaller than both single-transition
+comparators. This is an exact example of additional information improving
+a bound; it makes no claim about the optimal bound for two observations or
+the cost of evaluating it. Code S1's
+\nolinkurl{test_decision_consequences.py} checks these values and the
+change of reference point in exact arithmetic.
+
+\paragraph{Evaluation and use.}
+For $j=2$, the corollary gives $\kappa_2$ explicitly. For $j=3$, its proof
+gives $\kappa_3=\lambda_{\min}(H)/L_0$ from
+\eqref{eq:angular-three-identity}. A numerical implementation needs an upper
+bound on $b_j$ and a lower bound on the correction. If a computed reference
+point $\widehat x_1^*$ has certified error at most $\varepsilon$, then
+\[
+ \norm{X_1-x_1^*}_2
+ \ge\max\{0,\norm{X_1-\widehat x_1^*}_2-\varepsilon\}.
+\]
+This permits a safe correction using a certified lower bound on $\kappa_j$
+and on the displayed distance. Certifying executed floating-point states
+also requires bounds on their errors; the exact-recurrence result alone
+does not provide those bounds.
+
+For class decisions, the relevant measurements are $q$, $m(v)/(Ld)$ and
+$c$ for each margin against the current winner, especially competitors still
+unresolved by a classical certificate. Cached scores must evaluate that same
+class pair at both observed states. A finite window permits reuse of the
+winning class only while the specified recurrence continues and the window
+has not expired. Any study of computational savings should compare equal
+window lengths and include the checks needed to evaluate the support and
+correction. The explicit maps supplied with the theorems and counterexamples
+also provide tests with known bounds and failure times for candidate rules.

@@ -1,0 +1,85 @@
+% Euclidean finite-step geometry; not an all-future enclosure.
+\section{Nonlinearity and Dimension in the Second-Step Extremum}
+\label{sec:orbit-extrema}
+\label{sec:two-step}
+
+On the line, the uniform backward bound $qd$ is attained at the first
+future step and bounds every later iterate of every compatible map. In a plane, shrinking increments can turn and
+accumulate more backward motion. The next theorem locates exactly when
+nonlinearity or an extra dimension changes the extremum.
+
+\begin{theorem}[Sharp second-step backward support]
+\label{thm:two-step-backward}
+Let $X=\R^n$ with the Euclidean norm, $0<q<1$, $u\ne v$,
+$d=\norm{v-u}_2$, and $\xi=(v-u)/d$. Define
+\[
+ \beta_{2,n}(q):=\frac1d
+ \sup_{\substack{F:\R^n\to\R^n,\ F(u)=v\\ \operatorname{Lip}_2(F)\le q}}
+ \langle-\xi,F^2(v)-v\rangle.
+\]
+For every $n\ge2$,
+\begin{equation}
+ \beta_{2,n}(q)=\beta_2(q):=
+ \begin{cases}
+ \dfrac{q(1+q)}{1+2q},&0<q\le\tfrac12,\\[4pt]
+ q^2+\dfrac18,&\tfrac12\le q<1.
+ \end{cases}
+ \label{eq:two-step-backward}
+\end{equation}
+On the line, $\beta_{2,1}(q)=q(1+q)/(1+2q)$ for all $0<q<1$.
+If the supremum is restricted to affine maps in dimension at least two, it is
+\begin{equation}
+ \beta_{2,\mathrm{aff}}(q)=
+ \begin{cases}
+ q-q^2,&0<q\le\tfrac14,\\[2pt]
+ q^2+\dfrac18,&\tfrac14\le q<1.
+ \end{cases}
+ \label{eq:two-step-affine}
+\end{equation}
+All these suprema are attained by globally defined compatible maps.
+\end{theorem}
+
+The piecewise formula separates two effects. For $0<q<1/2$, a nonlinear
+contraction moves farther backward than any affine contraction; for $q>1/2$,
+attaining the maximum requires at least two dimensions, and two suffice. The
+breakpoint $1/2$ belongs to the nonlinear formula
+\eqref{eq:two-step-backward}; $1/4$ belongs to the affine comparator
+\eqref{eq:two-step-affine}. Each formula covers every $0<q<1$.
+The branches agree at their breakpoints:
+$\beta_2(1/2)=3/8$ and $\beta_{2,\mathrm{aff}}(1/4)=3/16$. Thus an affine restriction can understate the nonlinear
+extremum, and a scalar restriction can miss a larger planar excursion.
+
+The phase change is visible in the compatibility constraints.
+Normalize $u=-\xi$, $v=0$, and write $x=F(0)$ and $y=F(x)$. Compatibility
+with one map requires
+\begin{equation}
+ \norm{x}_2\le q,\qquad
+ \norm{y-x}_2\le q\norm{x}_2,\qquad
+ \norm{y}_2\le q\norm{x+\xi}_2.
+ \label{eq:two-step-consistency}
+\end{equation}
+The last inequality is decisive: it compares the non-adjacent inputs $x$ and
+$-\xi$, tying both future states to the observed transition. Bounds on
+successive increments omit it. These are the classical Lipschitz interpolation
+conditions \citep[Fact~2]{ryu2020ospep}. Adding the last two after squaring gives
+\[
+ \norm{y-x/2}_2^2\le
+ \frac{q^2}{2}+q^2\langle\xi,x\rangle
+       +(q^2-\tfrac14)\norm{x}_2^2.
+\]
+At a fixed backward projection of $x$, an orthogonal component reduces the
+right-hand side when $q<1/2$ and increases it when $q>1/2$. The extremizers
+follow the same sign change. Below $1/2$, a scalar V-shaped map attains the
+bound; above $1/2$, a planar scaled rotation does. The following proof gives the
+matching upper bounds and globally defined attaining maps.
+
+\input{app_two_step}
+
+The example of the Introduction takes $u=(-1,0)$, $v=0$, $q=25/28$, and
+\[
+ F(z)=A(z+(1,0)),\qquad
+ A=\begin{pmatrix}-1/4&-6/7\\6/7&-1/4\end{pmatrix}.
+\]
+Here $A^\top A=q^2I$ and $F^2(0)=(-723/784,3/7)$. The margin
+$m(z)=z_1+9/10$ is positive on the convex hull of the fixed-point ball and
+the first-future ball, yet $m(F^2(0))=-87/3920<0$.

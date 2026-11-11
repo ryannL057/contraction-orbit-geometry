@@ -1,0 +1,63 @@
+\subsection{The Boundary Direction Can Change Which Step Is Worst}
+\label{sec:angular-future}
+
+Fix the contraction factor and observed transition, then rotate only the
+decision boundary. The worst margin loss moves with it. Using $b_2$ and $b_3$
+from \eqref{eq:angular-rotation-support}, we identify a region where the first
+three steps determine the support of the entire future. The proof closes the
+claim by showing that every later displacement is smaller.
+
+\begin{theorem}[Sharp directional all-future support on a parameter region]
+\label{thm:angular-future}
+Let $n\ge2$, $F(u)=v$, $d=\norm{v-u}_2>0$, and
+$\xi=(v-u)/d$. For any unit vector $a$, set $c=\langle a,\xi\rangle$.
+If
+\begin{equation}
+ \frac45\le q\le\frac{83}{100},\qquad
+ \frac{199}{200}\le c\le1,
+ \label{eq:angular-region}
+\end{equation}
+then the exact worst directional displacement is
+\begin{equation}
+ \sup_{\substack{\operatorname{Lip}_2(F)\le q\\F(u)=v}}
+ \sup_{k\in\mathbb N_0\cup\{\infty\}}
+ \frac{-\langle a,F^k(v)-v\rangle}{d}
+ =\Sigma(q,c):=\max\{q,b_2(q,c),b_3(q,c)\},
+ \label{eq:angular-all-future}
+\end{equation}
+where $F^\infty(v)$ denotes the fixed point. The maximum is attained at one
+of the first three future steps by a globally compatible affine contraction.
+Each of the three terms is uniquely largest on a nonempty subset of
+\eqref{eq:angular-region}.
+\end{theorem}
+
+The formula combines three separate extremal problems. The first step attains
+$qd$, while Theorem~\ref{thm:angular-finite} supplies the exact second- and
+third-step supports. Their attaining maps need not coincide. A rational
+certificate bounds the fourth step, and an analytic estimate from the
+fixed-point ball controls every step from the fifth onward. Both stay
+strictly below $q$ throughout the stated region. Appendix~
+\ref{app:angular-future} gives the proof and the exact branch comparisons.
+
+\begin{table}[H]
+\centering
+\caption{Three different worst future times at the same factor $q=83/100$.
+The unit normals have $c=(m^2-1)/(m^2+1)$; the angle to the observed step is
+$2\arctan(1/m)$. All lie in
+\eqref{eq:angular-region}. The displayed open intervals enclose the exact
+second- and third-step supports.}
+\label{tab:angular-horizons}
+\begin{tabular}{@{}ccccc@{}}
+\toprule
+$m$ & Angle (degrees) & $b_2(q,c)$ & $b_3(q,c)$ & Worst step \\
+\midrule
+100 & $1.146$ & $(0.821,0.822)$ & $(0.805,0.806)$ & 1 \\
+30  & $3.818$ & $(0.840,0.841)$ & $(0.835,0.836)$ & 2 \\
+20  & $5.725$ & $(0.853,0.854)$ & $(0.856,0.857)$ & 3 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The constants in \eqref{eq:angular-region} are those covered by the
+fourth-step and tail certificates. Maximality of this region and the support
+outside it remain open.

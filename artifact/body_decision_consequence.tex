@@ -1,0 +1,120 @@
+The support laws give proved guarantees for affine decisions along a
+continuing iteration. Potential uses include reusing a class decision,
+certifying a linear inequality, and bounding an output functional at a later
+stopping time. For one released network, we compare what the three-step
+window test certifies with what its classical comparator certifies.
+Computational cost and runtime are not evaluated, so computational benefits
+remain prospective.
+
+The tests apply to an affine margin
+$m(z)=m(v)+L\langle a,z-v\rangle$, with $\norm a_2=1$, $L>0$ and $m(v)>0$.
+The relevant quantities are $q$, the normalized margin $m(v)/(Ld)$, and
+$c=\langle a,\xi\rangle$. Affinity gives the identity
+\[
+ c=\frac{m(v)-m(u)}{Ld}.
+\]
+Thus cached scores supply the direction cosine without another evaluation of
+$F$. Both margins must use the same current winner and competitor. A class
+guarantee requires the corresponding test for every competing class.
+
+\paragraph{Decisions over a finite window.}
+Put $b_1(q,c)=q$. For $n\ge2$, Theorem~\ref{thm:angular-finite} gives the exact uniform
+condition
+\begin{equation}
+ m(v)>Ld\,B_H(q,c),\qquad
+ B_H(q,c):=\max_{1\le k\le H}b_k(q,c),
+ \label{eq:finite-window-margin}
+\end{equation}
+for positivity at every one of the next $H$ iterates, for $H=2$ when
+$q\ge1/2$ and $H=3$ when $q\ge4/5$. Both ranges cover all $-1\le c\le1$.
+The maximum is attained, so equality cannot guarantee strict positivity;
+a compatible map can give zero margin.
+The classical comparator for the same window is $Ld\sum_{k=1}^Hq^k$.
+
+This condition could support reuse of a class decision during a short
+window of a fixed-input iteration. The recurrence continues unchanged, and
+the decision is checked again when the window ends. A readout used only to
+report the class could be omitted within the window; any computation needed
+by $F$ must continue. The guarantee concerns the winning class; scores and
+confidence values may change. Runtime savings depend on acceptance rates
+and the cost of checking the bound relative to the omitted readouts.
+
+\paragraph{Tightening a bound after another observation.}
+Fix $j\in\{2,3\}$ in its range of Theorem~\ref{thm:angular-finite}, with
+$-1<c<1$. Use the normalized states $X_i$ and the extremal trace $x_i^*$
+of Corollary~\ref{cor:near-extremal}, chosen for this target step $j$.
+After observing $w=F(v)$, the value $X_1=(w-v)/d$ is known. Keeping the
+first summand in \eqref{eq:near-extremal} gives
+\begin{equation}
+ -\langle a,X_j\rangle
+ \le b_j(q,c)-\kappa_j(q,c)\norm{X_1-x_1^*}_2^2.
+ \label{eq:observed-prefix-bound}
+\end{equation}
+An observed deviation from the extremal first point therefore reduces the
+earlier upper bound. The correction may become small near alignment, where
+the constants degenerate. This bound targets the original state $F^j(v)$
+and remains centred at $v$. A bound reapplied to the new transition $(v,w)$
+must be expressed at that same target and centre before taking the smaller
+bound. Supplementary Section~\ref{supp:observed-prefix} derives this
+comparison and gives an exact case in which the correction improves both
+the original and the reapplied single-transition bounds.
+
+\paragraph{Decisions over the entire future.}
+For a proved, attained all-future support $d\Sigma(q,c)$, uniform positivity
+over every compatible orbit closure is equivalent to
+$m(v)>Ld\Sigma(q,c)$. Theorems~\ref{thm:all-future-backward}
+and~\ref{thm:threshold-curve} give $\Sigma=q$ under their respective
+conditions; Theorem~\ref{thm:angular-future} gives $\Sigma=B_3$ on
+\eqref{eq:angular-region}. Equality cannot guarantee strict positivity because
+a compatible map attains the support. For example, with $q=17/20$,
+$u=(-1,0)$, $v=0$ and $m(z)=z_1+9/10$, the aligned theorem keeps every
+future margin at least $1/20$. The classical Picard ball has radius $17/3$
+and intersects the margin's zero hyperplane. A stronger classical comparison
+combines the exact fixed-point ball with contraction toward each possible
+fixed point, using the same observed transition and factor cap.
+The resulting bound \eqref{eq:directional-fixed-tail} gives
+\[
+ T_2(17/20)=\frac{41897569}{35520000}\approx1.17955,\qquad
+ T_3(17/20)=\frac{14079757441}{14208000000}\approx0.990974.
+\]
+Both exceed the initial margin $9/10$, so this enclosure still cannot certify
+positivity at those steps. Theorem~\ref{thm:two-step-backward} bounds the
+second-step displacement by $q^2+1/8=339/400=0.8475$, and
+Theorem~\ref{thm:all-future-backward} certifies the whole future.
+
+A concrete setting is a damped Picard iteration for a monotone operator
+equilibrium layer \citep{winston2020mondeq}. With fixed input $x$, its map is
+$F_x(h)=\operatorname{ReLU}(M_\alpha h+b_x)$, where
+$M_\alpha=(1-\alpha)I+\alpha W$. Since ReLU is Euclidean nonexpansive,
+a certified bound $\norm{M_\alpha}_2\le\bar q<1$ supplies the contraction
+hypothesis. The architecture alone does not establish this condition for
+every iteration map. Document S1 gives such a spectral certificate for the
+studied damped map. Its bound $\bar q=0.902921159332$ lies in the finite-step
+ranges of Theorem~\ref{thm:angular-finite}, but outside the proved all-future
+ranges of Theorems~\ref{thm:all-future-backward}--\ref{thm:angular-future}.
+
+On this network the three-step window test \eqref{eq:finite-window-margin}
+applies in every direction. We replayed the damped iteration from $z_0=0$
+for $300$ iterations on the $10{,}000$ MNIST test images, reproducing the
+archived trajectories. At every iteration and for every competing class, we
+applied \eqref{eq:finite-window-margin} with $H=3$ and the classical
+comparator $Ld(\bar q+\bar q^2+\bar q^3)$. The exact test first certified a
+three-step window at mean index $8.54$ (median $8$), against $9.43$
+(median $9$) for the comparator. It certified earlier on $8{,}926$ images and
+later on none. The classical radius was $1.07$ to $1.49$ times the exact one
+(median $1.22$), because the observed steps are nearly orthogonal to the
+decision normals (mean $|c|=0.12$). No certified window contained a change of
+the recorded decision. The gain concerns certification only. The factor is
+certified, but the fp64 states and margins are not fully error-certified;
+runtime was not measured
+(Supplementary Section~\ref{sec:exp-mondeq}).
+
+These consequences specify how the geometric results could inform readout
+scheduling and certification with additional observations. On the
+constructed instances of Document S1, the all-future directional test first
+accepts three iterations before the Picard-ball test. The value-iteration
+study of Document S1 concerns a contraction in $\ell_\infty$, to which the
+Euclidean results do not apply. The all-future laws do not reach the monDEQ
+either. Its factor lies outside their ranges, and its decision normals make
+at least $52.9$ degrees with the observed steps, beyond the $35.4$ degrees
+admitted by Theorem~\ref{thm:threshold-curve}.

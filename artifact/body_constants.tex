@@ -1,0 +1,151 @@
+% Perturbed iterates and rigorous constants.
+
+\label{app:fp}
+
+A numerical stopping test needs valid bounds on the contraction factor,
+increment and decision margins, each of which is affected by rounding.
+We first determine how a uniform update error enlarges the future set.
+Supplementary Section~\ref{sec:constants-b} then gives
+rigorous upper bounds on the contraction factor.
+
+We model one numerical implementation by
+\[
+  \widetilde h_{k+1}=F(\widetilde h_k)+\eta_k,
+  \qquad \norm{\eta_k}\le e,
+\]
+where the same $e$ holds on every reachable state. The theorem assumes this
+bound; Section~\ref{sec:fp-requirements} discusses how it must be verified
+for a program. The sharp radius covers all admissible error sequences,
+which may include sequences a particular rounding implementation cannot produce.
+
+\begin{proposition}[Sharp bound for perturbed iterates]
+\label{prop:robust}
+Let $F$ be a $\bar q$-contraction with $0\le\bar q<1$ and fixed point $h^\ast$.
+For the perturbed recurrence above, write
+$\widetilde d_t=\norm{\widetilde h_{t+1}-\widetilde h_t}$. Then every
+$s=t+1+k$, $k\ge0$, satisfies
+\begin{equation}
+ \norm{\widetilde h_s-\widetilde h_{t+1}}
+ \le \frac{1-\bar q^k}{1-\bar q}
+       (\bar q\,\widetilde d_t+2e)
+ \le \widetilde R_t
+ :=\frac{\bar q\,\widetilde d_t+2e}{1-\bar q}.
+ \label{eq:perturbed-radius}
+\end{equation}
+The exact fixed point also satisfies
+\[
+ \norm{h^\ast-\widetilde h_{t+1}}
+ \le \frac{\bar q\,\widetilde d_t+e}{1-\bar q}
+ \le \widetilde R_t.
+\]
+If a pairwise decision margin exceeds its Lipschitz constant times
+$\widetilde R_t$, the corresponding class ordering remains unique at every
+later perturbed iterate and at $h^\ast$.
+The uniform radius for the perturbed orbit closure is sharp as a function of
+$(\bar q,\widetilde d_t,e)$.
+\end{proposition}
+
+\begin{proof}
+\emph{Upper bound.}
+Start an exact orbit at the current perturbed state:
+$y_0=\widetilde h_{t+1}$ and $y_{r+1}=F(y_r)$. Its first residual obeys
+\[
+ \norm{F(y_0)-y_0}
+ \le \norm{F(\widetilde h_{t+1})-F(\widetilde h_t)}
+      +\norm{F(\widetilde h_t)-\widetilde h_{t+1}}
+ \le \bar q\widetilde d_t+e.
+\]
+The truncated Picard sum therefore gives
+\[
+ \norm{y_k-y_0}
+ \le\frac{1-\bar q^k}{1-\bar q}
+       (\bar q\widetilde d_t+e).
+\]
+Taking $k\to\infty$ gives the displayed fixed-point bound.
+Induction on the two recurrences gives
+$\norm{\widetilde h_{t+1+k}-y_k}
+\le e(1-\bar q^k)/(1-\bar q)$. Adding these two inequalities proves the
+displayed radius. The margin conclusion is the same Lipschitz argument as
+Proposition~\ref{prop:cert}.
+
+\emph{Matching construction.}
+Work in one dimension, put
+$\widetilde h_t=-\widetilde d_t$ and $\widetilde h_{t+1}=0$, and take
+\[
+ F(u)=\bar q u+\bar q\widetilde d_t+e,
+ \qquad \eta_t=-e,
+ \qquad \eta_{t+r}=e\quad(r\ge1).
+\]
+The observed step is reproduced, $F$ has Lipschitz factor $\bar q$, and
+\[
+ \widetilde h_{t+1+k}
+ =\frac{1-\bar q^k}{1-\bar q}
+   (\bar q\widetilde d_t+2e).
+\]
+Hence the finite-horizon inequality is attained for every $k$. When
+$0<\bar q<1$, the uniform radius is approached as $k\to\infty$ and is the exact
+supremum; when $\bar q=0$, it is attained after one further step. In particular,
+if $\bar q=0$ and $\widetilde d_t=0$, two successive perturbations of opposite
+sign move the state by $2e$, so the additive constant cannot be reduced.
+\end{proof}
+
+The $2e$ term is the largest difference between two successive update
+perturbations. The geometric tail amplifies that difference by
+$1/(1-\bar q)$. The exact fixed point is not perturbed, which replaces $2e$
+by $e$ in its bound. Table~\ref{tab:runtime-rules} compares selected stopping
+rules, including the full-pair test and the local variant of the
+Supplementary Materials.
+
+\begin{table}[H]
+\caption{Stopping rules in the article. The second row is the classical
+Picard--margin rule; Proposition~\ref{prop:optimal} shows that its ball cannot be
+reduced from the same data, and Corollary~\ref{cor:affine-exact} makes its
+threshold exact. Proposition~\ref{prop:robust} proves the perturbed rule;
+Theorem~\ref{thm:all-future-backward} proves the aligned full-pair rule,
+with $m(z)=m(v)+L\langle\xi,z-v\rangle$ and $L>0$. The local
+quantities $\eta$ and $q$ in the last row are defined in the Supplementary
+Materials.}
+\label{tab:runtime-rules}
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}
+>{\raggedright\arraybackslash}p{0.18\linewidth}
+>{\raggedright\arraybackslash}p{0.31\linewidth}
+>{\raggedright\arraybackslash}p{0.22\linewidth}
+>{\raggedright\arraybackslash}p{0.21\linewidth}@{}}
+\toprule
+\textbf{Rule} & \textbf{Acceptance test} & \textbf{Additional premise} & \textbf{Status} \\
+\midrule
+Fixed residual
+  & $d_t\le\epsilon$
+  & fixed threshold $\epsilon$
+  & not safe in general \\
+\addlinespace[3pt]
+Picard--margin
+  & $\mu_t>\bar qd_t/(1-\bar q)$
+  & $\operatorname{Lip}(F)\le\bar q$
+  & safe; exact for affine decoders \\
+\addlinespace[3pt]
+Full-pair endpoint
+  & $m(v)>Ld(\bar q-c\bar q^2)/(1-\bar q^2)$
+  & Euclidean, observed $F(u)=v$, $c=\langle a,\xi\rangle$
+  & exact for the fixed-point decision only \\
+\addlinespace[3pt]
+Perturbed Picard--margin
+  & $\mu_t>(\bar q\widetilde d_t+2e)/(1-\bar q)$
+  & one-step error at most $e$
+  & safe for the perturbed tail and fixed point; sharp \\
+\addlinespace[3pt]
+Aligned full pair
+  & $m(v)>Lqd$
+  & Euclidean $n\ge2$, $q\le q_\dagger$, observed $F(u)=v$
+  & exact for this affine margin; all future times and limit \\
+\addlinespace[3pt]
+Local ball
+  & $\mu(h)>\eta/(1-q)$
+  & contraction and self-map on a verified ball
+  & safe on that ball \\
+\bottomrule
+\end{tabular}
+\end{table}

@@ -1,0 +1,78 @@
+% Joint second- and third-step constraints on the all-future threshold.
+\subsection{The Threshold Moves With the Boundary Direction}
+\label{sec:threshold-curve}
+
+Alignment hides a second parameter. Theorem~\ref{thm:all-future-backward}
+aligns the margin normal with the observed step and bounds motion in the
+opposite direction. Once the normal tilts, the step that sets the all-future
+threshold may change. Near alignment, the third step crosses first as the
+factor grows; over the wider angular range below, the second step crosses
+first. The exact condition must therefore compare both.
+
+For $0<c\le1$, let $Q_2(c)$ be the second-step factor threshold:
+$b_2(q,c)\le q$ exactly when $q\le Q_2(c)$. The theorem below compares
+$b_2$ and $b_3$ directly. Appendix~\ref{app:threshold-boundaries}
+describes their boundary equations and the second-step threshold curve.
+
+\begin{theorem}[All-future threshold]
+\label{thm:threshold-curve}
+Let $n\ge2$, $F(u)=v$, $d=\norm{v-u}_2>0$ and $\xi=(v-u)/d$. Let $a$ be a
+unit vector with $c=\langle a,\xi\rangle$, and write
+\[
+ (\ast)\qquad
+ \langle-a,F^k(v)-v\rangle\le qd
+ \quad\text{for every }k\ge0\text{ and every compatible }F,
+\]
+including every compatible fixed point.
+\emph{Necessity, with no restriction on $c$ or $q$}: if $(\ast)$ holds then
+$\max\bigl\{b_2(q,c),\,b_3(q,c)\bigr\}\le q$.
+\emph{Sufficiency on the stated range (computer-assisted)}: if $\tfrac{22}{27}\le c\le1$ and
+$\tfrac12\le q\le\tfrac{1067}{1250}$, the converse holds too, so $(\ast)$
+is equivalent to $\max\bigl\{b_2(q,c),\,b_3(q,c)\bigr\}\le q$.
+Equality is attained at $k=1$. For $\tfrac{22}{27}\le c\le\tfrac{199}{200}$
+the third-step constraint is inactive, and the condition reduces to
+$q\le Q_2(c)$.
+\end{theorem}
+
+The theorem separates obstruction from certification. Necessity comes from
+the second- and third-step rotation values, each attained by an explicit
+globally compatible planar map. They are exact nonlinear supports on the
+respective ranges of Theorem~\ref{thm:angular-finite} and remain attainable
+lower bounds elsewhere. A single-crossing argument makes the first constraint
+an interval of factors. Indeed, $q\mapsto b_2(q,c)/q$ is a supremum of affine
+functions of $q$, hence convex, and equals $1$ at $q=0$. Its sublevel set
+$\{q:b_2(q,c)\le q\}$ is therefore an interval containing the origin, with
+right endpoint $Q_2(c)$. Appendix~\ref{app:threshold-curve} gives the proof.
+
+Sufficiency has the harder task of excluding every later iterate. The proof
+bounds the remaining iterates in order with three tools. The first step attains $qd$. The second
+step, and the third when $q\ge4/5$, use the exact supports of
+Theorem~\ref{thm:angular-finite}. Three instances of one tail lemma then bound
+all remaining steps at once: from the third when $q\le31/40$, from the
+fourth when $q\le83/100$, and from the fifth above that. Seven rational
+multiplier certificates close the two uncovered bands, three at the third
+step and four at the fourth. Continuity supplies the limit.
+
+This sufficiency step uses computer-assisted verification in exact arithmetic.
+Numerical search produced the multiplier vectors, which exact arithmetic then
+checks. The tail sign conditions are polynomial inequalities of degree at
+most $56$, certified by exact root isolation. The calculation is reproducible
+from \texttt{tail\_lemmas.py} and \texttt{test\_phase\_boundary.py}; without a
+computer, the same evaluations would have to be performed by hand. Necessity,
+the single-crossing argument and Theorem~\ref{thm:angular-finite} do not depend
+on these computations.
+
+The active boundary on this range is determined by a transient iterate.
+The classical endpoint ball has support $(q-cq^2)/(1-q^2)$ in the direction
+$-a$, which is at most $q$ exactly when $q\le c$, and $Q_2(c)<c$ on this
+range (Appendix~\ref{app:threshold-curve}). Wherever the guarantee holds on this range,
+$q\le Q_2(c)<c$, so every compatible fixed point has directional support
+strictly below $q$, a value the first step already attains. The maximum over
+compatible maps is therefore attained at a transient iterate and at no fixed
+point. This statement concerns the uniform maximum over compatible maps;
+an individual orbit may instead attain its own maximum at its fixed point.
+
+The endpoint support also gives the necessary condition $q\le c$ for
+the first-step bound to control the entire future
+(Supplementary Proposition~\ref{prop:angular-admissibility}).
+The next theorem determines the maximum when a later step can exceed $qd$.

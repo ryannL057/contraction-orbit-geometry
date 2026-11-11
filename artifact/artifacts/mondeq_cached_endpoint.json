@@ -1,0 +1,536 @@
+{
+  "checkpoint_sha256": "3297f30ef04a1c03de09af0b41f097ab72a3fe1d65810a182b54882c88a6e0f2",
+  "qbar": 0.902921159332,
+  "alpha": 0.17,
+  "protocol": {
+    "images": 10000,
+    "horizon": 300,
+    "batch_size": 512,
+    "budget": 60,
+    "warmups": 2,
+    "repeats": 10,
+    "order": "cyclic rotation across the three policies",
+    "initial_logits": "z(0)=b_out, included in startup; no matrix product",
+    "unit": "seconds per complete test-set workload; excludes reusable model setup",
+    "component_scope": "iteration=F; readout=current logits; check=increment and test, including explicit direction product; other=startup, compaction and timers",
+    "primary_and_components": "separate runs; component timers perturb execution"
+  },
+  "environment": {
+    "python": "3.12.13",
+    "torch": "2.10.0+cu128",
+    "numpy": "2.2.6",
+    "platform": "Linux-5.15.0-25-generic-x86_64-with-glibc2.35",
+    "threads": 24,
+    "device": "cpu",
+    "dtype": "float64"
+  },
+  "trace": {
+    "policies": {
+      "norm_only": {
+        "mean_index": 15.2159,
+        "median_index": 15.0,
+        "coverage": 1.0,
+        "reference_differences": 0
+      },
+      "full_pair_explicit": {
+        "mean_index": 11.8407,
+        "median_index": 11.0,
+        "coverage": 1.0,
+        "reference_differences": 0
+      },
+      "full_pair_cached": {
+        "mean_index": 11.8407,
+        "median_index": 11.0,
+        "coverage": 1.0,
+        "reference_differences": 0
+      }
+    },
+    "all_step_decision_differences": 0,
+    "difference_examples": [],
+    "acceptance_index_differences": 0,
+    "cached_never_later_than_norm_only": true,
+    "max_abs_common_unit_slack_difference": 4.440892098500626e-14,
+    "minimum_absolute_cached_competitor_slack": 3.2480127272471737e-06
+  },
+  "primary_timing": {
+    "norm_only": {
+      "median": 0.09265953849535435,
+      "raw": [
+        {
+          "iteration": 0.0,
+          "readout": 0.0,
+          "check": 0.0,
+          "other": 0.09219205612316728,
+          "total": 0.09219205612316728
+        },
+        {
+          "iteration": 0.0,
+          "readout": 0.0,
+          "check": 0.0,
+          "other": 0.09199538105167449,
+          "total": 0.09199538105167449
+        },
+        {
+          "iteration": 0.0,
+          "readout": 0.0,
+          "check": 0.0,
+          "other": 0.09486742992885411,
+          "total": 0.09486742992885411
+        },
+        {
+          "iteration": 0.0,
+          "readout": 0.0,
+          "check": 0.0,
+          "other": 0.09220031695440412,
+          "total": 0.09220031695440412
+        },
+        {
+          "iteration": 0.0,
+          "readout": 0.0,
+          "check": 0.0,
+          "other": 0.09195022098720074,
+          "total": 0.09195022098720074
+        },
+        {
+          "iteration": 0.0,
+          "readout": 0.0,
+          "check": 0.0,
+          "other": 0.09192577400244772,
+          "total": 0.09192577400244772
+        },
+        {
+          "iteration": 0.0,
+          "readout": 0.0,
+          "check": 0.0,
+          "other": 0.0931187600363046,
+          "total": 0.0931187600363046
+        },
+        {
+          "iteration": 0.0,
+          "readout": 0.0,
+          "check": 0.0,
+          "other": 0.09414998884312809,
+          "total": 0.09414998884312809
+        },
+        {
+          "iteration": 0.0,
+          "readout": 0.0,
+          "check": 0.0,
+          "other": 0.09413856593891978,
+          "total": 0.09413856593891978
+        },
+        {
+          "iteration": 0.0,
+          "readout": 0.0,
+          "check": 0.0,
+          "other": 0.09437153907492757,
+          "total": 0.09437153907492757
+        }
+      ]
+    },
+    "full_pair_explicit": {
+      "median": 0.11389467201661319,
+      "raw": [
+        {
+          "iteration": 0.0,
+          "readout": 0.0,
+          "check": 0.0,
+          "other": 0.11319819302298129,
+          "total": 0.11319819302298129
+        },
+        {
+          "iteration": 0.0,
+          "readout": 0.0,
+          "check": 0.0,
+          "other": 0.11317483615130186,
+          "total": 0.11317483615130186
+        },
+        {
+          "iteration": 0.0,
+          "readout": 0.0,
+          "check": 0.0,
+          "other": 0.11399279301986098,
+          "total": 0.11399279301986098
+        },
+        {
+          "iteration": 0.0,
+          "readout": 0.0,
+          "check": 0.0,
+          "other": 0.11379655101336539,
+          "total": 0.11379655101336539
+        },
+        {
+          "iteration": 0.0,
+          "readout": 0.0,
+          "check": 0.0,
+          "other": 0.11272818595170975,
+          "total": 0.11272818595170975
+        },
+        {
+          "iteration": 0.0,
+          "readout": 0.0,
+          "check": 0.0,
+          "other": 0.11306038801558316,
+          "total": 0.11306038801558316
+        },
+        {
+          "iteration": 0.0,
+          "readout": 0.0,
+          "check": 0.0,
+          "other": 0.11590281897224486,
+          "total": 0.11590281897224486
+        },
+        {
+          "iteration": 0.0,
+          "readout": 0.0,
+          "check": 0.0,
+          "other": 0.11638910812325776,
+          "total": 0.11638910812325776
+        },
+        {
+          "iteration": 0.0,
+          "readout": 0.0,
+          "check": 0.0,
+          "other": 0.1162715838290751,
+          "total": 0.1162715838290751
+        },
+        {
+          "iteration": 0.0,
+          "readout": 0.0,
+          "check": 0.0,
+          "other": 0.11607687501236796,
+          "total": 0.11607687501236796
+        }
+      ],
+      "paired_speedup_over_norm_only": 0.8129348484024468
+    },
+    "full_pair_cached": {
+      "median": 0.09257175447419286,
+      "raw": [
+        {
+          "iteration": 0.0,
+          "readout": 0.0,
+          "check": 0.0,
+          "other": 0.09239957178942859,
+          "total": 0.09239957178942859
+        },
+        {
+          "iteration": 0.0,
+          "readout": 0.0,
+          "check": 0.0,
+          "other": 0.09242757083848119,
+          "total": 0.09242757083848119
+        },
+        {
+          "iteration": 0.0,
+          "readout": 0.0,
+          "check": 0.0,
+          "other": 0.09298029309138656,
+          "total": 0.09298029309138656
+        },
+        {
+          "iteration": 0.0,
+          "readout": 0.0,
+          "check": 0.0,
+          "other": 0.09229500498622656,
+          "total": 0.09229500498622656
+        },
+        {
+          "iteration": 0.0,
+          "readout": 0.0,
+          "check": 0.0,
+          "other": 0.09269762202166021,
+          "total": 0.09269762202166021
+        },
+        {
+          "iteration": 0.0,
+          "readout": 0.0,
+          "check": 0.0,
+          "other": 0.0924458869267255,
+          "total": 0.0924458869267255
+        },
+        {
+          "iteration": 0.0,
+          "readout": 0.0,
+          "check": 0.0,
+          "other": 0.09244476608000696,
+          "total": 0.09244476608000696
+        },
+        {
+          "iteration": 0.0,
+          "readout": 0.0,
+          "check": 0.0,
+          "other": 0.09477642690762877,
+          "total": 0.09477642690762877
+        },
+        {
+          "iteration": 0.0,
+          "readout": 0.0,
+          "check": 0.0,
+          "other": 0.09487992408685386,
+          "total": 0.09487992408685386
+        },
+        {
+          "iteration": 0.0,
+          "readout": 0.0,
+          "check": 0.0,
+          "other": 0.09487640880979598,
+          "total": 0.09487640880979598
+        }
+      ],
+      "paired_speedup_over_norm_only": 0.9950013377441584
+    }
+  },
+  "instrumented_timing": {
+    "norm_only": {
+      "median": 0.09497415903024375,
+      "raw": [
+        {
+          "iteration": 0.01809554547071457,
+          "readout": 0.007881785277277231,
+          "check": 0.04770581959746778,
+          "other": 0.021407073829323053,
+          "total": 0.09509022417478263
+        },
+        {
+          "iteration": 0.018029928673058748,
+          "readout": 0.008197175338864326,
+          "check": 0.04770469316281378,
+          "other": 0.021420055767521262,
+          "total": 0.09535185294225812
+        },
+        {
+          "iteration": 0.018003640929237008,
+          "readout": 0.007899414282292128,
+          "check": 0.04772889707237482,
+          "other": 0.02150945784524083,
+          "total": 0.09514141012914479
+        },
+        {
+          "iteration": 0.01802379242144525,
+          "readout": 0.007873213617131114,
+          "check": 0.04761700797826052,
+          "other": 0.02134135109372437,
+          "total": 0.09485536511056125
+        },
+        {
+          "iteration": 0.018056653439998627,
+          "readout": 0.007880322635173798,
+          "check": 0.047684499993920326,
+          "other": 0.02139144903048873,
+          "total": 0.09501292509958148
+        },
+        {
+          "iteration": 0.018123116344213486,
+          "readout": 0.007860068930312991,
+          "check": 0.04762019286863506,
+          "other": 0.021425765939056873,
+          "total": 0.09502914408221841
+        },
+        {
+          "iteration": 0.018017729744315147,
+          "readout": 0.007870498113334179,
+          "check": 0.04757407843135297,
+          "other": 0.021352887619286776,
+          "total": 0.09481519390828907
+        },
+        {
+          "iteration": 0.018023911863565445,
+          "readout": 0.007863290142267942,
+          "check": 0.04756376426666975,
+          "other": 0.021460235817357898,
+          "total": 0.09491120208986104
+        },
+        {
+          "iteration": 0.01798260142095387,
+          "readout": 0.007881387136876583,
+          "check": 0.047496346989646554,
+          "other": 0.021367606474086642,
+          "total": 0.09472794202156365
+        },
+        {
+          "iteration": 0.01800563372671604,
+          "readout": 0.007888619089499116,
+          "check": 0.04761312250047922,
+          "other": 0.02142801764421165,
+          "total": 0.09493539296090603
+        }
+      ],
+      "component_medians": {
+        "iteration": 0.018023852142505348,
+        "readout": 0.00788085488602519,
+        "check": 0.04761860042344779,
+        "other": 0.021413564798422158,
+        "total": 0.09497415903024375
+      }
+    },
+    "full_pair_explicit": {
+      "median": 0.11662544694263488,
+      "raw": [
+        {
+          "iteration": 0.015204536961391568,
+          "readout": 0.00673630740493536,
+          "check": 0.07545341900549829,
+          "other": 0.01959966472350061,
+          "total": 0.11699392809532583
+        },
+        {
+          "iteration": 0.015226752031594515,
+          "readout": 0.006733465939760208,
+          "check": 0.07532266504131258,
+          "other": 0.01968501601368189,
+          "total": 0.11696789902634919
+        },
+        {
+          "iteration": 0.01516976929269731,
+          "readout": 0.006719405530020595,
+          "check": 0.07521426654420793,
+          "other": 0.019620100501924753,
+          "total": 0.11672354186885059
+        },
+        {
+          "iteration": 0.01508639962412417,
+          "readout": 0.006694319425150752,
+          "check": 0.07521793153136969,
+          "other": 0.019466939382255077,
+          "total": 0.11646558996289968
+        },
+        {
+          "iteration": 0.015280700288712978,
+          "readout": 0.006693151546642184,
+          "check": 0.07533387513831258,
+          "other": 0.019582012901082635,
+          "total": 0.11688973987475038
+        },
+        {
+          "iteration": 0.015352279180660844,
+          "readout": 0.0067265452817082405,
+          "check": 0.07556129898875952,
+          "other": 0.02042771247215569,
+          "total": 0.11806783592328429
+        },
+        {
+          "iteration": 0.015141980722546577,
+          "readout": 0.006703429156914353,
+          "check": 0.07512348517775536,
+          "other": 0.01948384684510529,
+          "total": 0.11645274190232158
+        },
+        {
+          "iteration": 0.01520611229352653,
+          "readout": 0.006699057063087821,
+          "check": 0.0750705620739609,
+          "other": 0.01950692944228649,
+          "total": 0.11648266087286174
+        },
+        {
+          "iteration": 0.015108638210222125,
+          "readout": 0.006695703370496631,
+          "check": 0.07512987917289138,
+          "other": 0.019527893280610442,
+          "total": 0.11646211403422058
+        },
+        {
+          "iteration": 0.015150590799748898,
+          "readout": 0.006709538633003831,
+          "check": 0.07514987397007644,
+          "other": 0.019517348613590002,
+          "total": 0.11652735201641917
+        }
+      ],
+      "component_medians": {
+        "iteration": 0.01518715312704444,
+        "readout": 0.006706483894959092,
+        "check": 0.07521609903778881,
+        "other": 0.01955495309084654,
+        "total": 0.11662544694263488
+      },
+      "paired_speedup_over_norm_only": 0.8143221525810731
+    },
+    "full_pair_cached": {
+      "median": 0.09552203840576112,
+      "raw": [
+        {
+          "iteration": 0.015237483195960522,
+          "readout": 0.006832105107605457,
+          "check": 0.049311862559989095,
+          "other": 0.024167160969227552,
+          "total": 0.09554861183278263
+        },
+        {
+          "iteration": 0.015602406114339828,
+          "readout": 0.006863998016342521,
+          "check": 0.049463314237073064,
+          "other": 0.024402809562161565,
+          "total": 0.09633252792991698
+        },
+        {
+          "iteration": 0.015257604187354445,
+          "readout": 0.006847580894827843,
+          "check": 0.04930307879112661,
+          "other": 0.024188439128920436,
+          "total": 0.09559670300222933
+        },
+        {
+          "iteration": 0.015246621565893292,
+          "readout": 0.006810059305280447,
+          "check": 0.049270655028522015,
+          "other": 0.02410932001657784,
+          "total": 0.0954366559162736
+        },
+        {
+          "iteration": 0.015788092045113444,
+          "readout": 0.00684933946467936,
+          "check": 0.049329440109431744,
+          "other": 0.026826448505744338,
+          "total": 0.09879332012496889
+        },
+        {
+          "iteration": 0.015242415945976973,
+          "readout": 0.0068262245040386915,
+          "check": 0.04925873689353466,
+          "other": 0.024137442465871572,
+          "total": 0.0954648198094219
+        },
+        {
+          "iteration": 0.015215848572552204,
+          "readout": 0.006803007796406746,
+          "check": 0.04921490862034261,
+          "other": 0.02410117001272738,
+          "total": 0.09533493500202894
+        },
+        {
+          "iteration": 0.015278635080903769,
+          "readout": 0.006830959348008037,
+          "check": 0.04919083206914365,
+          "other": 0.02416835748590529,
+          "total": 0.09546878398396075
+        },
+        {
+          "iteration": 0.015244666952639818,
+          "readout": 0.00686755427159369,
+          "check": 0.049254728481173515,
+          "other": 0.024128515273332596,
+          "total": 0.09549546497873962
+        },
+        {
+          "iteration": 0.015282277716323733,
+          "readout": 0.006848546443507075,
+          "check": 0.04919579834677279,
+          "other": 0.02422840241342783,
+          "total": 0.09555502492003143
+        }
+      ],
+      "component_medians": {
+        "iteration": 0.015252112876623869,
+        "readout": 0.00683984300121665,
+        "check": 0.04926469596102834,
+        "other": 0.02416775922756642,
+        "total": 0.09552203840576112
+      },
+      "paired_speedup_over_norm_only": 0.9940343411758759
+    }
+  },
+  "scope": "Classical endpoint baseline only. Ordinary fp64 execution, not a trajectory certificate.",
+  "script_sha256": "3bf362321a9e2d9eb51160738d9eaebe79aae18b46baf8f6c683e88ea61d156b"
+}

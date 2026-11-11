@@ -1,0 +1,54 @@
+% Factor enclosure and floating-point requirements.
+\section{Enclosing the Contraction Factor}
+\label{sec:constants-b}
+\label{app:spectral}
+
+For the monotone equilibrium network of Section~\ref{sec:instances-b}, an
+upper bound on the largest singular value of an explicit matrix supplies
+the contraction premise. The computed bound must remain above the exact singular value after
+accounting for arithmetic error.
+
+\subsection{A Certified Upper Bound for the Largest Singular Value}
+
+We compute two upper bounds and take their minimum. The Schur test gives
+\[
+  \sigma_{\max}(M)\le
+  \sqrt{\norm{M}_1\norm{M}_\infty},
+\]
+with the row and column sums evaluated upward. For a computed factorisation
+$M\approx\widetilde U\widetilde S\widetilde V^{\mathsf H}$, Weyl's inequality
+gives
+\[
+ \sigma_{\max}(M)
+ \le \widetilde s_1
+ \sqrt{(1+\varepsilon_U)(1+\varepsilon_V)}
+ +\norm{M-\widetilde U\widetilde S\widetilde V^{\mathsf H}}_F,
+\]
+where $\varepsilon_U=\norm{\widetilde U^{\mathsf H}\widetilde U-I}_F$ and
+$\varepsilon_V$ is defined analogously. The product residual and both
+orthogonality defects are rounded upward to cover their arithmetic error
+\citep{stewartsun1990,higham2002accuracy}. Supplementary Section~\ref{app:spectral-proof}
+derives the bound and explains why an unqualified singular-value or Rayleigh
+estimate cannot replace it. The numerical study reports both upper bounds.
+
+\subsection{Requirements for a Floating-Point Execution Certificate}
+\label{sec:fp-requirements}
+
+Proposition~\ref{prop:robust} takes an error bound $e$ as input. Applying it to an
+executed program requires a forward-invariant state region, a uniform bound
+for each update on that region, and an outwardly rounded final comparison.
+Standard floating-point analysis can provide these ingredients. Exceptional
+arithmetic and mixed-precision modes require their own model.
+Supplementary Section~\ref{app:mondeq-baselines} records the concrete conditions relevant to
+our implementation. Exact-rational value iteration evaluates its recurrence
+and strict comparisons without rounding. The monDEQ study supplies no
+program-level error bound and therefore certifies only the contraction factor.
+
+\subsection{Use of Generative Artificial Intelligence}
+\label{sec:genai-methods}
+
+During preparation of this manuscript, the first author used the OpenAI Codex
+coding agent (model: GPT-6~Astra), Anthropic Claude Code (models: Claude
+Opus~5.5 and Claude Fable~5.1) and DeepSeek-V4-Flash to assist with research,
+computation and writing. The authors have reviewed and edited the outputs and
+take full responsibility for the publication.

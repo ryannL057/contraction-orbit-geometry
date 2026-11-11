@@ -1,0 +1,281 @@
+% Notation, empirical details, proofs, and extensions.
+
+\section{Notation Summary}
+\label{app:notation}
+
+Table~\ref{tab:notation} summarizes notation used throughout the article.
+Three symbols carry a second, local meaning that the table does not repeat.
+In the one-dimensional lemmas of Section~\ref{sec:two-step}, $a$ is a
+scalar kink location rather than the margin normal; in
+Section~\ref{sec:full-pair} it is the slope of a scalar affine margin. In
+the proofs of Appendix~\ref{app:threshold-curve}, $w$ denotes a point of the
+endpoint enclosure, and in Section~\ref{sec:rule} the vectors $w_{p,\kappa}$
+are decoder weights. Elsewhere each symbol keeps the meaning listed below;
+in particular $c$ always denotes the angle cosine $\langle a,\xi\rangle$,
+$B(\cdot,\cdot)$ always denotes a norm ball, and class indices are written
+$\kappa$.
+
+\begin{table}[h]
+\caption{Symbols in order of first use.}
+\label{tab:notation}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}
+>{\raggedright\arraybackslash}p{0.30\textwidth}
+>{\raggedright\arraybackslash}p{0.18\textwidth}
+>{\raggedright\arraybackslash}p{0.22\textwidth}
+>{\raggedright\arraybackslash}p{0.21\textwidth}@{}}
+\toprule
+\textbf{Symbol} & \textbf{Meaning} & \textbf{Symbol} & \textbf{Meaning} \\
+\midrule
+$h_t\in X$ & iterate after $t$ steps & $F_x$ & fixed-point map, input $x$ fixed \\
+\addlinespace[3pt]
+$\norm{\cdot}$, $\norm{\cdot}_\ast$ & state norm / dual norm & $u$, $v$, $d=\norm{v-u}$ & previous state, current state, increment norm \\
+\addlinespace[3pt]
+$h^\ast$ & fixed point & $B(y,r)$, $B^\circ(y,r)$ & closed / open norm balls \\
+\addlinespace[3pt]
+$q$, $\bar q$ & contraction factor / certified upper bound & $R_t=\bar qd_t/(1-\bar q)$, $R$ & Picard radius (time-indexed / from $(\bar q,v,d)$) \\
+\addlinespace[3pt]
+$\mathcal I$, $\mathfrak C(\mathcal I)$ & observation / compatible instances & $\mathcal U(\mathcal I)$ & possible centred orbit closures \\
+\addlinespace[3pt]
+$\operatorname{rad}(\mathcal I)$ & Chebyshev radius of the uncertainty set & $\xi=(v-u)/d$ & retained Euclidean direction \\
+\addlinespace[3pt]
+$\beta_{2,n}(q)$, $\beta_{2,\mathrm{aff}}(q)$ & nonlinear / affine two-step backward supports & $a$, $c=\langle a,\xi\rangle$ & unit margin normal / angle cosine \\
+\addlinespace[3pt]
+$b_2(q,c)$, $b_3(q,c)$ & directional supports in Theorem~\ref{thm:angular-finite} & $q_\dagger$ & sharp aligned threshold in Theorem~\ref{thm:all-future-backward} \\
+\addlinespace[3pt]
+$Q_2(c)$, $Q_3(c)$ & second-step threshold / third-step first-exceedance infimum & $C_2(q)$ & inverse of the second-step curve $Q_2(c)$ \\
+\addlinespace[3pt]
+$\Sigma(q,c)$ & all-future support on \eqref{eq:angular-region} & $z_{p,\kappa}$ & logit for decision component $p$ \\
+\addlinespace[3pt]
+$m_{p,\kappa j}$ & pairwise decision margin & $L_{p,\kappa j}=\norm{w_{p,\kappa}-w_{p,j}}_\ast$ & margin Lipschitz constant \\
+\addlinespace[3pt]
+$\mu(h)$, $\mu_t=\mu(h_{t+1})$ & distance to nearest tie boundary & $q_t^\ast=\mu_t/(\mu_t+d_t)$ & largest tolerated factor \\
+\addlinespace[3pt]
+$\widetilde h_t$, $\widetilde d_t$ & perturbed iterate and increment & $e$ & uniform one-step perturbation bound \\
+\addlinespace[3pt]
+$\widetilde R_t=(\bar q\widetilde d_t+2e)/(1-\bar q)$ & sharp radius with perturbations & $r_0$, $\eta$ & verified local ball radius, anchor residual \\
+\addlinespace[3pt]
+$\Pi$, $\Pi^\perp$ & decision and complement projectors & $a_t$, $b_t$ & projected and complement increment norms \\
+\addlinespace[3pt]
+$M$, $\rho(M)$ & comparison matrix / spectral radius & $R_t^\Pi$, $R^{\mathrm{casc}}$ & projected and bounded-auxiliary radii \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Proofs and Sharp Examples}
+\label{app:proofs}
+
+\begin{proof}[Proof of Lemma~\ref{lem:tail}]
+Contraction gives
+$\norm{h_{k+1}-h_k}\le q^{k-t}d_t$ for every $k\ge t$. Hence, for
+$s>t+1$,
+\[
+ \norm{h_s-h_{t+1}}
+ \le\sum_{k=t+1}^{s-1}\norm{h_{k+1}-h_k}
+ \le d_t\sum_{j=1}^{s-t-1}q^j
+ <\frac{q d_t}{1-q}
+\]
+whenever $qd_t>0$, which places every finite iterate in the open ball. The
+fixed-point statement follows by taking the limit, and the closed ball contains
+the closure.
+\end{proof}
+
+The following scalar equality example and sharpness proposition are
+classical consequences of the a posteriori Picard estimate
+\citep[Chap.~12]{ortega2000iterative}. They record the standard equality
+case used in the norm-only analysis.
+
+\begin{example}[Classical equality case for the Picard radius]
+\label{ex:linear}
+For $F(h)=qh$ on $\R^n$, $h_t=q^th_0$ and
+$d_t=q^t(1-q)\norm{h_0}$. Therefore
+\[
+ R_t=\frac{q d_t}{1-q}=q^{t+1}\norm{h_0}
+ =\norm{h_{t+1}-h^\ast}.
+\]
+The a posteriori radius is attained exactly.
+\end{example}
+
+\begin{proposition}[Sharpness of the Picard radius]
+\label{prop:tight}
+No uniformly smaller function of $(q,d_t)$ can replace $q d_t/(1-q)$ in
+Lemma~\ref{lem:tail} for all $q$-contractions.
+\end{proposition}
+
+\begin{proof}
+Example~\ref{ex:linear} attains the proposed radius for every $t$.
+\end{proof}
+
+\begin{proposition}[Scalar rescaling leaves $q^\ast$ unchanged]
+\label{prop:invariant}
+For one binding pairwise constraint, abbreviate its margin, Lipschitz constant,
+and increment norm by $m,L,d$, with $L,d>0$. Rescaling latent units by $a>0$
+and logit units by $b>0$ maps this triple to $(bm,(b/a)L,ad)$. The ratio
+\[
+ \tau:=\frac{m}{Ld}=\frac{\mu_t}{d_t}
+ =\frac{q_t^\ast}{1-q_t^\ast}
+\]
+is unchanged by this rescaling. Conversely, two positive scalar triples have
+the same $\tau$ exactly when such a rescaling carries one to the other. The
+ratio is also unchanged by latent translations when decoder biases are adjusted
+consistently.
+\end{proposition}
+
+\begin{proof}
+Given a second triple $(m',L',d')$ with the same $\tau$, choose $a=d'/d$ and
+$b=m'/m$; equality of $\tau$ gives $(b/a)L=L'$. This statement concerns only
+the binding scalar summary. A full increment direction or a trajectory history
+contains additional information.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:optimal}]
+\emph{Upper inclusion.}
+Write $\mathcal I=(\bar q,v,d)$ and $R:=\bar qd/(1-\bar q)$. For a fixed
+affine decoder, all margins at $v$ are already determined by the observed
+state. Lemma~\ref{lem:tail} gives $\mathcal U(\mathcal I)\subseteq B(0,R)$,
+because $q\mapsto qd/(1-q)$ is increasing.
+
+\emph{Reverse inclusion.}
+Suppose first that $0<\bar q<1$ and $d>0$. Take the observed current state $v$
+and fix any $z\in B(0,R)$. If $z\ne0$, put
+$r=\norm{z}$, $s=z/r$, and
+\[
+ q_z:=\frac{r}{d+r}\le\bar q.
+\]
+Choose a norming functional $\phi\in X^\ast$ such that
+$\norm{\phi}_\ast=1$ and $\phi(s)=1$; such a functional exists in every
+finite-dimensional normed space. Set
+\[
+ u=v-ds
+\]
+and define the rank-one affine map
+\[
+ F_z(w)=v+q_z\bigl(\phi(w-v)+d\bigr)s.
+\]
+Its linear part has operator norm $q_z\le\bar q$, and $F_z(u)=v$. Hence
+$(F_z,u,v)$ belongs to $\mathfrak C(\mathcal I)$, and its fixed point is
+\[
+ v+\frac{q_zd}{1-q_z}s=v+rs=v+z.
+\]
+Because a fixed point belongs to the orbit closure, $z\in\mathcal U(\mathcal I)$.
+For $z=0$, use the constant map $F_0(w)=v$ and any predecessor $u$ with
+$\norm{v-u}=d$. Thus $B(0,R)\subseteq\mathcal U(\mathcal I)$. Each
+construction uses the same observed state $v$ and hence the same winners and
+complete normalised margin vector. Together with the upper inclusion this
+proves $\mathcal U(\mathcal I)=B(0,R)$; its Chebyshev radius is $R$.
+Indeed, the centre $0$ attains radius $R$, while for any centre $a$ and
+unit vector $s$, the triangle inequality between $Rs$ and $-Rs$
+forces at least one of their distances to $a$ to be at least $R$.
+The proof assumes $\operatorname{Lip}(F)\le\bar q$. Equality with the unknown
+map's minimal Lipschitz factor is unnecessary.
+
+\emph{Boundary crossing.}
+Now select a pair with nonzero functional
+$a=w_{p,\kappa}-w_{p,j}$. By the definition of the dual norm and compactness of the
+unit sphere, choose a unit vector $s$ so that
+$a(s)=-\norm{a}_\ast=-L_{p,\kappa j}$. Choose a norming functional $\phi$ for this
+$s$ and use the preceding construction with $q_z=\bar q$ and
+$z=Rs$. At the $k$th future iterate the selected
+margin is
+\[
+ m_{p,\kappa j}(v)-L_{p,\kappa j}R(1-\bar q^k).
+\]
+If $m_{p,\kappa j}(v)<L_{p,\kappa j}R$, this expression is negative for some finite
+$k$. At equality it is positive for every finite $k$ and equals zero at
+$h^\ast$. Conversely, for any compatible map every finite iterate lies in the
+open ball $B^\circ(v,R)$ by Lemma~\ref{lem:tail}, so a margin with
+$m_{p,\kappa j}(v)\ge L_{p,\kappa j}R$ stays positive along the finite orbit, and a margin
+with $m_{p,\kappa j}(v)>L_{p,\kappa j}R$ stays positive on the closure. This proves
+Corollary~\ref{cor:affine-exact}: both the finite-crossing claim and the
+equality-boundary claim hold in an arbitrary state dimension and independently
+of the implementation's tie-breaking convention.
+
+\emph{Degenerate cases.}
+If $\bar q=0$, every consistent $F$ is constant and
+$F(v)=F(u)=v$. If $d=0$, then $u=v$ and $F(v)=v$.
+If $L_{p,\kappa j}=0$, the positive affine margin is constant. These are exactly the
+degenerate cases stated in the theorem and corollary; in the first two cases
+$\mathcal U(\mathcal I)=B(0,0)=\{0\}$.
+\end{proof}
+
+The full pair also determines the exact set of future states on the line.
+
+\begin{proposition}[Exact scalar full-pair future]
+\label{prop:full-pair-scalar}
+Let $X=\R$, $0<\bar q<1$, and $u\ne v$. Write
+$d=|v-u|$, $s=\operatorname{sign}(v-u)$, and $R=\bar qd/(1-\bar q)$.
+Over all maps with $F(u)=v$ and $\operatorname{Lip}(F)\le\bar q$,
+\[
+ \bigcup_F\{F^k(v):k\ge0\}=v+s[-\bar qd,R),\qquad
+ \bigcup_F\bigl(\{F^k(v):k\ge0\}\cup\{h_F^\ast\}\bigr)
+ =v+s[-\bar qd,R].
+\]
+The closed set has Chebyshev centre $v+s(R-\bar qd)/2$ and radius
+$(R+\bar qd)/2$. If $\bar qd=0$, both sets are $\{v\}$.
+\end{proposition}
+
+\begin{proof}
+Translate and reflect so that $u=-d$ and $v=0$. The Picard bound gives
+$F^k(0)<R$ at every finite $k$. Let $w$ be the fixed point. By
+Proposition~\ref{prop:full-pair-fixed},
+$-\bar qd/(1+\bar q)\le w\le R$, and
+$|F^k(0)-w|\le\bar q^k|w|$. If $w\ge0$, this gives $F^k(0)\ge0$.
+If $w<0$, then for $k\ge1$,
+\[
+ F^k(0)\ge(1+\bar q^k)w\ge(1+\bar q)w\ge-\bar qd.
+\]
+The initial point is $0$. For attainment, the compatible maps
+$F_a(x)=a(x+d)$ with $|a|\le\bar q$ fill $[-\bar qd,\bar qd]$ at
+the first future step. For any $y\in(\bar qd,R)$, choose $k$ with
+$d\sum_{j=1}^k\bar q^j>y$. Continuity of
+$a\mapsto d\sum_{j=1}^k a^j$ on $[0,\bar q]$ gives $F_a^k(0)=y$ for
+some $a$. Finally, $F_{\bar q}$ has fixed point $R$. The midpoint and
+half-length give the Chebyshev centre and radius.
+\end{proof}
+
+The two extremes require different decision tests. For an affine pairwise
+margin write $m(v+sx)=m(v)+ax$, where $m(v)>0$. Uniform finite-orbit
+safety is equivalent to
+\[
+ \begin{cases}
+ m(v)>a\bar qd, & a\ge0,\\
+ m(v)\ge(-a)R, & a<0.
+ \end{cases}
+\]
+Orbit-closure safety makes both comparisons strict. The backward extreme is
+attained after one step, whereas the forward extreme is only a limit. Thus the
+non-strict finite-orbit threshold of Corollary~\ref{cor:affine-exact} is
+specific to its norm-only observation; it is not a general rule about finite
+time.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.98\linewidth]{fig_information_ball.pdf}
+\caption{Norm-only information, drawn in the Euclidean plane; the
+theorem holds in every finite-dimensional norm. (a) The observation fixes the
+current state $v$, the contraction bound, and the distance $d$ to the previous
+iterate; its direction is unconstrained, and $u_1$ and $u_2$ are two
+admissible previous iterates. Compatible contractions place their fixed points (dots) throughout
+the Picard ball of radius $R$. (b) If a tie boundary cuts the ball, a compatible
+contraction crosses it after finitely many steps. (c) If the boundary touches
+the ball, every finite iterate stays strictly on the current side and only the
+fixed point $h^\ast$ reaches the tie.}
+\label{fig:information-ball}
+\end{figure}
+
+\begin{example}[Below, at, and above the threshold]
+\label{ex:threshold-three-cases}
+Take $\bar q=1/2$, $d=1$, and
+$F(y)=(y+1)/2$ on $\R$, with current state $v=0$ and predecessor $u=-1$.
+The observed Picard radius is one, and the future states are
+$F^k(v)=1-2^{-k}$. Decode the current class by the positive affine margin
+$m(y)=a-y$, whose boundary lies at $a$. If $a=0.8$, the third future iterate is
+$0.875$ and the decision has crossed. If $a=1$, every finite iterate remains
+strictly below the boundary while the fixed point equals it. If $a=1.2$, the
+orbit closure stays strictly inside the current decision cell. The three choices
+change only the observed boundary distance; they realise the strict violation,
+equality, and strict safety cases of Corollary~\ref{cor:affine-exact}.
+\end{example}
+

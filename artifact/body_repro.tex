@@ -1,0 +1,28 @@
+The fully connected study uses the public pretrained MNIST checkpoint
+\texttt{mnist\_fc\_model\_trained.pt} from
+\url{https://github.com/locuslab/monotone_op_net} (commit \texttt{6c224c4})
+without retraining or parameter changes. MNIST is loaded in its standard
+10,000-image test order. Empirical-baseline calibration uses the final 10,000
+images of the training split and is frozen before test evaluation. These
+images are disjoint from the test set but may have participated in training
+the released checkpoint. For value iteration the package supplies the
+exact-rational program and the complete MDP record. No new dataset was
+collected.
+
+The supplementary package holds the mathematical certificates, the numerical
+studies of Document S1 with their software versions and archived run
+configuration, and the scripts and data behind every figure. The certificates
+cover the parameter-symbolic SOS and angular Gram identities, the exact
+rational checks of the fixed certificates, the seven multiplier vectors and
+exact polynomial sign checks of the computer-assisted threshold proof, and
+both counterexamples with their coordinate files and verifiers.
+\texttt{THEOREM\_VERIFICATION.md} maps each theorem to its range, upper
+certificate, attaining map, tail argument and verification entry; the reader's
+guide \nolinkurl{REVIEW_START_HERE.md} names the companion files and the
+commands. From the supplement root,
+\texttt{python run\_supplement.py -{}-theory-only} checks the fixed
+mathematical evidence using Python and SymPy alone, without a model, dataset
+or numerical search, and the default run adds the archived application
+records. The manifest states the execution environment, the replay options and
+the remaining contents. For further inquiries, please contact the
+corresponding author(s).

@@ -1,0 +1,88 @@
+% Ranges of the directional results in Section 3.
+\subsection{Where Each Conclusion Is Proved}
+\label{sec:directional-ranges}
+
+Table~\ref{tab:directional-regimes} records the target and proved range of
+each result, while Figure~\ref{fig:proved-regions} places them in the factor
+and angle plane. Exact thresholds are separated from regions known only to be
+sufficient. The latter boundaries mark the reach of the present certificates;
+their geometric significance remains open.
+
+\begin{table}[H]
+\caption{Guide to the main directional results in Euclidean dimension
+$n\ge2$, for $F(u)=v$, $d=\norm{v-u}_2>0$ and $0<q<1$.
+Supports are measured in direction $-a$ and in units of $d$, with
+$\norm a_2=1$ and $c=\langle a,(v-u)/d\rangle$.
+All-future statements include the fixed point.}
+\label{tab:directional-regimes}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}
+>{\raggedright\arraybackslash}p{0.24\linewidth}
+>{\raggedright\arraybackslash}p{0.31\linewidth}
+>{\raggedright\arraybackslash}p{0.40\linewidth}@{}}
+\toprule
+\textbf{Target} & \textbf{Proved range} & \textbf{Conclusion} \\
+\midrule
+Second-step backward support
+& $c=1$, all $0<q<1$
+& Exact $\beta_2(q)$ and model-class comparisons
+(Theorem~\ref{thm:two-step-backward}) \\
+\addlinespace[3pt]
+Second- and third-step support at every angle
+& $-1\le c\le1$; $q\ge1/2$ for $k=2$, $q\ge4/5$ for $k=3$
+& Exact $b_k(q,c)$; trace rigidity for $-1<c<1$
+(Theorem~\ref{thm:angular-finite}) \\
+\addlinespace[3pt]
+All-future backward bound $q$
+& $c=1$, all $0<q<1$
+& Holds exactly when $q\le q_\dagger$
+(Theorem~\ref{thm:all-future-backward}) \\
+\addlinespace[3pt]
+All-future directional bound $q$
+& $22/27\le c\le1$, $1/2\le q\le1067/1250$
+& Holds exactly when $\max\{b_2,b_3\}\le q$
+(Theorem~\ref{thm:threshold-curve}) \\
+\addlinespace[3pt]
+Exact all-future support
+& $199/200\le c\le1$, $4/5\le q\le83/100$
+& $\Sigma(q,c)=\max\{q,b_2,b_3\}$
+(Theorem~\ref{thm:angular-future}) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\input{body_proof_map}
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=0.9\linewidth]{fig_proved_regions.pdf}
+\caption{Where these results apply, in the contraction bound $q$ and the
+angle $\arccos c$ between the margin normal and the observed step. Solid
+lines are exact thresholds: the necessary screen $q\le c$ of
+Proposition~\ref{prop:angular-admissibility} in both panels, and in panel
+(b) the second-step curve $Q_2$ of Theorem~\ref{thm:threshold-curve}, with
+the aligned constant $q_\dagger$ of Theorem~\ref{thm:all-future-backward}
+marked at zero angle. Shaded areas are proved ranges that
+are not claimed to be maximal. The hatched rectangle is the region
+$4/5\le q\le83/100$, $199/200\le c\le1$ on which the exact all-future
+support $\Sigma(q,c)$ is determined by Theorem~\ref{thm:angular-future}. Unmarked parameters lie outside these
+theorems. Numerical boundary evaluation places the exchange between the second- and
+third-step constraints within $0.13$ degrees of alignment, which this scale
+cannot resolve;
+Appendix~\ref{app:threshold-boundaries} locates it. Panel (a) also marks
+Example~\ref{ex:reflection-nonrotation} and Supplementary
+Example~\ref{ex:five-step-nonrotation}; both lie below
+$q=4/5$, outside every band drawn here. The marked
+$q_\dagger$ and the curve's supremum $(2+\sqrt2)/4$ differ by
+$4\times10^{-4}$ and are not separable at this scale; the tick at $0.854$
+is the right edge of the proved rectangle, not $q_\dagger$.}
+\label{fig:proved-regions}
+\end{figure}
+
+The map also shows what remains unproved. Exact finite-step supports do not
+control the infinite tail by themselves. Outside the stated all-future ranges,
+scaled rotations still give attainable lower bounds. The necessary condition
+$q\le c$ concerns only the particular all-future bound $qd$; it does not
+exclude larger directional bounds.

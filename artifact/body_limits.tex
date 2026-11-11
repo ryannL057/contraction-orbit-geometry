@@ -1,0 +1,227 @@
+% Interpretation and claim-specific boundaries.
+\label{sec:limitations}
+\label{sec:discussion}
+
+One observed transition constrains the geometry of a future orbit as well as
+its size. Theorem~\ref{thm:two-step-backward} identifies when restricting
+the map class or dimension understates the second-step displacement.
+Theorem~\ref{thm:angular-finite} gives a complementary result: on its two
+all-angle ranges, a planar rotation is extremal over the full nonlinear
+class. For $-1<c<1$, equality determines the two or three future states
+that attain the bound. This determines a finite trace, while the map may
+remain nonlinear outside the sampled inputs' convex hull.
+
+This geometry separates endpoint safety from whole-orbit safety. An endpoint
+test excludes a limiting reversal but may still admit a transient one. An
+all-future test excludes both. Failure of an exact uniform test identifies a violating compatible map;
+the computed orbit may still remain safe. For the stronger guarantee, the boundary direction
+changes both the largest possible margin loss and the future step at which it
+occurs.
+
+The finite-horizon laws are broader than the all-future conclusions.
+Theorem~\ref{thm:angular-finite} covers every direction on its stated
+second- and third-step factor ranges.
+Theorem~\ref{thm:angular-future} determines the all-future support only on
+$4/5\le q\le83/100$ and $199/200\le c\le1$. The formula is sharp throughout this
+rectangle; identifying its maximal domain remains open.
+Theorem~\ref{thm:threshold-curve} answers the coarser question of whether the
+first step bounds the whole future. It reaches the wider angular range
+$22/27\le c\le1$ by combining the second- and third-step constraints with a
+computer-assisted tail proof. Two boundaries arise from the proof. Below $c=22/27$, the threshold falls under
+$1/2$, where the nonlinear second-step support exceeds the rotation value;
+the rational curve is then only an upper bound for the true threshold. The
+factor cutoff $1067/1250$ lies beyond every threshold described by the
+theorem, but the certificates stop there. The third-step constraint
+is active in a band numerically located at
+$1-c=2.203\times10^{-6}$, and is specified by an irreducible quartic for
+which no rational parameterization is established. The full nonconvex
+reachable set also remains unknown.
+
+The network study lies in an unresolved part of the parameter plane: small
+$c$. Every scaled-rotation value $b_k(q,c)$ is attained by an explicit
+compatible map, so $\sup_k b_k$ is a proved lower bound at every angle. At
+$q=0.902921159332$ and $c\in\{0,0.09\}$, a direct search over
+Kirszbraun-feasible configurations reproduces this value at the second,
+third, fourth, sixth, eighth and tenth horizons,
+agreeing to within $4\times10^{-10}$. A separate multiplier search at the same
+factor and $c=0.09$ returns positive
+margins at $k\in\{8,16,24,32\}$. Both searches use floating-point arithmetic.
+
+\begin{remark}[Numerical evidence for rotation extremality]
+\label{rem:extremality}
+The searches support rotation extremality at the sampled parameters. A proof
+covering an interval of factors, every direction or every horizon remains open.
+The claims below use attainment, which holds independently of this conjecture.
+\end{remark}
+
+If rotations were extremal at every horizon for the network factor and
+$c=0.09$, $\sup_k b_k$ would give an all-future support of about $4.81$,
+compared with $9.30$ for the norm-only ball. The improvement would be a
+factor of $1.93$; the corresponding factors are $1.80$ at $c=0$ and $2.11$
+at $c=0.2$. These are all-future comparisons. The smaller classical endpoint
+support, $4.49$ at $c=0.09$, controls only the limit and cannot replace them.
+Each $b_k$ is attained by a compatible map and therefore bounds the true
+support from below. The same ratios are consequently ceilings on the possible
+radius reduction. At the network factor and $c=0.09$, the computed ceiling is
+approximately $1.93$. Attainment thus limits the value of retaining direction
+even where the exact all-future support is unknown.
+
+The measured slack of the norm-only rule gives a different comparison. At
+acceptance, its certified radius exceeds the largest subsequent motion of the
+same trajectory by a median factor of $2.75$,
+ranging from $2.35$ to $3.42$ over the $10{,}000$ images
+(Supplementary Section~\ref{app:mondeq-detail}). This ratio compares a uniform radius with
+one realized orbit; the directional ceiling compares two worst-case radii.
+Their different denominators prevent a decomposition of the measured slack
+using these two ratios.
+Their similar scale motivates examining direction as one source of
+conservatism. Quantifying its contribution to the slack of the realized
+trajectory requires a separate comparison.
+
+The same ceiling exists at every factor and angle, because every $b_k(q,c)$
+is attained there as well. Figure~\ref{fig:directional-ceiling}(a) draws
+$(q/(1-q))/\sup_k b_k(q,c)$ over the plane
+(\texttt{directional\_ceiling.py}). On the aligned edge $c=1$ with
+$q\le q_\dagger$ the support is exactly $q$
+(Theorem~\ref{thm:all-future-backward}), so the ceiling equals $1/(1-q)$
+and the proved first-step law attains it. On the sampled grid with
+$c\le0.1$ and $q\le0.95$, the computed ceiling stays below $2.01$.
+The sampled $c=0$ column increases with $q$; a numerical exploration of
+the rescaled limit gives approximately $1.90$ as $q\to1$. These are
+numerical observations; a uniform bound and monotonicity over the continuous
+parameter region remain unproved.
+
+The network's recorded decision normals span angles from $52.9$ to $90$
+degrees at $q=0.903$, across which the computed ceiling decreases from
+$3.20$ to $1.80$. In this study, the normals therefore occupy directions
+with smaller possible improvements than on the aligned edge. The mathematical
+ceiling also applies where the exact support is unknown: an attained rotation
+value gives a lower bound on that support. It therefore limits every
+all-future directional law compatible with the same observation model.
+
+Panel~(b) records the horizon at which the attained family peaks. At the
+network's factor it moves from the fifth step when aligned to the
+twenty-fifth when orthogonal, and it is the twenty-third at $c=0.09$. In the
+lightest region the first step is worst among rotations. Its boundary is the
+condition $b_k\le q$ for every $k\ge2$. That condition is necessary for
+the first-step law at every angle, because each $b_k$ is attained.
+The second- and third-step cases are the necessity half of
+Theorem~\ref{thm:threshold-curve}, and sufficiency is proved only on that
+theorem's rectangle. Below $q=1/2$ the nonlinear second step exceeds the
+rotation value, so the true first-step region is smaller there, and at
+$c=0$ the second step exceeds the first at every factor. These peak times describe the rotation family. Establishing the worst time
+over all compatible maps beyond Theorem~\ref{thm:angular-future} remains open.
+The late peaks explain why
+certificates through the fourth horizon cannot reach small $c$: the
+competing horizon there is far later.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.98\linewidth]{fig_directional_ceiling.pdf}
+\caption{A ceiling on directional radius improvement and the peak time within
+the rotation family. (a) The ratio of the norm-only radius $q/(1-q)$ to $\sup_k b_k(q,c)$.
+Every $b_k$ is attained by a compatible planar scaled rotation, so the ratio
+bounds the factor by which any all-future directional law can shrink the
+norm-only radius through this lower bound on the true support. On the edge
+$c=1$, $q\le q_\dagger$, the ratio is the exact gain $1/(1-q)$ of
+Theorem~\ref{thm:all-future-backward}. (b) The horizon at which $b_k(q,c)$
+is largest within the rotation family. In both panels the circle marks the network's factor at the
+angle $c=0.09$ used above, the bracket spans the angles of its recorded
+decision normals, and the dashed line is $q_\dagger$. The grid has
+$97\times101$ cells; colours and contours are numerical renderings of the
+attained values. Bounds between grid points and interval enclosures of the
+floating-point evaluations remain to be established.}
+\label{fig:directional-ceiling}
+\end{figure}
+
+The unresolved proof step is to control enough finite horizons.
+At the network's parameters, the endpoint-ball tail estimate does not fall
+below the early supports until the
+thirtieth horizon, so this route needs certificates far beyond the third.
+Nor can scaled rotations be assumed extremal indefinitely: the exact
+counterexamples of Section~\ref{sec:rotation-failure} rule out that
+claim across all factors and horizons. This failure is distinct from the
+nonlinear/affine separation in Theorem~\ref{thm:two-step-backward}. Two
+geometric questions remain central: the aligned support above $q_\dagger$ and
+the information carried by a longer observed history.
+
+The recorded trajectories motivate conditioning on a longer history.
+The certified factor $0.903$ of the network lies above $q_\dagger$, yet over
+the first $50$ steps of all $10{,}000$ images the ratio of consecutive
+increments never exceeds $0.8502$, and every image has a median ratio below
+$0.8406$. A global factor of $0.903$ is consistent with contraction at $0.85$ along
+one orbit. The observed ratios therefore constrain that orbit without
+supplying a replacement for $\bar q$. This suggests retaining more of the
+observed history as compatibility constraints.
+
+The problem can be stated exactly. Retain the last two transitions
+$F(u)=v$ and $F(v)=w$ with $w\ne v$, and ask for the largest displacement of
+$F^k(w)$ in a direction $a$ over all maps with
+$\operatorname{Lip}_2(F)\le q$ that reproduce both. For $k=1$ the unknown
+value $x=F(w)$ must satisfy
+\[
+ \norm{x-w}_2\le q\norm{w-v}_2,\qquad \norm{x-v}_2\le q\norm{w-u}_2 ,
+\]
+and each later state acquires one such tie to every earlier input. The
+first inequality is the one-transition problem for $(v,w)$; the second is
+new. Adding it only removes maps, so every support in this article, applied
+to the last transition, remains an upper bound for the two-transition
+support. Whether that bound is attained, and in which directions the earlier
+transition lowers it, is not settled here.
+
+The theory requires a global contraction bound. The variants for local contraction, projected decisions and bounded auxiliary
+coordinates in the Supplementary Materials give sufficient conditions.
+Matching lower bounds remain open. Those premises must hold on a region and
+cannot be inferred from a finite trajectory. The certified path is the stated
+Picard recurrence. One Picard evaluation can check a candidate from another
+solver (Corollary~\ref{cor:one-step-verifier}); it does not enclose the
+intermediate Anderson, Broyden or other accelerated iterates that produced the
+candidate. Decision invariance is also not external-task correctness.
+
+The two application studies lie outside the proved all-future regimes.
+Value iteration contracts in
+$\ell_\infty$, whereas the directional laws are Euclidean. The equilibrium
+network's factor exceeds the proved all-future ranges. The measured directions also fall outside the angular range.
+Proposition~\ref{prop:angular-admissibility} requires the decision normal to
+lie within $\arccos q$ of the observed step. Across
+all $10{,}000$ test images and $300$ iterations, the largest cosine between
+the observed step and a competing-class normal is $0.6031$, an angle
+of $52.9$ degrees. The widest corner of
+Theorem~\ref{thm:threshold-curve} admits $35.4$ degrees. The mean absolute
+cosine over competing classes is $0.118$, or $1.38$ times the $0.086$
+expected for a random direction in the $87$-dimensional state space. This comparison indicates weak
+alignment without establishing a uniform distribution for the normals.
+Using $F^m$ leaves the measurement unchanged at the tested lags
+(\texttt{measure\_decision\_angle.py}).
+
+Under the uniform model of Corollary~\ref{cor:angular-measure}, a normal in
+this dimension reaches the theorem's widest corner with probability at most
+$2.3\times10^{-22}$. Reducing the factor alone cannot move the observed
+$52.9$ degrees inside the proved $35.4$ degrees. Applying the first-step
+all-future law of Theorem~\ref{thm:threshold-curve} to this network therefore
+requires both a smaller admitted factor and stronger alignment. Other
+all-future bounds may apply outside this range; the necessary screen $q\le c$
+concerns only the bound $qd$.
+
+These measurements explain why the theorem and this application occupy
+different parts of the parameter plane. As the contraction bound approaches
+one, the admissible cone narrows. Under the model of uniformly distributed directions, high
+dimension makes this cone unlikely to contain a decision normal. The measured
+alignment here is only $1.38$ times the random reference, consistent with weak
+alignment in this network. Extending the applicable regime therefore requires
+attention to the measured directions as well as the contraction bound.
+
+The all-angle finite-step supports still apply at the network's factor for
+the first three steps; Section~\ref{sec:exp-mondeq} evaluates the resulting
+three-step window test on the network's trajectories. The planar margin
+example of Section~\ref{sec:decisions-b} gives a separate exact case inside
+the all-future regime. Section~\ref{sec:stopping-demo} also exercises the proved
+tests on constructed instances within their factor and angle ranges.
+
+The exact-rational value-iteration study certifies its executed norm-only
+test. The monDEQ study is limited to one fully connected network on MNIST and
+certifies only the operator factor. Its states, increments, margins and
+winners use ordinary fp64 arithmetic, and no program-level update-error bound
+$e$ is established. The floating-point trajectory is therefore not certified.
+Such a bound would permit Proposition~\ref{prop:robust} to be applied, but
+would not extend the geometric laws to accelerated or stochastic recurrences.

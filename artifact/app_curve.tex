@@ -1,0 +1,467 @@
+\section{Proof of the All-Future Threshold Curve}
+\label{app:threshold-curve}
+
+Normalize $u=-\xi$, $v=0$, $\norm{\xi}_2=\norm a_2=1$, so that the claims
+concern $x_k=F^k(0)$ and the quantity $-\langle a,x_k\rangle$. Write
+$Q=q^2$ and $R=\sqrt{12Q+1}$.
+
+\subsection{Explicit Boundary Curves}
+\label{app:threshold-boundaries}
+
+The second-step boundary has a rational parameterization. Setting
+$b_2(q,c_2(t))=q$ in \eqref{eq:angular-two-param} and clearing the radical
+leaves the conic
+\begin{equation}
+ 9t^2+(12q^2+2)t+4q^4=0,
+ \label{eq:threshold-conic}
+\end{equation}
+whose admissible root is
+$t_\dagger(q)=\tfrac19\bigl(\sqrt{12q^2+1}-1\bigr)-\tfrac23q^2$.
+The radicand defines a conic carrying a rational point, so the solution curve
+is rational. For $0<m\le(\sqrt2-1)/2$ put
+\begin{equation}
+ q(m)=\frac{2m}{1-12m^2},\qquad
+ t(m)=\frac{-32m^4}{(1-12m^2)^2},\qquad
+ c(m)=\frac{4m\bigl(1-16m^2-16m^4\bigr)}{(1-12m^2)^2}.
+ \label{eq:curve-param}
+\end{equation}
+Both $q$ and $c$ increase with $m$. For a direction with $22/27\le c\le1$,
+solve $c(m)=c$ for its unique parameter $m\ge1/6$, then evaluate
+$Q_2(c)=q(m)$.
+Rational $m$ gives an exactly rational point, including the radical
+$\sqrt{4q^2+4t+1}=2q^2+3t+1$ that the support formulas carry.
+
+The third-step boundary is algebraically different. Setting
+$b_3(q,c_3(t))=q$ in
+\eqref{eq:angular-three-param} and clearing its radical leaves a quartic in
+$t$,
+\begin{equation}
+ \begin{aligned}
+ P_3(q,t):={}&64t^4+\bigl(80q^2+48\bigr)t^3
+ +\bigl(73q^4-2q^2+13\bigr)t^2\\
+ &+\bigl(30q^6-2q^4-14q^2+2\bigr)t
+ +9q^8-12q^6+q^4-2q^2=0 ,
+ \end{aligned}
+ \label{eq:third-conic}
+\end{equation}
+Together with $c=c_3(t)$ and the admissibility and sign conditions of
+\eqref{eq:angular-three-param}, this equation describes the third-step
+boundary on that parameterization's range. For reference, define the
+auxiliary first-exceedance quantity
+\[
+ Q_3(c):=\inf\{q\in(0,1):b_3(q,c)>q\},\qquad \inf\varnothing:=1.
+\]
+The boundary equation alone does not identify this first exceedance or
+establish a single-crossing property in $q$. No proof uses $Q_3$;
+Theorem~\ref{thm:threshold-curve} uses $\max\{b_2,b_3\}\le q$ directly.
+
+The second-step curve has two exact endpoints on the stated range.
+At $m=1/6$ it passes through the
+rational point $Q_2(22/27)=1/2$, the lower corner of the stated range.
+As $c\uparrow1$ it tends to $(2+\sqrt2)/4$, attained at $m=(\sqrt2-1)/2$, and
+it meets that value with a square-root cusp. The approach is of order
+$\sqrt{1-c}$, so the second-step threshold falls steeply for directions close
+to alignment.
+
+The third-step constraint becomes tighter than the second-step constraint
+in a narrow band near alignment. Theorem~\ref{thm:threshold-curve} places that band
+inside $c>199/200$, so within $5.73$ degrees of alignment; solving the two
+thresholds numerically puts the exchange at $1-c=2.203\times10^{-6}$, an
+angle below $0.13$ degrees (\texttt{phase\_boundary.py}).
+At $c=1$, $Q_3(1)=q_\dagger=0.85316953\ldots$ of
+Theorem~\ref{thm:all-future-backward}, strictly below $Q_2(1)=(2+\sqrt2)/4$, and
+\eqref{eq:third-conic} returns that constant. Substituting the aligned
+parameter $t_0=(\sqrt{9q^2-2}-1)/6$ and clearing the radical leaves a
+polynomial divisible by the sextic $108q^6-99q^4+108q^3-106q^2+28q-3$, whose
+root is $q_\dagger$. The identity $Q_3(1)=q_\dagger$ follows from
+Theorem~\ref{thm:all-future-backward}: below it every compatible third
+iterate is bounded by $q$, and above it an explicit rotation exceeds $q$.
+No analogous single-crossing conclusion is used at other directions.
+
+\begin{table}[H]
+\centering
+\caption{The all-future threshold at six boundary directions. The angle is
+$\arccos c$, measured from the observed step. Within the theorem's stated
+factor range, the first-step bound $qd$ governs every later iterate and the
+limit up to the listed threshold. Above it a planar rotation already exceeds
+$qd$ at the second step.}
+\label{tab:threshold-curve}
+\begin{tabular}{@{}ccc@{}}
+\toprule
+$c$ & Angle (degrees) & $Q_2(c)$ \\
+\midrule
+$22/27$   & $35.431$ & $1/2$ \\
+$17/20$   & $31.788$ & $0.53566232$ \\
+$9/10$    & $25.842$ & $0.59435979$ \\
+$19/20$   & $18.195$ & $0.67055711$ \\
+$49/50$   & $11.478$ & $0.73794917$ \\
+$199/200$ & $5.732$  & $0.79580094$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+
+\subsection{The Curve and Its Rational Parameterization}
+
+The second-step parameterization \eqref{eq:angular-two-param} gives the
+threshold equation $b_2(q,c_2(t))=q$.
+Since $t\ge-1/4$ makes $2Q+3t+1$ positive, squaring the resulting equality
+preserves equivalence:
+\begin{align*}
+ b_2(q,c_2(t))=q
+ &\iff Q(2Q+3t+1)=q^2\sqrt{4Q+4t+1}\\
+ &\iff (2Q+3t+1)^2=4Q+4t+1 ,
+\end{align*}
+which expands to \eqref{eq:threshold-conic}. Its roots are
+$\bigl(-(6Q+1)\pm R\bigr)/9$. For
+$0<q\le(2+\sqrt2)/4$, only the upper sign meets the full admissible
+range $\max\{-q,-1/4\}\le t\le q$; this is $t_\dagger(q)$.
+Above that factor range neither root is admissible.
+
+The conic $R^2=12Q+1$ has the rational point $(Q,R)=(0,1)$, so the line
+$R=1+12mq$ through it meets it again at $q=2m/(1-12m^2)$ and
+$R=(1+12m^2)/(1-12m^2)$. Substitution into $t_\dagger$ eliminates the
+radical and gives $t(m)$ in \eqref{eq:curve-param}; substituting both into
+$c_2$ gives $c(m)$, with $2Q+3t+1$ rational, hence
+$b_2(q(m),c(m))=q(m)$ identically. At $m=1/6$ this returns the exactly
+rational point $(q,t,c)=(1/2,-1/18,22/27)$. At $m=(\sqrt2-1)/2$ one finds
+$1-12m^2=6\sqrt2-8$ and $q=(2+\sqrt2)/4$, while numerator and denominator of
+$c$ both equal $136-96\sqrt2$, so $c=1$.
+
+Both maps are increasing on $0<m\le(\sqrt2-1)/2$. Differentiating,
+\[
+ q'(m)=\frac{2(12m^2+1)}{(1-12m^2)^2},\qquad
+ c'(m)=-\frac{4(12m^2+1)(4m^2-4m-1)(4m^2+4m-1)}{(12m^2-1)^3}.
+\]
+The first is positive. In the second, $4m^2-4m-1<0$ and $12m^2-1<0$ on the
+range, while $4m^2+4m-1$ is negative below its only positive root
+$m=(\sqrt2-1)/2$ and vanishes there. So $c'>0$ on the interior and $c'=0$ at
+the right endpoint, which is the square-root cusp reported in
+Section~\ref{sec:threshold-curve}. The same parameterization gives
+\[
+ c-q=\frac{2m(1-20m^2-32m^4)}{(1-12m^2)^2},
+\]
+whose bracket decreases in $m$ to $34\sqrt2-48>1/13$ at the right endpoint,
+so $c(m)>q(m)$ along the whole curve. For $m\ge1/6$ the curve has
+$q\ge1/2$, where the branch \eqref{eq:angular-two-param} is the support
+(Theorem~\ref{thm:angular-finite}), so it is the graph of $Q_2$ there. Since
+$q(m)$ and $c(m)$ are continuous and strictly increasing, $Q_2$ is continuous
+and strictly increasing from $[22/27,1]$ onto $[1/2,(2+\sqrt2)/4]$, with
+$Q_2(c)<c$. Its inverse $C_2$ is continuous and strictly increasing on that
+range. These are the directions and factors that Theorem~\ref{thm:threshold-curve},
+Lemma~\ref{lem:curve-tail} and Table~\ref{tab:threshold-curve} use. For
+$m<1/6$ the curve records where the branch equals $q$; since the branch is
+the support only for $q\ge1/2$, it is not identified with $Q_2$ there.
+Exact rational arithmetic checks these
+identities; see \texttt{test\_phase\_boundary.py}.
+
+\subsection{Single Crossing}
+
+\begin{lemma}
+\label{lem:single-crossing}
+For each fixed $c\in(0,1]$ the set $\{q\in(0,1):b_2(q,c)\le q\}$ is an
+interval with left endpoint $0$, and its right endpoint is $Q_2(c)$.
+For $c\le0$ the set is empty.
+\end{lemma}
+
+\begin{proof}
+By \eqref{eq:angular-rotation-support} with $j=2$,
+\[
+ \frac{b_2(q,c)}{q}
+ =\max_{0\le\theta\le\pi}\bigl\{h_1(\theta)+q\,h_2(\theta)\bigr\},\qquad
+ h_j(\theta)=-c\cos j\theta+\sqrt{1-c^2}\,\sin j\theta ,
+\]
+a supremum of affine functions of $q$ and therefore convex in $q$. Writing
+$c=\cos\psi$ with $\psi\in[0,\pi]$ gives
+$h_1(\theta)=-\cos(\theta+\psi)$, whose maximum over $\theta\in[0,\pi]$ is
+$1$, attained at $\theta=\pi-\psi$. Hence the convex function
+$q\mapsto b_2(q,c)/q$ equals $1$ at $q=0$, so its sublevel set at height
+$1$ is an interval containing the origin. That set is
+$\{q:b_2(q,c)\le q\}$, and its right endpoint is the root of
+$b_2(q,c)=q$, namely $Q_2(c)$.
+
+For the last claim, the same substitution gives
+$h_2(\theta)=-\cos(2\theta+\psi)$, so evaluating at $\theta=\pi-\psi$
+returns $h_1=1$ and $h_2=-\cos\psi=-c$, whence $b_2(q,c)/q\ge1-qc$. That
+exceeds $1$ for every $c<0$ and $q>0$. At $c=0$ the same point gives exactly
+$1$ but is not the maximizer, because
+$\frac{d}{d\theta}(h_1+qh_2)=\sin(\theta+\psi)+2q\sin(2\theta+\psi)$
+equals $-2q<0$ there. In both cases $b_2(q,c)>q$.
+\end{proof}
+
+\subsection{The Third-Step Threshold}
+
+The same elimination applies at the third step. By
+\eqref{eq:angular-three-param}, the equation $b_3(q,c_3(t))=q$ holds
+exactly when
+\[
+ \bigl(3Q^2+5Qt-2Q+8t^2+3t+1\bigr)^2
+ =9Q^2+12Qt-2Q+12t^2+4t+1 ,
+\]
+which is
+\eqref{eq:third-conic}. Unlike \eqref{eq:threshold-conic} this quartic is
+irreducible, and no rational parameterization is claimed for it. It does
+reproduce the aligned constant. The direction $c=1$ corresponds to
+$t_0=(\sqrt{9Q-2}-1)/6$; substituting and writing the result as
+$A+B\sqrt{9Q-2}$ with $A,B$ polynomial, the rationalized form
+$A^2-B^2(9Q-2)$ is divisible by the sextic
+$108q^6-99q^4+108q^3-106q^2+28q-3$ of
+Theorem~\ref{thm:all-future-backward}, whose root in $(0.853,0.8532)$ is
+$q_\dagger$. The quotient has degree $10$; a computer-assisted exact root
+count finds no root of it there. The elimination, the division and the root
+count are reproduced in \texttt{tail\_lemmas.py}. No proof uses this
+remark.
+
+\subsection{Necessity}
+
+Suppose $b_j(q,c)>q$ for $j=2$ or $j=3$, with $0<q<1$ and
+$-1\le c\le1$. The continuous rotation objective in
+\eqref{eq:angular-rotation-support} attains its maximum at some
+$\theta\in[0,\pi]$. Choose a unit vector $\eta\perp\xi$ with
+$a=c\xi-\sqrt{1-c^2}\eta$; at $c=\pm1$, any such $\eta$ will do.
+Let $A$ be $q$ times rotation by $\theta$ in the oriented plane
+$(\xi,\eta)$, and zero on its orthogonal complement. Then
+$F(h)=A(h+\xi)$ is globally $q$-Lipschitz, satisfies $F(-\xi)=0$, and
+realizes $-\langle a,F^j(0)\rangle=b_j(q,c)>q$.
+This construction uses the defining angular maximum, not the
+restricted parameterizations $c_j(t)$, so it applies to every such $q,c$.
+By
+Lemma~\ref{lem:single-crossing}, every $q>Q_2(c)$ is already excluded
+by the second step alone.
+
+\subsection{A Directional Tail Estimate}
+
+\begin{lemma}
+\label{lem:curve-tail}
+Let $\alpha_0=Q/(1-Q)$ and $\beta_0=q/(1-Q)$, and let $w$ be a compatible
+fixed point. For every $\lambda>0$ and $k\ge k_0$,
+\begin{equation}
+ -\langle a,x_k\rangle\le
+ -\alpha_0c+\lambda(\alpha_0^2+\beta_0^2)
+ +\beta_0\sqrt{1-4\lambda\alpha_0c+4\lambda^2\alpha_0^2}
+ +\frac{q^{2k_0}}{4\lambda}
+ =:T_{k_0}(q,c,\lambda).
+ \label{eq:curve-tail}
+\end{equation}
+Moreover $T_{k_0}(q,C_2(q),\lambda)<q$ in each of the three cases
+\[
+ (k_0,\lambda)=\Bigl(3,\tfrac14\Bigr)\ \text{on}\ \tfrac12\le q\le\tfrac{31}{40},
+ \quad
+ \Bigl(4,\tfrac15\Bigr)\ \text{on}\ \tfrac{31}{40}\le q\le\tfrac{83}{100},
+ \quad
+ \Bigl(5,\tfrac3{20}\Bigr)\ \text{on}\ \tfrac{83}{100}\le q\le\tfrac{1067}{1250}.
+\]
+Here $C_2$ inverts $Q_2$. Since $Q_2\le(2+\sqrt2)/4$ at
+every angle, $C_2(q)$ is undefined for $q>(2+\sqrt2)/4$, and by
+Lemma~\ref{lem:single-crossing} the hypothesis $b_2(q,c)\le q$ is then
+unsatisfiable, so the last case is vacuous on that top sliver.
+\end{lemma}
+
+\begin{proof}
+The classical endpoint enclosure puts $w$ in $B(\alpha_0\xi,\beta_0)$, and
+contraction about $w$ gives
+$-\langle a,x_k\rangle\le-\langle a,w\rangle+q^k\norm w_2$ with
+$q^k\le q^{k_0}$. Young's inequality replaces $q^{k_0}\norm w_2$ by
+$\lambda\norm w_2^2+q^{2k_0}/(4\lambda)$, after which the objective is
+convex in $w$. Its maximum over the ball is attained on the boundary,
+where the remaining term is linear in the boundary direction. Maximizing that
+linear term produces \eqref{eq:curve-tail}.
+
+For the numerical claim, the right-hand side of
+\eqref{eq:curve-tail} is strictly decreasing in $c$, so it suffices to
+verify it at $c=C_2(q)$. Put
+$E=q+c\alpha_0-\lambda(\alpha_0^2+\beta_0^2)-q^{2k_0}/(4\lambda)$; the claim
+is equivalent to $E>0$ together with $\beta_0^2\rho-E^2<0$, where $\rho$
+denotes the radicand. Along the curve every quantity lies in
+$\mathbb Q(q)[R]$ with $R^2=12Q+1$, so after clearing denominators each
+of the two claims takes the form $A+BR$ with $A,B$ polynomial in $q$ and a
+positive polynomial denominator. Since $R>0$,
+\[
+ A<0\quad\text{and}\quad A^2-B^2(12Q+1)>0
+ \quad\Longrightarrow\quad A+BR<0 ,
+\]
+because the second inequality forces $\abs A>\abs BR$; the mirrored
+implication decides a positive sign. Each of the resulting polynomials is
+verified to have no real root in the closed interval, so a single interior
+evaluation fixes its sign. The polynomials have degrees at most $56$; their
+exact root isolation is reproduced in \texttt{tail\_lemmas.py}.
+This sign verification is computer-assisted; the script constructs the
+polynomials and isolates their roots using exact arithmetic. Their expanded
+coefficient lists are not printed here.
+\end{proof}
+
+\subsection{A Third-Step Certificate on the Remaining Band}
+
+Below $q=31/40$ the case $(k_0,\lambda)=(3,1/4)$ of
+Lemma~\ref{lem:curve-tail} already excludes every step from the third
+onwards, and above $q=4/5$ Theorem~\ref{thm:angular-finite} supplies the
+exact third-step support. Only the band between them needs its own bound.
+
+Fix a cutoff $\widehat q$ and use the four pairs
+$(-\xi,0)$, $(x_{j-1},x_j)$ for $1\le j\le3$, indexed from $0$ to $3$, with
+$C_{ij}$ formed at $\widehat q$ as in Appendix~\ref{app:angular-future}. In
+lexicographic order of $i<j$, let $\lambda_{ij}$ be the weights of
+Table~\ref{tab:third-ladder} and let
+$\sum_{i<j}\lambda_{ij}C_{ij}=\sum_{i,j}S_{ij}\langle V_i,V_j\rangle$ for
+$V=(\xi,x_1,x_2,x_3)$, split as $S=\begin{psmallmatrix}r&f^{\mathsf
+T}\\f&H_3\end{psmallmatrix}$. Completing the square in $(x_1,x_2,x_3)$
+with $g=(0,0,1/2)^{\mathsf T}$ gives, exactly as in
+\eqref{eq:angular-fourth-upper},
+\[
+ -\langle a,x_3\rangle\le
+ f^{\mathsf T}H_3^{-1}f-r+g^{\mathsf T}H_3^{-1}g+2c\,f^{\mathsf T}H_3^{-1}g .
+\]
+For each of the three rows the three leading principal minors of $H_3$ are positive and
+$f^{\mathsf T}H_3^{-1}g<0$, so the bound decreases in $c$ and may be
+evaluated at the smallest admissible angle. All comparisons are rational and
+are reproduced in \texttt{test\_phase\_boundary.py}; the rational $c_\star$
+are verified there to lie below $C_2(q_{\mathrm{lo}})$ by exact
+arithmetic in $\mathbb Q[R]$.
+
+\begin{table}[H]
+\centering
+\caption{Third-step certificates on the band between the tail lemma and the
+exact support. Each row bounds $-\langle a,x_3\rangle$ strictly below
+$q_{\mathrm{lo}}$ for every $q\in[q_{\mathrm{lo}},\widehat q]$ and every
+$c\ge c_\star$. The lower block gives positive rational bounds for the leading principal minors and the exact angular coefficient.}
+\label{tab:third-ladder}
+\begin{tabular}{@{}ccccc@{}}
+\toprule
+$q_{\mathrm{lo}}$ & $\widehat q$ & $c_\star$ & $1000\lambda_{ij}$ & bound $<$ \\
+\midrule
+$31/40$    & $63/80$    & $3963/4000$     & $(161,233,285,112,228,311)$ & $7715/10000$ \\
+$63/80$    & $797/1000$ & $49673/50000$   & $(207,174,319,206,157,393)$ & $7817/10000$ \\
+$797/1000$ & $4/5$      & $199041/200000$ & $(198,186,308,186,171,368)$ & $7791/10000$ \\
+\bottomrule
+\end{tabular}
+
+\smallskip
+\par\small
+\renewcommand{\arraystretch}{1.6}
+\begin{tabular}{@{}ccc@{}}
+\toprule
+$q_{\mathrm{lo}}$ & Strict lower bounds for leading minors & $f^{\mathsf T}H^{-1}g$ \\
+\midrule
+$\displaystyle\frac{31}{40}$ & $\displaystyle(\frac{941}{10^{4}},\frac{711}{10^{5}},\frac{685}{10^{6}})$ & $\displaystyle\frac{-125359836151851}{56131992204944}$ \\[5pt]
+$\displaystyle\frac{63}{80}$ & $\displaystyle(\frac{789}{10^{4}},\frac{155}{10^{4}},\frac{125}{10^{5}})$ & $\displaystyle\frac{-3420541444999776091}{1252657509506004232}$ \\[5pt]
+$\displaystyle\frac{797}{1000}$ & $\displaystyle(\frac{813}{10^{4}},\frac{136}{10^{4}},\frac{990}{10^{6}})$ & $\displaystyle\frac{-476179040}{154720373}$ \\[5pt]
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{A Fourth-Step Certificate above \texorpdfstring{$83/100$}{83/100}}
+
+Above $q=83/100$ the tail estimate no longer reaches the fourth step, and
+the ladder of Appendix~\ref{app:angular-future} stops at that cutoff. Four
+further rows extend it to $1067/1250$, which exceeds
+$(2+\sqrt2)/4$ and therefore every factor the theorem admits. We use the
+construction of \eqref{eq:angular-fourth-upper} with the weights of
+Table~\ref{tab:fourth-ladder}. For each row, the four leading principal
+minors of $H_4$ are positive and
+$f^{\mathsf T}H_4^{-1}g<0$.
+
+\begin{table}[!t]
+\centering
+\caption{Fourth-step certificates above the cutoff $83/100$ of
+Appendix~\ref{app:angular-future}. Each row bounds $-\langle a,x_4\rangle$
+strictly below $q_{\mathrm{lo}}$ for every $q\in[q_{\mathrm{lo}},\widehat q]$
+and every $c\ge c_\star$; the weights follow in
+\eqref{eq:fourth-ladder-weights}. The lower block gives positive rational bounds for the leading principal minors and the exact angular coefficient.}
+\label{tab:fourth-ladder}
+\begin{tabular}{@{}cccc@{}}
+\toprule
+$q_{\mathrm{lo}}$ & $\widehat q$ & $c_\star$ & bound $<$ \\
+\midrule
+$83/100$   & $21/25$     & $24979/25000$   & $8122/10000$ \\
+$21/25$    & $169/200$   & $249931/250000$ & $8157/10000$ \\
+$169/200$  & $17/20$     & $99989/100000$  & $8258/10000$ \\
+$17/20$    & $1067/1250$ & $999981/10^{6}$ & $8317/10000$ \\
+\bottomrule
+\end{tabular}
+
+\smallskip
+\par\small
+\renewcommand{\arraystretch}{1.6}
+\begin{tabular}{@{}ccc@{}}
+\toprule
+$q_{\mathrm{lo}}$ & Strict lower bounds for leading minors & $f^{\mathsf T}H^{-1}g$ \\
+\midrule
+$\displaystyle\frac{83}{100}$ & $\displaystyle(\frac{277}{10^{4}},\frac{709}{10^{6}},\frac{898}{10^{8}},\frac{193}{10^{9}})$ & $\displaystyle\frac{-5897899501697}{523987971373}$ \\[5pt]
+$\displaystyle\frac{21}{25}$ & $\displaystyle(\frac{406}{10^{4}},\frac{135}{10^{5}},\frac{523}{10^{9}},\frac{652}{10^{11}})$ & $\displaystyle\frac{-262953197637193599419}{13370747996215957992}$ \\[5pt]
+$\displaystyle\frac{169}{200}$ & $\displaystyle(\frac{332}{10^{4}},\frac{762}{10^{7}},\frac{283}{10^{9}},\frac{229}{10^{11}})$ & $\displaystyle\frac{-35793908465817}{1172717864579}$ \\[5pt]
+$\displaystyle\frac{17}{20}$ & $\displaystyle(\frac{841}{10^{4}},\frac{286}{10^{5}},\frac{308}{10^{7}},\frac{104}{10^{9}})$ & $\displaystyle\frac{-5855690995609175365638653}{79595729382865554788032}$ \\[5pt]
+\bottomrule
+\end{tabular}
+\end{table}
+
+In lexicographic order of the ten index pairs, the weights of the four rows
+are
+\begin{equation}
+ \begin{aligned}
+ \tfrac1{1000}&(107,134,179,199,65,69,136,137,159,229),\\
+ \tfrac1{2000}&(193,289,360,373,59,185,264,161,359,362),\\
+ \tfrac1{2000}&(173,310,372,339,30,177,289,150,344,321),\\
+ \tfrac1{1000}&(205,98,108,277,153,112,44,186,153,352).
+ \end{aligned}
+ \label{eq:fourth-ladder-weights}
+\end{equation}
+
+\subsection{Sufficiency}
+
+\begin{proof}[Proof of Theorem~\ref{thm:threshold-curve}, sufficiency]
+Let $22/27\le c\le1$ and $1/2\le q\le1067/1250$ satisfy $b_2(q,c)\le q$ and
+$b_3(q,c)\le q$. By Lemma~\ref{lem:single-crossing} the first inequality is
+$q\le Q_2(c)$, equivalently $c\ge C_2(q)$, so every estimate
+below may be evaluated at the smallest admissible angle $C_2(q)$.
+
+The initial point contributes $0$. The first step satisfies
+$-\langle a,x_1\rangle\le q$, with equality for
+$F(h)=-qa(\langle\xi,h\rangle+1)$, which gives the stated attainment. The
+second step satisfies $-\langle a,x_2\rangle\le b_2(q,c)\le q$ by
+Theorem~\ref{thm:angular-finite}, whose hypothesis $q\ge1/2$ holds.
+
+For the third step, split at $4/5$. If $q\ge4/5$ then
+$-\langle a,x_3\rangle\le b_3(q,c)\le q$, again by
+Theorem~\ref{thm:angular-finite} and the second hypothesis. If $q\le31/40$
+the case $(3,1/4)$ of Lemma~\ref{lem:curve-tail} bounds every $k\ge3$ below
+$q$ at once. The band $31/40\le q\le4/5$ that remains lies in one of the
+three rows of Table~\ref{tab:third-ladder}.
+
+For the later steps, split at $83/100$. If $q\le83/100$, the case
+$(4,1/5)$ of Lemma~\ref{lem:curve-tail} bounds every $k\ge4$ below $q$; its
+range $[31/40,83/100]$ covers whatever the previous paragraph left, and for
+$q\le31/40$ the case $(3,1/4)$ has already covered it. If $q\ge83/100$, one
+of the four rows of Table~\ref{tab:fourth-ladder} bounds the fourth step
+below $q$, and the case $(5,3/20)$ of Lemma~\ref{lem:curve-tail} bounds
+every $k\ge5$; its range $[83/100,1067/1250]$ covers the remaining factors.
+
+Necessity was proved separately by attaining maps in Appendix C.5.
+The tail estimates only need to exclude values above $q$ and need not be
+sharp. They therefore suffice for the exact equivalence asserted here.
+Every finite-step displacement is at most $qd$ in the original scaling. The
+iterates converge to the fixed point and the functional is continuous, so
+the same bound holds in the limit.
+
+For the final claim, assume only $b_2(q,c)\le q$ in the theorem's range,
+with $c\le199/200$.
+The exact comparison in Table~\ref{tab:third-ladder} gives
+$C_2(797/1000)\ge199041/200000>199/200$, so monotonicity yields
+$q\le Q_2(c)<797/1000<4/5$.
+Lemma~\ref{lem:curve-tail} covers $q\le31/40$; the first two rows of
+Table~\ref{tab:third-ladder} cover the remaining factors up to $797/1000$.
+They bound every compatible nonlinear third-step displacement strictly
+below $q$, and therefore also bound the rotation support $b_3(q,c)$.
+Hence the third-step constraint is inactive throughout the stated angular
+subrange.
+\end{proof}
+
+Two boundaries of the stated range are sufficient rather than maximal. The
+factor cutoff $1067/1250$ exceeds every threshold the theorem describes,
+because $Q_2\le(2+\sqrt2)/4$ and the third-step threshold is smaller
+still where it binds. The certificates are not extended beyond this cutoff. The
+angular cutoff $22/27$ is where $Q_2$ reaches $1/2$ and the hypothesis
+of Theorem~\ref{thm:angular-finite} lapses. Below that angle the threshold
+itself falls under $1/2$. It is for factors below $1/2$ that the
+nonlinear second-step support of Theorem~\ref{thm:two-step-backward} exceeds
+the rotation value, so there the rational curve is only an upper bound for
+the true threshold.

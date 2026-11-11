@@ -1,0 +1,57 @@
+\subsection{Exact-Rational Discounted Value Iteration}
+\label{sec:value-iteration}
+
+Exact rational arithmetic allows the full stopping test to be checked
+without rounding uncertainty. We use a finite discounted Markov decision
+process with rational data. For a value vector
+$V\in\R^S$, the Bellman optimality operator is
+\[
+ (TV)(s)=\max_{a\in\mathcal A_s}
+ \left\{r(s,a)+\gamma P_{s,a}^{\mathsf T}V\right\}.
+\]
+Here $r(s,a)$ is the exact expected one-step reward. The problem data store a
+rational reward for every transition and form the expectation exactly. The
+operator is a $\gamma$-contraction in $\ell_\infty$
+\citep[Chap.~6]{puterman1994markov}. Indeed,
+$|\max_a f_a-\max_a g_a|\le\max_a|f_a-g_a|$ and stochasticity of each
+$P_{s,a}$ give $\norm{TV-TW}_\infty\le\gamma\norm{V-W}_\infty$.
+
+The decoder returns the greedy action at each state. If $a$ is the current
+winner, its affine margin over $b$ has the exact Lipschitz constant
+\[
+ L_{s,a,b}=\gamma\norm{P_{s,a}-P_{s,b}}_1.
+\]
+After computing $V^+=T(V)$, the strict test
+\[
+ r(s,a)-r(s,b)+\gamma(P_{s,a}-P_{s,b})^{\mathsf T}V^+
+ >L_{s,a,b}\frac{\gamma\norm{V^+-V}_\infty}{1-\gamma}
+\]
+for every state and competing action certifies the greedy action at every state.
+
+The benchmark is a $10\times10$ stochastic gridworld with four actions,
+rational slip probabilities $4/5,1/10,1/10$, rational rewards, and
+$\gamma=9/10$. Value iteration starts from $V_0=0$. Goal and trap states each
+have one absorbing action. Small fixed rational action costs remove incidental
+symmetries elsewhere; the reproducibility record identifies the complete
+specification by hash. We evaluate every transition, Bellman update, increment,
+margin, Lipschitz constant, and final comparison with exact rational arithmetic.
+A tie is rejected,
+so no implementation-defined winner enters the calculation.
+
+The test first certifies the policy at iteration 41. Every quantity in
+the strict comparison is an exact fraction, so rounding cannot affect
+acceptance. A continued exact run leaves the policy unchanged, although the
+infinite-tail guarantee already follows at iteration 41.
+
+The greedy policy itself stops changing at iteration 17. The certificate
+requires 24 further exact sweeps to certify the unchanged policy.
+The size of this gap depends on the instance. Acceptance
+is governed by the smallest normalised action gap, which the injected
+symmetry-breaking costs set. Scaling those costs by ten moves the
+certification step by about four iterations, because the increment here
+decays at roughly $0.54$ per sweep rather than at the worst-case rate
+$\gamma=9/10$.
+
+This example uses the same discontinuous argmax as the neural study below
+and is small enough for direct inspection. It gives an executed certificate
+for a decision returned by a fixed-point program outside implicit neural layers.

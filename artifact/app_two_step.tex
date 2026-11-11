@@ -1,0 +1,80 @@
+\label{app:two-step}
+
+\begin{proof}[Proof of Theorem~\ref{thm:two-step-backward}]
+Translation and scaling replace $F$ by
+$G(z)=(F(v+dz)-v)/d$, so that $G(-\xi)=0$ and
+$\operatorname{Lip}_2(G)\le q$. We work in these normalized coordinates
+and again write the map as $F$. Set $x=F(0)$, $y=F(x)$, and
+\[
+ C_0=\norm{x}_2^2-q^2,\quad
+ C_1=\norm{y-x}_2^2-q^2\norm{x}_2^2,\quad
+ C_2=\norm{y}_2^2-q^2\norm{x+\xi}_2^2.
+\]
+All three quantities are nonpositive by
+\eqref{eq:two-step-consistency}. Put $b_s=q(1+q)/(1+2q)$.
+For $q\le1/2$, direct expansion gives the identity
+\begin{align*}
+ b_s+\langle\xi,y\rangle
+ &=\frac1q\norm{y-\tfrac12x+\tfrac q2\xi}_2^2
+ +\frac{1-4q^2}{4q}
+      \norm{x+\tfrac{q}{1+2q}\xi}_2^2
+ -\frac{C_1+C_2}{2q}\ge0.
+\end{align*}
+For $q\ge1/2$, the corresponding identity is
+\begin{align*}
+ q^2+\tfrac18+\langle\xi,y\rangle
+ &=\frac{1}{2q^2}\norm{y-\tfrac12x+q^2\xi}_2^2
+ -\frac{C_1+C_2}{4q^2}
+ -\frac{4q^2-1}{8q^2}C_0\ge0.
+\end{align*}
+Each right-hand side is a sum of nonnegative terms in its stated regime.
+These prove the upper bounds in every dimension.
+
+For scalar attainment, set $a=-q/(1+2q)$ and
+\[
+ f(t)=q|t-a|-b_s.
+\]
+This globally $q$-Lipschitz map satisfies $f(-1)=0$, $f(0)=a$,
+and $f(a)=-b_s$. The map $F(z)=f(\langle\xi,z\rangle)\xi$
+gives the same values in any dimension. To prove scalar optimality for the
+remaining regime, take $\xi=1$. If $x\ge0$, then
+$y\ge(1-q)x\ge0$. If $x<0$, the constraints give
+\[
+ y\ge\max\{(1+q)x,-q(1+x)\}\ge-b_s.
+\]
+The two affine functions meet at $x=a\in[-q,0]$, which proves the
+last inequality and the scalar formula for every $q$.
+
+For planar attainment when $q\ge1/2$, choose a unit vector $\zeta$
+orthogonal to $\xi$ and let $A=qR_\theta$ on their span, where
+$\cos\theta=-1/(4q)$. Set $A=0$ on the orthogonal complement and
+$F(z)=A(z+\xi)$. This compatible map has Lipschitz constant $q$ and
+\[
+ x=-\tfrac14\xi+\sqrt{q^2-\tfrac1{16}}\,\zeta,\qquad
+ y=\tfrac12x-q^2\xi.
+\]
+Thus $-\langle\xi,y\rangle=q^2+1/8$. At $q=1/2$, both the
+scalar and planar constructions attain $3/8$.
+
+It remains to establish the affine comparator. Every normalized compatible
+affine map is $F(z)=A(z+\xi)$ with $\norm{A}_2\le q$, and its second
+future is $(A+A^2)\xi$. Write $A=S+K$, where $S^\top=S$ and
+$K^\top=-K$, and set $t=\langle\xi,A\xi\rangle\in[-q,q]$.
+Since
+\[
+ 2\norm{S\xi}_2^2+2\norm{K\xi}_2^2
+ =\norm{A\xi}_2^2+\norm{A^\top\xi}_2^2\le2q^2,
+\]
+we have
+\[
+ \langle\xi,A^2\xi\rangle
+ =\norm{S\xi}_2^2-\norm{K\xi}_2^2
+ \ge2\norm{S\xi}_2^2-q^2\ge2t^2-q^2.
+\]
+Minimizing $t+2t^2-q^2$ over $[-q,q]$ gives
+\eqref{eq:two-step-affine}. The map with $A=-qI$ attains it for
+$q\le1/4$. The planar rotation above is defined and attains the affine
+bound for all $q\ge1/4$. Comparison of the formulas proves the strict
+nonlinear advantage below $1/2$ and the strict scalar--planar separation
+above $1/2$.
+\end{proof}
