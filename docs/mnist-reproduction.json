@@ -1,121 +1,144 @@
 {
-  "completed_at_utc": "2026-11-11T06:24:53.075065+00:00",
-  "command_exit_code": 0,
-  "scope": "All seven original checkpoint/MNIST programs; fixed pretrained model, no retraining",
-  "environment": {
-    "python": "3.12.13",
-    "torch": "2.10.0+cu128",
-    "numpy": "2.2.6",
-    "cpu": "Intel(R) Core(TM) i9-14900K",
-    "torch_num_threads": 24,
-    "dtype": "float64",
-    "device": "cpu"
-  },
-  "environment_overrides": {
-    "OMP_NUM_THREADS": "24",
-    "MKL_NUM_THREADS": "24",
-    "OPENBLAS_NUM_THREADS": "1",
-    "MPLBACKEND": "Agg",
-    "PYTHONUNBUFFERED": "1"
-  },
+  "status": "passed",
+  "started_at": "2026-12-22T07:09:24.766092+00:00",
+  "programs": [
+    {
+      "program": "reproduce_mondeq_mnist.py",
+      "arguments": [
+        "--checkpoint",
+        "data/mnist_fc_model_trained.pt",
+        "--mnist-root",
+        "data",
+        "--download-mnist",
+        "--n",
+        "10000",
+        "--n-calibration",
+        "10000",
+        "--calibration-start",
+        "50000",
+        "--horizon",
+        "300",
+        "--batch-size",
+        "512",
+        "--budget",
+        "60",
+        "--timing-warmups",
+        "2",
+        "--timing-repeats",
+        "10"
+      ],
+      "exit_code": 0,
+      "seconds": 39.405
+    },
+    {
+      "program": "measure_decision_angle.py",
+      "arguments": [
+        "--checkpoint",
+        "data/mnist_fc_model_trained.pt",
+        "--data",
+        "data",
+        "--images",
+        "10000",
+        "--iterations",
+        "300"
+      ],
+      "exit_code": 0,
+      "seconds": 13.858
+    },
+    {
+      "program": "measure_window_certification.py",
+      "arguments": [
+        "--checkpoint",
+        "data/mnist_fc_model_trained.pt",
+        "--data",
+        "data",
+        "--images",
+        "10000",
+        "--traces",
+        "supplement/artifacts/mondeq_mnist10k_traces.npz"
+      ],
+      "exit_code": 0,
+      "seconds": 283.879
+    },
+    {
+      "program": "measure_full_pair_rule.py",
+      "arguments": [
+        "--checkpoint",
+        "data/mnist_fc_model_trained.pt",
+        "--data",
+        "data",
+        "--images",
+        "10000",
+        "--horizon",
+        "300",
+        "--batch-size",
+        "512",
+        "--budget",
+        "60",
+        "--timing-warmups",
+        "2",
+        "--timing-repeats",
+        "10"
+      ],
+      "exit_code": 0,
+      "seconds": 9.312
+    },
+    {
+      "program": "measure_cached_endpoint.py",
+      "arguments": [
+        "--checkpoint",
+        "data/mnist_fc_model_trained.pt",
+        "--data",
+        "data",
+        "--images",
+        "10000",
+        "--horizon",
+        "300",
+        "--batch-size",
+        "512",
+        "--budget",
+        "60",
+        "--warmups",
+        "2",
+        "--repeats",
+        "10",
+        "--threads",
+        "24"
+      ],
+      "exit_code": 0,
+      "seconds": 7.478
+    },
+    {
+      "program": "crosscheck_spectral_high_precision.py",
+      "arguments": [],
+      "exit_code": 0,
+      "seconds": 1.718
+    },
+    {
+      "program": "make_mondeq_figure.py",
+      "arguments": [],
+      "exit_code": 0,
+      "seconds": 1.109
+    }
+  ],
+  "python": "3.12.12",
   "packages": {
     "numpy": "2.2.6",
-    "torch": "2.10.0",
-    "torchvision": "0.25.0",
+    "torch": "2.10.0+cpu",
+    "torchvision": "0.25.0+cpu",
     "matplotlib": "3.10.8",
     "mpmath": "1.3.0",
     "scipy": "1.17.1",
     "sympy": "1.14.0"
   },
-  "inputs": {
-    "checked_at": "2026-11-11T06:15:23.123548+00:00",
-    "checkpoint_url": "https://raw.githubusercontent.com/locuslab/monotone_op_net/6c224c4/mnist_fc_model_trained.pt",
-    "checkpoint_sha256": "3297f30ef04a1c03de09af0b41f097ab72a3fe1d65810a182b54882c88a6e0f2",
-    "mnist_resources": [
-      {
-        "resource": "train-images-idx3-ubyte.gz",
-        "official_md5": "f68b3c2dcbeaaa9fbdd348bbdeb94873",
-        "raw_sha256": "ba891046e6505d7aadcbbe25680a0738ad16aec93bde7f9b65e87a2fc25776db",
-        "matches_replayed_inputs": true
-      },
-      {
-        "resource": "train-labels-idx1-ubyte.gz",
-        "official_md5": "d53e105ee54ea40749a09fcbcd1e9432",
-        "raw_sha256": "65a50cbbf4e906d70832878ad85ccda5333a97f0f4c3dd2ef09a8a9eef7101c5",
-        "matches_replayed_inputs": true
-      },
-      {
-        "resource": "t10k-images-idx3-ubyte.gz",
-        "official_md5": "9fb629c4189551a2d022fa330f9573f3",
-        "raw_sha256": "0fa7898d509279e482958e8ce81c8e77db3f2f8254e26661ceb7762c4d494ce7",
-        "matches_replayed_inputs": true
-      },
-      {
-        "resource": "t10k-labels-idx1-ubyte.gz",
-        "official_md5": "ec29112dd5afa0611ce80d1b7f02629c",
-        "raw_sha256": "ff7bcfd416de33731a308c3f266cc351222c34898ecbeaf847f06e48f7ec33f2",
-        "matches_replayed_inputs": true
-      }
-    ]
-  },
-  "parameters": {
-    "test_images": 10000,
-    "calibration_images": 10000,
-    "calibration_start": 50000,
-    "horizon": 300,
-    "budget": 60,
-    "batch_size": 512,
-    "timing_warmups": 2,
-    "timing_repeats": 10
-  },
-  "total_seconds": 564.303,
-  "programs": [
-    {
-      "program": "reproduce_mondeq_mnist.py",
-      "status": "passed",
-      "exit_code": 0,
-      "seconds": 35.409
-    },
-    {
-      "program": "measure_decision_angle.py",
-      "status": "passed",
-      "exit_code": 0,
-      "seconds": 27.347
-    },
-    {
-      "program": "measure_window_certification.py",
-      "status": "passed",
-      "exit_code": 0,
-      "seconds": 458.038
-    },
-    {
-      "program": "measure_full_pair_rule.py",
-      "status": "passed",
-      "exit_code": 0,
-      "seconds": 19.797
-    },
-    {
-      "program": "measure_cached_endpoint.py",
-      "status": "passed",
-      "exit_code": 0,
-      "seconds": 18.031
-    },
-    {
-      "program": "crosscheck_spectral_high_precision.py",
-      "status": "passed",
-      "exit_code": 0,
-      "seconds": 3.692
-    },
-    {
-      "program": "make_mondeq_figure.py",
-      "status": "passed",
-      "exit_code": 0,
-      "seconds": 1.188
-    }
-  ],
-  "trajectory_archive_byte_identical": true,
-  "verification": {
-    "numerical_records": [
+  "threads": 24,
+  "checkpoint_sha256": "3297f30ef04a1c03de09af0b41f097ab72a3fe1d65810a182b54882c88a6e0f2",
+  "source_manifest_sha256": "327a24bde8d02785231a918e181ad773c9e6153060c170653fa4f1a47f607177",
+  "processor": "Intel(R) Core(TM) i9-14900K",
+  "comparison": {
+    "test_accuracy": 0.9819,
+    "contraction_bound": 0.9029211593313204,
+    "records_compared": [
       "mondeq_mnist10k.json",
       "mondeq_decision_angle.json",
       "mondeq_window_certification.json",
@@ -125,248 +148,71 @@
       "mondeq_settle_10k.json",
       "mondeq_qstar_10k.json"
     ],
-    "trajectory_arrays": [
-      {
-        "name": "d",
-        "shape": [
-          10000,
-          300
-        ],
-        "exact": true,
-        "max_absolute_error": 0.0
-      },
-      {
-        "name": "relative_original",
-        "shape": [
-          10000,
-          300
-        ],
-        "exact": true,
-        "max_absolute_error": 0.0
-      },
-      {
-        "name": "margin",
-        "shape": [
-          10000,
-          300
-        ],
-        "exact": true,
-        "max_absolute_error": 0.0
-      },
-      {
-        "name": "qstar",
-        "shape": [
-          10000,
-          300
-        ],
-        "exact": true,
-        "max_absolute_error": 0.0
-      },
-      {
-        "name": "changed",
-        "shape": [
-          10000,
-          300
-        ],
-        "exact": true,
-        "max_absolute_error": 0
-      },
-      {
-        "name": "prediction",
-        "shape": [
-          10000,
-          300
-        ],
-        "exact": true,
-        "max_absolute_error": 0
-      },
-      {
-        "name": "labels",
-        "shape": [
-          10000
-        ],
-        "exact": true,
-        "max_absolute_error": 0
-      },
-      {
-        "name": "q",
-        "shape": [
-          1
-        ],
-        "exact": true,
-        "max_absolute_error": 0.0
-      },
-      {
-        "name": "alpha",
-        "shape": [
-          1
-        ],
-        "exact": true,
-        "max_absolute_error": 0.0
-      },
-      {
-        "name": "t_pr_candidate_operator_enclosed_test",
-        "shape": [
-          10000
-        ],
-        "exact": true,
-        "max_absolute_error": 0
-      },
-      {
-        "name": "prediction_pr_candidate_operator_enclosed_test",
-        "shape": [
-          10000
-        ],
-        "exact": true,
-        "max_absolute_error": 0
-      },
-      {
-        "name": "t_pr_released_relative_1e-5",
-        "shape": [
-          10000
-        ],
-        "exact": true,
-        "max_absolute_error": 0
-      },
-      {
-        "name": "prediction_pr_released_relative_1e-5",
-        "shape": [
-          10000
-        ],
-        "exact": true,
-        "max_absolute_error": 0
-      },
-      {
-        "name": "t_operator_enclosed_picard_test",
-        "shape": [
-          10000
-        ],
-        "exact": true,
-        "max_absolute_error": 0
-      },
-      {
-        "name": "t_damped_picard_released_relative_1e-5",
-        "shape": [
-          10000
-        ],
-        "exact": true,
-        "max_absolute_error": 0
-      },
-      {
-        "name": "t_calibration_zero_flip_relative",
-        "shape": [
-          10000
-        ],
-        "exact": true,
-        "max_absolute_error": 0
-      },
-      {
-        "name": "t_calibration_matched_mean_relative",
-        "shape": [
-          10000
-        ],
-        "exact": true,
-        "max_absolute_error": 0
-      },
-      {
-        "name": "t_prediction_stable_3",
-        "shape": [
-          10000
-        ],
-        "exact": true,
-        "max_absolute_error": 0
-      },
-      {
-        "name": "t_prediction_stable_5",
-        "shape": [
-          10000
-        ],
-        "exact": true,
-        "max_absolute_error": 0
-      },
-      {
-        "name": "t_absolute_0.01",
-        "shape": [
-          10000
-        ],
-        "exact": true,
-        "max_absolute_error": 0
-      },
-      {
-        "name": "t_absolute_0.001",
-        "shape": [
-          10000
-        ],
-        "exact": true,
-        "max_absolute_error": 0
-      },
-      {
-        "name": "t_absolute_0.0001",
-        "shape": [
-          10000
-        ],
-        "exact": true,
-        "max_absolute_error": 0
-      }
-    ],
-    "all_trajectory_arrays_exact": true,
-    "float_tolerance": {
-      "rtol": 1e-10,
-      "atol": 1e-12
+    "trajectories_identical": true,
+    "largest_trajectory_errors": {
+      "d": 0.0,
+      "relative_original": 0.0,
+      "margin": 0.0,
+      "qstar": 0.0,
+      "changed": 0.0,
+      "prediction": 0.0,
+      "labels": 0.0,
+      "q": 0.0,
+      "alpha": 0.0,
+      "t_pr_candidate_operator_enclosed_test": 0.0,
+      "prediction_pr_candidate_operator_enclosed_test": 0.0,
+      "t_pr_released_relative_1e-5": 0.0,
+      "prediction_pr_released_relative_1e-5": 0.0,
+      "t_operator_enclosed_picard_test": 0.0,
+      "t_damped_picard_released_relative_1e-5": 0.0,
+      "t_calibration_zero_flip_relative": 0.0,
+      "t_calibration_matched_mean_relative": 0.0,
+      "t_prediction_stable_3": 0.0,
+      "t_prediction_stable_5": 0.0,
+      "t_absolute_0.01": 0.0,
+      "t_absolute_0.001": 0.0,
+      "t_absolute_0.0001": 0.0
     },
-    "known_archive_discrepancies": [
-      {
-        "record": "mondeq_full_pair_endpoint.json",
-        "field": "aligned_radius_ratio",
-        "published_value": 0.5255078462373287,
-        "replayed_value": 0.05101569247465747,
-        "explanation": "The frozen JSON labels the orthogonal ratio as aligned. The original program and fresh results use (1-q)/(1+q) for aligned and 1/(1+q) for orthogonal; both formulas are checked."
-      }
-    ],
-    "accuracy": 0.9819,
-    "q_upper": 0.9029211593313204,
-    "timing_consistency": "passed; new wall-clock observations are not required to equal archived seconds",
-    "main_timing_medians_seconds": {
+    "median_seconds": {
       "reference_300": {
         "published": 0.2462691749096848,
-        "replayed": 0.3340921825438272
+        "new": 0.21776909567415714
       },
       "operator_enclosed_picard_test": {
         "published": 0.09668572602095082,
-        "replayed": 0.17057098797522485
+        "new": 0.06959568103775382
       },
       "damped_picard_released_relative_1e-5": {
         "published": 0.1300332309328951,
-        "replayed": 0.2174578435078729
+        "new": 0.10158842708915472
       },
       "pr_candidate_operator_enclosed_test": {
         "published": 0.05394266953226179,
-        "replayed": 0.08802749597816728
+        "new": 0.04032239643856883
       },
       "pr_released_relative_1e-5": {
         "published": 0.08901991852326319,
-        "replayed": 0.13930450749467127
+        "new": 0.06977518438361585
       },
       "calibration_zero_flip_relative": {
         "published": 0.04478263150667772,
-        "replayed": 0.07251353698666207
+        "new": 0.03570802882313728
       },
       "calibration_matched_mean_relative": {
         "published": 0.04084626748226583,
-        "replayed": 0.0655280624923762
+        "new": 0.03244370804168284
       },
       "absolute_0.0001": {
         "published": 0.12565691047348082,
-        "replayed": 0.2085784199880436
+        "new": 0.1014299166854471
       }
+    },
+    "known_difference": {
+      "field": "mondeq_full_pair_endpoint.json: aligned_radius_ratio",
+      "published": 0.5255078462373287,
+      "new": 0.05101569247465747,
+      "reason": "The published record stores the orthogonal ratio 1/(1+q) in this field. The program computes the aligned ratio (1-q)/(1+q)."
     }
   },
-  "key_results": {
-    "accuracy": 0.9819,
-    "picard_mean_index": 15.2159,
-    "pr_mean_index": 5.1014,
-    "full_pair_mean_index": 11.8407,
-    "cached_mean_index": 11.8407,
-    "cached_all_step_disagreements": 0
-  }
+  "completed_at": "2026-12-22T07:15:22.630706+00:00"
 }

@@ -4,20 +4,38 @@ on:
   push:
     branches: [main]
   pull_request:
-  release:
-    types: [published]
   workflow_dispatch:
-    inputs:
-      application_audit:
-        description: Also download and audit the archived numerical records
-        type: boolean
-        default: false
 
 permissions:
   contents: read
 
 jobs:
-  theory:
+  package:
+    name: Tests and examples, Python ${{ matrix.python }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ["3.10", "3.12", "3.14"]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7
+        with:
+          python-version: ${{ matrix.python }}
+          cache: pip
+          cache-dependency-path: pyproject.toml
+      - run: python -m pip install -e ".[dev]"
+      - run: ruff check .
+      - run: ruff format --check .
+      - run: python -m pytest
+      - run: python examples/quickstart.py
+      - run: python examples/threshold_certificate.py
+
+  paper:
+    name: Published certificates and network result
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
@@ -26,60 +44,31 @@ jobs:
           persist-credentials: false
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7
         with:
-          python-version: '3.12.13'
+          python-version: "3.12"
           cache: pip
-          cache-dependency-path: requirements.txt
-      - run: python -m pip install -r requirements.txt
-      - run: python -m unittest discover -s tests -v
-      - run: python examples/backward_bound.py
-      - run: python reproduce.py
+          cache-dependency-path: pyproject.toml
+      - run: python -m pip install -e ".[paper,dev]"
+      - run: python scripts/verify_supplement.py
+      - run: python examples/mondeq_window.py
+      - run: python -m pytest tests/test_documents.py # now with the files downloaded above
       - run: git diff --exit-code
 
-  numerical-tools:
-    runs-on: ubuntu-latest
-    timeout-minutes: 10
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
-        with:
-          persist-credentials: false
-      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7
-        with:
-          python-version: '3.12.13'
-          cache: pip
-          cache-dependency-path: artifact/requirements_supplement.txt
-      - run: python -m pip install numpy==2.2.6
-      - run: python -m unittest discover -s tests -v
-      - run: git diff --exit-code
-
-  application-audit:
-    if: github.event_name == 'release' || (github.event_name == 'workflow_dispatch' && inputs.application_audit)
+  records:
+    name: Archived experiment records
+    if: github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
     timeout-minutes: 20
-    env:
-      MPLBACKEND: Agg
-      OMP_NUM_THREADS: '2'
-      OPENBLAS_NUM_THREADS: '2'
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           persist-credentials: false
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7
         with:
-          python-version: '3.12.13'
+          python-version: "3.12"
           cache: pip
-          cache-dependency-path: artifact/requirements_supplement.txt
-      - name: Install CPU numerical dependencies
-        run: |
-          python -m pip install torch==2.10.0 torchvision==0.25.0 --index-url https://download.pytorch.org/whl/cpu
-          python -m pip install -r requirements-full.txt
-      - name: Download and verify the archived data
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          gh release download v1.0.0 --repo "$GITHUB_REPOSITORY" \
-            --pattern mathematics-4594306-data.zip \
-            --output "$RUNNER_TEMP/mathematics-4594306-data.zip"
-          python fetch_data.py --archive "$RUNNER_TEMP/mathematics-4594306-data.zip"
-      - run: python reproduce.py audit
-      - run: python reproduce.py verify --require-data
+          cache-dependency-path: supplement/requirements_supplement.txt
+      - run: python -m pip install torch==2.10.0 torchvision==0.25.0 --index-url https://download.pytorch.org/whl/cpu
+      - run: python -m pip install -r supplement/requirements_supplement.txt
+      - run: python scripts/fetch_data.py
+      - run: python scripts/verify_supplement.py audit
       - run: git diff --exit-code

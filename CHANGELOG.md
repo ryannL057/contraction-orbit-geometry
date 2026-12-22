@@ -1,25 +1,16 @@
 # Changelog
 
-## Unreleased
+## 1.1.0 (2026-12-22)
 
-- Add a complete MNIST replay that starts with empty result directories and also
-  reruns the explicit and cached endpoint experiments.
-- Compare new numerical results with the paper; validate raw timing evidence
-  and derived statistics without requiring old wall-clock measurements.
-- Clarify authenticated downloads and the distinction between fresh experiments
-  and the original manuscript audit.
-- Document the frozen endpoint JSON's mislabeled radius ratio; validate the
-  original program's correct aligned and orthogonal formulas during replay.
+- Add the `contraction_orbits` package: the exact bounds of Theorem 2 and the maps that attain them, a class certificate for fixed-point iterations, the certificate of Theorem 3 in standard-library fractions, and a NumPy reader for the released monDEQ.
+- Add three examples: a first look at the bounds, the threshold certificate, and the comparison on 10,000 MNIST test images.
+- Add a tour in pictures as a notebook, which also runs on Colab.
+- Add `scripts/reproduce_mnist.py`, which reruns all seven MNIST programs from empty result folders and compares the results with the paper.
+- Rename `artifact/` to `supplement/` and move the reproduction scripts to `scripts/`. The published files themselves are unchanged.
+- Document a mislabeled field in one archived record (see the reproduction guide).
+- Rewrite the README and the documentation.
 
-## 1.0.0 — 2026-11-10
+## 1.0.0 (2026-11-10)
 
-- Preserve the final 2026-10-15 Code S1 and Data S1 files and their original hashes.
-- Provide a lightweight theory-verification entry and an exact-rational example
-  illustrating the all-future backward bound in Theorem 3.
-- Add checked installation of the optional large trajectory and an entry for the
-  original offline numerical audit.
-- Add an English guide, paper-first citation metadata, explicit license scope,
-  provenance records, and automated repository and theory checks.
-- Distribute the original code/data archives and Document S1 as release assets.
-
-No imported scientific code, certificate, numerical record or figure was changed.
+- Publish Code S1 and Data S1 of the paper with their original hashes, an entry point for the theorem checks, a verified download of the 64 MB trajectory archive, and automatic checks.
+- Attach the original archives and Document S1 to the release.
