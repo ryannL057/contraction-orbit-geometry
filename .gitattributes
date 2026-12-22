@@ -1,0 +1,7 @@
+# The supplement is checked by SHA-256, so Git must never convert its line endings.
+supplement/** -text
+
+# Count the repository's code, not the paper's LaTeX sources, in GitHub's language bar.
+supplement/*.tex linguist-documentation
+supplement/*.aux linguist-documentation
+supplement/*.bib linguist-documentation

@@ -1,8 +1,13 @@
-.venv/
-.release-work/
 __pycache__/
 *.py[cod]
+*.egg-info/
 .pytest_cache/
+.ruff_cache/
+.venv/
+build/
 dist/
+
+# Downloads and local runs
+data/
 replay/
-artifact/artifacts/mondeq_mnist10k_traces.npz
+supplement/artifacts/mondeq_mnist10k_traces.npz
