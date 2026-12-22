@@ -1,17 +1,17 @@
 #!/usr/bin/env python3
-"""Fetch and verify the optional published monDEQ trajectory (about 64 MB)."""
+"""Download and verify the published monDEQ trajectories (64 MB, optional)."""
 
 from __future__ import annotations
 
 import argparse
 import os
-from pathlib import Path
 import sys
 import tempfile
-from urllib.request import Request, urlopen
 import zipfile
+from pathlib import Path
+from urllib.request import Request, urlopen
 
-from artifact_utils import ROOT, ReleaseError, artifact_path, load_provenance, sha256
+from release_files import ROOT, ReleaseError, load_provenance, sha256, supplement_path
 
 
 def check_file(path: Path, expected: dict, label: str) -> None:
@@ -33,11 +33,11 @@ def copy_limited(source, destination, expected_size: int) -> None:
 
 
 def ensure_trace(root: Path = ROOT, *, archive: Path | None = None) -> Path:
-    """Install only the named, verified member; never replace an existing file."""
+    """Install the trajectory file from Data S1; never replace an existing file."""
     metadata = load_provenance(root)
-    trace = metadata["optional_trace"]
+    trace = metadata["trajectories"]
     source = metadata["data_download"]
-    target = artifact_path(root, trace["path"])
+    target = supplement_path(root, trace["path"])
     if target.exists() or target.is_symlink():
         check_file(target, trace, "existing trace (move it aside before retrying)")
         return target
@@ -45,7 +45,7 @@ def ensure_trace(root: Path = ROOT, *, archive: Path | None = None) -> Path:
     with tempfile.TemporaryDirectory(prefix="contraction-orbit-data-") as temporary:
         if archive is None:
             archive = Path(temporary) / "data.zip"
-            request = Request(source["url"], headers={"User-Agent": "contraction-orbit-geometry/1.0.0"})
+            request = Request(source["url"], headers={"User-Agent": "contraction-orbit-geometry"})
             with urlopen(request, timeout=60) as response, archive.open("wb") as output:
                 copy_limited(response, output, source["bytes"])
         check_file(archive, source, "data archive")
@@ -57,7 +57,9 @@ def ensure_trace(root: Path = ROOT, *, archive: Path | None = None) -> Path:
             if member.file_size != trace["bytes"]:
                 raise ReleaseError("The archived trace has the wrong size.")
             target.parent.mkdir(parents=True, exist_ok=True)
-            with tempfile.NamedTemporaryFile(dir=target.parent, prefix=".trace-", delete=False) as output:
+            with tempfile.NamedTemporaryFile(
+                dir=target.parent, prefix=".trace-", delete=False
+            ) as output:
                 staged = Path(output.name)
                 try:
                     with data.open(member) as input_stream:
@@ -81,7 +83,9 @@ def ensure_trace(root: Path = ROOT, *, archive: Path | None = None) -> Path:
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--archive", type=Path, help="use a local original Data S1 ZIP instead of downloading")
+    parser.add_argument(
+        "--archive", type=Path, help="use a local copy of Data S1 instead of downloading it"
+    )
     args = parser.parse_args()
     try:
         path = ensure_trace(archive=args.archive)
