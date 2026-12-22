@@ -16,9 +16,11 @@ from __future__ import annotations
 import gzip
 import hashlib
 import pickle
+import time
 from collections import OrderedDict
 from collections.abc import Iterator
 from dataclasses import dataclass
+from http.client import HTTPException
 from pathlib import Path
 from urllib.request import urlopen
 
@@ -41,12 +43,21 @@ class RemoteFile:
             self._check(path.read_bytes(), path)
             return path
         print(f"Downloading {self.url}")
-        with urlopen(self.url, timeout=60) as response:
-            content = response.read()
+        content = self._download()
         self._check(content, self.url)
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_bytes(content)
         return path
+
+    def _download(self) -> bytes:
+        for attempts_left in (2, 1, 0):
+            try:
+                with urlopen(self.url, timeout=60) as response:
+                    return response.read()
+            except (OSError, HTTPException):  # the connection failed or dropped
+                if not attempts_left:
+                    raise
+                time.sleep(2)
 
     def _check(self, content: bytes, source) -> None:
         if hashlib.sha256(content).hexdigest() != self.sha256:

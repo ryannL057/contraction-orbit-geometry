@@ -1,15 +1,19 @@
 """The network code must describe a contraction and must not trust its input files."""
 
+import hashlib
 import importlib.util
 import io
 import os
 import pickle
 from fractions import Fraction
+from http.client import IncompleteRead
 from pathlib import Path
+from urllib.error import URLError
 
 import numpy as np
 import pytest
 
+from contraction_orbits import mondeq
 from contraction_orbits.mondeq import (
     ALPHA,
     MonDEQ,
@@ -116,3 +120,23 @@ def test_altered_local_file_is_refused(tmp_path):
     (tmp_path / "input.bin").write_bytes(b"altered")
     with pytest.raises(ValueError, match="SHA-256"):
         RemoteFile("input.bin", "https://example.invalid/input.bin", "0" * 64).fetch(tmp_path)
+
+
+@pytest.mark.parametrize("error", [URLError("connection dropped"), IncompleteRead(b"half")])
+def test_a_dropped_download_is_tried_twice_more(tmp_path, monkeypatch, error):
+    content = b"weights"
+    answers = [error, error, io.BytesIO(content), error, error, error]
+
+    def urlopen(url, timeout):
+        answer = answers.pop(0)
+        if isinstance(answer, Exception):
+            raise answer
+        return answer
+
+    monkeypatch.setattr(mondeq, "urlopen", urlopen)
+    monkeypatch.setattr("time.sleep", lambda seconds: None)
+    file = RemoteFile("a.bin", "https://example.invalid", hashlib.sha256(content).hexdigest())
+    assert file.fetch(tmp_path / "first").read_bytes() == content
+    with pytest.raises(type(error)):
+        file.fetch(tmp_path / "second")
+    assert not answers
