@@ -1,2 +1,0 @@
-# Original environment for the archived application audit and optional replay.
--r artifact/requirements_supplement.txt
